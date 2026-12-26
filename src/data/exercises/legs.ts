@@ -1,0 +1,930 @@
+import type { Exercise } from '../../types/exercise';
+
+export const LEGS_EXERCISES: Exercise[] = [
+  {
+    slug: 'barbell-back-squat',
+    name: 'Barbell Back Squat',
+    altNames: ['High-Bar Back Squat', 'Back Squat'],
+    category: 'strength',
+    primaryMuscle: 'quads',
+    bodyViews: ['front', 'back'],
+    equipment: 'barbell',
+    difficulty: 'intermediate',
+    mechanic: 'compound',
+    force: 'squat',
+    grip: 'Overhand, wrists straight, bar snug across upper traps',
+    starterPrescription: '3 × 5–8 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
+    breathing: 'Deep belly breath & 360° core brace before descending; exhale after passing the sticking point.',
+    activations: [
+      { muscleId: 'quads', label: 'Quads (Quadriceps)', role: 'primary', percentEstimate: 46 },
+      { muscleId: 'glutes', label: 'Glutes', role: 'secondary', percentEstimate: 28 },
+      { muscleId: 'lower-back', label: 'Lower Back (Brace)', role: 'stabilizer', percentEstimate: 14 },
+      { muscleId: 'core', label: 'Core (360° Brace)', role: 'stabilizer', percentEstimate: 12 },
+    ],
+    vectorFrames: [
+      {
+        id: 'squat-1',
+        phaseLabel: '1. Setup & Brace',
+        cueCaption: 'Bar snug on upper traps over midfoot, shoulder-width stance (~15–30° toe-out), 360° brace.',
+        svgComponentKey: 'squat-setup',
+      },
+      {
+        id: 'squat-2',
+        phaseLabel: '2. Bottom Depth',
+        cueCaption: 'Hips & knees bend together until hip crease nears knee level; heels flat, bar over midfoot.',
+        svgComponentKey: 'squat-bottom',
+      },
+      {
+        id: 'squat-3',
+        phaseLabel: '3. Drive Up',
+        cueCaption: 'Push floor away evenly through tripod foot; hips and chest rise together to lockout.',
+        svgComponentKey: 'squat-drive',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/barbell-back-squat.webp',
+      alt: 'Medical-textbook style anatomical illustration of a barbell back squat highlighting primary quadriceps in red, secondary glutes in orange, and stabilizing core in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 view • parallel depth',
+    },
+    formGuide: {
+      summary:
+        'A flagship compound lower-body lift building strength across the quads, glutes, lower back, and core while teaching balanced midfoot force transfer.',
+      steps: [
+        {
+          title: 'Create an upper-back shelf & unrack',
+          instruction:
+            'Step beneath the barbell and rest it snugly across your upper traps (never directly on the neck bone). Pull elbows slightly down and back to lock your upper back tight, stand tall, and take a clean 2–3 step walkout.',
+        },
+        {
+          title: 'Set tripod feet & take a 360° brace',
+          instruction:
+            'Stand roughly shoulder-width apart with toes turned out 10–30° to suit your hip anatomy. Anchor heel, big toe, and little toe flat to the floor, take a deep belly breath, and brace your midsection 360° around your spine.',
+        },
+        {
+          title: 'Descend by bending hips & knees together',
+          instruction:
+            'Lower smoothly between your hips as knees track cleanly over your toes. Keep the barbell balanced straight over midfoot and descend until the hip crease reaches top-of-knee height (or your deepest pain-free neutral-spine depth).',
+        },
+        {
+          title: 'Drive the floor away & rise together',
+          instruction:
+            'Push firmly through your whole foot while leading your upper back straight up into the bar so hips and shoulders rise at the same rate. Exhale steadily past the hardest midpoint, stand tall, and reset your breath.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Stance', cue: 'Tripod foot pressure (heel, ball of big toe, ball of pinky toe) stays glued down.' },
+        { category: 'Alignment', cue: 'Knees track smoothly in line with toes — avoid inward valgus collapse.' },
+        { category: 'Bracing', cue: 'Keep your chest proud and 360° diaphragmatic brace locked through the bottom turnaround.' },
+        { category: 'Breathing', cue: 'Inhale deeply into the abdomen at the top; exhale steadily after passing the sticking point.' },
+        { category: 'ROM', cue: 'Aim for hip crease reaching top-of-knee level without painful lower-back tucking.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Knees caving inward on the way up',
+          whyItMatters: 'Reduces glute leverage and adds inward shear stress to the knee joint.',
+          fix: 'Lighten the load slightly and cue "spread the floor apart with your feet."',
+        },
+        {
+          mistake: 'Heels lifting at the bottom',
+          whyItMatters: 'Shifts balance forward onto the toes and pushes the bar off midfoot.',
+          fix: 'Train ankle dorsiflexion or use lifting shoes / small heel-elevation plates.',
+        },
+        {
+          mistake: 'Hips shooting up faster than the chest',
+          whyItMatters: 'Turns the ascent into a bent-over good-morning that overloads the lower back.',
+          fix: 'Keep upper back locked and cue driving your traps straight up into the bar.',
+        },
+      ],
+      safetyNotes: [
+        'Always squat inside a rack with safety pins/straps set 1–2 inches below your bottom bar height.',
+        'Master balance and depth with a Bodyweight or Goblet Squat before progressing barbell weight.',
+      ],
+      easierVariant: 'Dumbbell Goblet Squat or Bodyweight Box Squat',
+      harderVariant: '2-Second Paused Back Squat at parallel depth',
+    },
+    relatedSlugs: ['standing-calf-raise', 'seated-calf-raise', 'dead-bug'],
+    sources: [
+      {
+        title: 'Stronger By Science — How to Squat: The Definitive Guide',
+        url: 'https://www.strongerbyscience.com/how-to-squat/',
+      },
+      {
+        title: 'ExRx.net — Barbell Squat Exercise Guide',
+        url: 'https://exrx.net/WeightExercises/Quadriceps/BBSquat',
+      },
+    ],
+    reviewedAt: '2026-12-24',
+  },
+  {
+    slug: 'standing-calf-raise',
+    name: 'Standing Calf Raise',
+    altNames: ['Bodyweight Calf Raise', 'Gastrocnemius Raise'],
+    category: 'strength',
+    primaryMuscle: 'calves',
+    bodyViews: ['front', 'back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'push',
+    grip: 'Light fingertip balance on wall or rail',
+    starterPrescription: '3 × 12–15 reps',
+    tempo: { eccentric: 3, bottomPause: 2, concentric: 1, topPause: 1 },
+    breathing: 'Exhale rising cleanly onto the balls of your feet; inhale lowering deep into the stretch.',
+    activations: [
+      { muscleId: 'calves', label: 'Calves (Gastrocnemius)', role: 'primary', percentEstimate: 90 },
+      { muscleId: 'core', label: 'Core (Posture)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'standcalf-1',
+        phaseLabel: '1. Deep Stretch',
+        cueCaption: 'Balls of feet on step edge, knees straight (not locked harsh), heels lowered below step for 2s.',
+        svgComponentKey: 'standcalf-stretch',
+      },
+      {
+        id: 'standcalf-2',
+        phaseLabel: '2. Peak Rise',
+        cueCaption: 'Press tall through big-toe ball to maximum ankle height; pause 1 second squarely centered.',
+        svgComponentKey: 'standcalf-top',
+      },
+      {
+        id: 'standcalf-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Descend smoothly over 3 seconds without bouncing off the Achilles tendon at bottom.',
+        svgComponentKey: 'standcalf-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/standing-calf-raise.webp',
+      alt: 'Medical-textbook style anatomical illustration of a standing calf raise from rear view highlighting primary gastrocnemius calf muscles in red and posture stabilizers in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Rear-3/4 standing view • peak rise',
+    },
+    formGuide: {
+      summary:
+        'A straight-knee ankle extension targeting the larger outer gastrocnemius calf muscle through a deep paused stretch and strong peak rise.',
+      steps: [
+        {
+          title: 'Set the balls of your feet on a step',
+          instruction:
+            'Stand tall with the balls of both feet positioned securely on the edge of a sturdy step or platform, heels hanging freely off the back. Touch a wall or rail lightly with fingertips purely for balance.',
+        },
+        {
+          title: 'Lower into a 2-second bottom stretch',
+          instruction:
+            'With knees straight (soft natural lock, never hyperextended backward), inhale and drop both heels smoothly below step level until you feel a strong, comfortable stretch across both calves. Pause for 2 full seconds.',
+        },
+        {
+          title: 'Press straight up through the big toe',
+          instruction:
+            'Exhale and push firmly through the ball of each foot — especially the big-toe mound rather than rolling outward — rising as high as possible. Hold the peak squeeze for 1 second.',
+        },
+        {
+          title: 'Lower smoothly and repeat',
+          instruction:
+            'Control the descent over 3 slow seconds back into the paused bottom stretch, eliminating any Achilles-tendon bouncing between reps.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Ankles travel straight up and down — avoid rolling onto the outer pinky-toe edges.' },
+        { category: 'Stance', cue: 'Feet hip-width and roughly parallel; knees remain straight throughout the entire set.' },
+        { category: 'Bracing', cue: 'Stand tall with hips level and ribs stacked — never use fingertips to pull yourself up.' },
+        { category: 'Breathing', cue: 'Exhale rising tall; inhale slowly lowering into the 2-second stretch.' },
+        { category: 'ROM', cue: 'Full bottom heel drop AND full high peak rise on every single rep.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Bouncing rapidly at the bottom',
+          whyItMatters: 'Lets elastic Achilles tendon recoil do the work instead of the calf muscle.',
+          fix: 'Pause quietly for 2 full seconds in the deep bottom stretch on every rep.',
+        },
+        {
+          mistake: 'Rolling ankles outward on the way up',
+          whyItMatters: 'Reduces big-toe drive and stresses the outer ankle ligaments.',
+          fix: 'Focus on pushing straight down through the pad beneath your big toe and second toe.',
+        },
+        {
+          mistake: 'Bending the knees to heave up',
+          whyItMatters: 'Turns the straight-knee gastrocnemius exercise into momentum.',
+          fix: 'Keep thighs quiet and straight throughout every rep.',
+        },
+      ],
+      safetyNotes: [
+        'Use a non-slip step edge and keep fingertips close to a sturdy wall or handrail for balance.',
+        'If Achilles tendon soreness flares, limit bottom drop slightly to flat floor level temporarily.',
+      ],
+      easierVariant: 'Flat-floor Standing Calf Raise holding a wall lightly',
+      harderVariant: 'Single-Leg Standing Calf Raise holding one dumbbell',
+    },
+    relatedSlugs: ['seated-calf-raise', 'barbell-back-squat', 'dead-bug'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Standing Calf Raises',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/73/standing-calf-raises-wall/',
+      },
+      {
+        title: 'ExRx.net — Gastrocnemius / Standing Calf Directory',
+        url: 'https://exrx.net/Lists/ExList/CalfWt#Gastrocnemius',
+      },
+    ],
+    reviewedAt: '2026-12-24',
+  },
+  {
+    slug: 'seated-calf-raise',
+    name: 'Seated Calf Raise',
+    altNames: ['Machine Seated Calf Raise', 'Soleus Calf Raise'],
+    category: 'strength',
+    primaryMuscle: 'calves',
+    bodyViews: ['back'],
+    equipment: 'machine',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'push',
+    grip: 'Hands lightly stabilizing thigh pad handles',
+    starterPrescription: '3 × 12–15 reps',
+    tempo: { eccentric: 3, bottomPause: 2, concentric: 1, topPause: 1 },
+    breathing: 'Exhale driving knee pads upward; inhale lowering into a 2-second bottom stretch.',
+    activations: [
+      { muscleId: 'calves', label: 'Calves (Soleus Focus)', role: 'primary', percentEstimate: 94 },
+      { muscleId: 'quads', label: 'Knee / Thigh Brace', role: 'stabilizer', percentEstimate: 6 },
+    ],
+    vectorFrames: [
+      {
+        id: 'seatcalf-1',
+        phaseLabel: '1. Deep Stretch',
+        cueCaption: 'Knees bent 90° under thigh pad, balls of feet on lip, heels dropped low for 2 seconds.',
+        svgComponentKey: 'seatcalf-stretch',
+      },
+      {
+        id: 'seatcalf-2',
+        phaseLabel: '2. Peak Lift',
+        cueCaption: 'Press through big-toe pads until ankles extend fully; pause 1 second at top.',
+        svgComponentKey: 'seatcalf-top',
+      },
+      {
+        id: 'seatcalf-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Control the lever downward over 3 seconds back into the paused stretched position.',
+        svgComponentKey: 'seatcalf-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/seated-calf-raise.webp',
+      alt: 'Medical-textbook style anatomical illustration of a seated calf raise machine from rear-side view highlighting primary lower soleus calf muscles in red, secondary upper calf in orange, and knee stabilizers in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Rear-side 3/4 seated view • peak lift',
+    },
+    formGuide: {
+      summary:
+        'A bent-knee calf machine isolation drill targeting the deep soleus muscle beneath the gastrocnemius for lower-leg thickness, endurance, and ankle stability.',
+      steps: [
+        {
+          title: 'Adjust pad height & foot placement',
+          instruction:
+            'Sit upright on the machine with the balls of both feet resting firmly on the footrest lip, toes pointing straight ahead. Adjust the thigh pad snugly just above your knees (never directly on the kneecap) so knees sit near 90°.',
+        },
+        {
+          title: 'Unrack & drop into bottom stretch',
+          instruction:
+            'Push up slightly to release the safety handle. Inhale and slowly lower your heels as far down as comfortably possible beneath the footplate, pausing quietly for 2 full seconds.',
+        },
+        {
+          title: 'Drive pads tall through big toes',
+          instruction:
+            'Exhale and extend your ankles forcefully but smoothly to lift the pads as high as possible, driving through the inner ball of each foot. Squeeze for 1 full second at peak height.',
+        },
+        {
+          title: 'Control descent & re-lock safety',
+          instruction:
+            'Lower over 3 slow seconds into the next stretch without bouncing. After the last rep, raise the heels slightly and swing the safety catch fully back in place before relaxing.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Pad rests squarely on the lower thighs just behind the kneecap — never pinching joints.' },
+        { category: 'Stance', cue: 'Toes forward, ankles straight (no outer rolling at peak contraction).' },
+        { category: 'Bracing', cue: 'Sit tall with neutral back; avoid using arms to lift the handle.' },
+        { category: 'Breathing', cue: 'Exhale pressing pads upward; inhale controlling down to bottom stretch.' },
+        { category: 'ROM', cue: 'Full deep 2-second bottom stretch + 1-second peak hold every rep.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Using heavy weight with tiny 2-inch bounces',
+          whyItMatters: 'Completely skips the soleus stretch and loads the tendon unevenly.',
+          fix: 'Cut the weight by 30% and hold a calm 2-second dead stop at the bottom.',
+        },
+        {
+          mistake: 'Positioning pads too close to the shins or kneecaps',
+          whyItMatters: 'Creates awkward leverage and painful knee compression.',
+          fix: 'Slide feet/seat so the pads settle firmly across the distal thighs just above the knees.',
+        },
+        {
+          mistake: 'Forgetting to re-engage the safety handle',
+          whyItMatters: 'Drops weight abruptly onto cramped ankles at the end of a hard set.',
+          fix: 'Visually confirm the safety bar rests solidly on the catch before stepping off.',
+        },
+      ],
+      safetyNotes: [
+        'Use a towel or pad sleeve if the thigh pads dig into the skin under moderate loads.',
+        'Stand carefully after high-rep soleus sets to avoid tripping while calves are fatigued.',
+      ],
+      easierVariant: 'Seated Dumbbell Calf Raise (dumbbells resting on knees, feet on a low block)',
+      harderVariant: 'Single-Leg Seated Calf Raise or 3-second bottom pause',
+    },
+    relatedSlugs: ['standing-calf-raise', 'barbell-back-squat', 'dead-bug'],
+    sources: [
+      {
+        title: 'ExRx.net — Lever Seated Calf Raise (Soleus)',
+        url: 'https://exrx.net/WeightExercises/Soleus/LVSeatedCalfRaise.html',
+      },
+      {
+        title: 'WeightTraining.Guide — Seated Calf Raise Instructions',
+        url: 'https://weighttraining.guide/exercises/seated-calf-raise/',
+      },
+    ],
+    reviewedAt: '2026-12-24',
+  },
+  {
+    slug: 'glute-bridge',
+    name: 'Glute Bridge',
+    altNames: ['Bodyweight Glute Bridge', 'Floor Hip Bridge'],
+    category: 'strength',
+    primaryMuscle: 'glutes',
+    bodyViews: ['back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'hinge',
+    grip: 'Arms flat on floor beside hips for balance',
+    starterPrescription: '3 × 12–15 reps',
+    tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 2 },
+    breathing: 'Exhale driving hips up through heels; inhale lowering softly to mat.',
+    activations: [
+      { muscleId: 'glutes', label: 'Glutes', role: 'primary', percentEstimate: 64 },
+      { muscleId: 'hamstrings', label: 'Hamstrings', role: 'secondary', percentEstimate: 22 },
+      { muscleId: 'core', label: 'Core (Ribs Down)', role: 'stabilizer', percentEstimate: 14 },
+    ],
+    vectorFrames: [
+      {
+        id: 'bridge-1',
+        phaseLabel: '1. Floor Setup',
+        cueCaption: 'Lie supine, knees bent with heels ~6–8 in from glutes, shins vertical at top height.',
+        svgComponentKey: 'bridge-setup',
+      },
+      {
+        id: 'bridge-2',
+        phaseLabel: '2. Squeeze Top',
+        cueCaption: 'Drive through heels, squeeze glutes hard to straight knee–hip–shoulder line; pause 2s.',
+        svgComponentKey: 'bridge-lift',
+      },
+      {
+        id: 'bridge-3',
+        phaseLabel: '3. Smooth Lower',
+        cueCaption: 'Lower hips evenly back to mat over 2s keeping ribs down — avoid arching lower back.',
+        svgComponentKey: 'bridge-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/glute-bridge.webp',
+      alt: 'Medical-textbook style anatomical illustration of the floor glute bridge highlighting primary glutes in red, secondary hamstrings in orange, and stabilizing core in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Low side-3/4 view • peak hip bridge',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'An accessible floor hip-extension drill that teaches crisp glute contraction and posterior pelvic control without arching the lower back.',
+      steps: [
+        {
+          title: 'Set heels beneath knees',
+          instruction:
+            'Lie flat on your back on a mat with arms resting comfortably by your sides (palms down). Bend your knees and plant feet hip-width apart so shins sit roughly vertical when hips lift.',
+        },
+        {
+          title: 'Brace ribs down gently',
+          instruction:
+            'Take a calm breath and draw your lower ribs softly downward so your lower back rests gently neutral against the mat before lifting.',
+        },
+        {
+          title: 'Drive through heels & lock glutes',
+          instruction:
+            'Exhale and push evenly through your heels and midfoot to lift your hips until knees, hips, and shoulders form one straight diagonal line. Squeeze your glutes firmly for 2 full seconds.',
+        },
+        {
+          title: 'Lower smoothly under control',
+          instruction:
+            'Inhale and lower hips steadily over 2 seconds back to lightly touch the mat before beginning the next controlled rep.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Straight knee–hip–shoulder line at top — avoid flaring ribs upward into a low-back arch.' },
+        { category: 'Stance', cue: 'Feet flat hip-width; shins vertical at top (walk feet slightly closer if hamstrings cramp).' },
+        { category: 'Bracing', cue: 'Light abdominal brace keeps hip extension coming from the glutes rather than the spine.' },
+        { category: 'Breathing', cue: 'Exhale rising; inhale lowering slowly.' },
+        { category: 'ROM', cue: 'Pause 2 full seconds at peak hip lockout squeezing glutes hard.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Pushing hips too high by arching the lower back',
+          whyItMatters: 'Shifts pressure straight into lumbar joints instead of finishing the glutes.',
+          fix: 'Stop once torso and thighs align; tuck the tailbone very slightly at the top.',
+        },
+        {
+          mistake: 'Hamstrings cramping before glutes fatigue',
+          whyItMatters: 'Happens when feet sit too far forward away from the hips.',
+          fix: 'Slide heels ~2–3 inches closer to your glutes and drive straight through the heels.',
+        },
+        {
+          mistake: 'Knees collapsing inward during ascent',
+          whyItMatters: 'Reduces gluteus medius stabilization.',
+          fix: 'Keep knees tracking directly over your second toes.',
+        },
+      ],
+      safetyNotes: [
+        'One of the safest starting glute drills for beginners and anyone easing back from lower-back stiffness.',
+        'Avoid pushing weight onto the neck — shoulder blades stay anchored firmly on the floor.',
+      ],
+      easierVariant: 'Shorter 1-second hold Glute Bridge with feet comfortably flat',
+      harderVariant: 'Single-Leg Glute Bridge or Dumbbell/Barbell Hip Thrust',
+    },
+    relatedSlugs: ['barbell-hip-thrust', 'bird-dog', 'dumbbell-romanian-deadlift'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Glute Bridge',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/',
+      },
+      {
+        title: 'NASM Exercise Library — Floor Bridge',
+        url: 'https://www.nasm.org/exercise-library/floor-bridge',
+      },
+    ],
+    reviewedAt: '2026-12-24',
+  },
+  {
+    slug: 'barbell-hip-thrust',
+    name: 'Barbell Hip Thrust',
+    altNames: ['Bench Hip Thrust', 'Loaded Hip Thrust'],
+    category: 'strength',
+    primaryMuscle: 'glutes',
+    bodyViews: ['back'],
+    equipment: 'barbell',
+    difficulty: 'intermediate',
+    mechanic: 'compound',
+    force: 'hinge',
+    grip: 'Hands steadying padded bar across hip crease',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 1 },
+    breathing: 'Inhale lowering hips; exhale locking glutes tall at the top.',
+    activations: [
+      { muscleId: 'glutes', label: 'Glutes', role: 'primary', percentEstimate: 70 },
+      { muscleId: 'hamstrings', label: 'Hamstrings', role: 'secondary', percentEstimate: 15 },
+      { muscleId: 'quads', label: 'Quads (Shin Brace)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'core', label: 'Core (Neutral Ribs)', role: 'stabilizer', percentEstimate: 5 },
+    ],
+    vectorFrames: [
+      {
+        id: 'hipthrust-1',
+        phaseLabel: '1. Bench Setup',
+        cueCaption: 'Lower shoulder blades anchored on sturdy bench edge, padded bar across hips, shins set.',
+        svgComponentKey: 'hipthrust-setup',
+      },
+      {
+        id: 'hipthrust-2',
+        phaseLabel: '2. Top Lockout',
+        cueCaption: 'Drive through heels to horizontal torso & vertical shins (~90° knees); chin tucked forward.',
+        svgComponentKey: 'hipthrust-top',
+      },
+      {
+        id: 'hipthrust-3',
+        phaseLabel: '3. Hinge Lower',
+        cueCaption: 'Hinge upper back & torso together as one rigid plank over 2s; keep glutes engaged.',
+        svgComponentKey: 'hipthrust-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/barbell-hip-thrust.webp',
+      alt: 'Medical-textbook style anatomical illustration of the barbell hip thrust highlighting primary glutes in red, secondary hamstrings and quads in orange, and stabilizing core in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 bench view • top lockout',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A bench-supported loaded hip hinge maximizing peak glute contraction at horizontal lockout while keeping the lower back completely protected.',
+      steps: [
+        {
+          title: 'Anchor upper back & pad the bar',
+          instruction:
+            'Sit on the floor with a sturdy bench (pushed against a wall or weighted rack so it cannot slide) positioned right behind you. Wrap a thick pad around the barbell, roll it over your hip crease, and rest the lower edge of your shoulder blades across the bench.',
+        },
+        {
+          title: 'Set feet for vertical shins at top',
+          instruction:
+            'Plant feet flat shoulder-width apart (toes angled slightly outward ~10–20°). Slide heels in or out so your shins stand roughly vertical (90° knee bend) when your hips reach full top lockout.',
+        },
+        {
+          title: 'Drive hips up with chin tucked',
+          instruction:
+            'Keep eyes looking forward toward your knees (do not throw your head back onto the bench). Exhale and drive powerfully through your heels until torso and thighs form a flat tabletop line, holding a crisp 1-second glute squeeze.',
+        },
+        {
+          title: 'Hinge smoothly down as one unit',
+          instruction:
+            'Inhale and lower hips steadily over 2 seconds — pivoting smoothly across the bench edge with ribs and pelvis moving together — pause lightly, and drive up again.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Shins stand vertical at lockout; chin remains softly tucked gazing forward.' },
+        { category: 'Stance', cue: 'Tripod foot flat on floor; knees track cleanly over toes without caving inward.' },
+        { category: 'Bracing', cue: 'Ribs stay gently down and torso moves as one rigid plank (no lower-back snapping).' },
+        { category: 'Breathing', cue: 'Exhale driving up; inhale controlling hips downward.' },
+        { category: 'ROM', cue: 'Full horizontal hip lockout with 1-second peak glute squeeze every rep.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Head/neck craning backward onto the bench',
+          whyItMatters: 'Encourages rib flare and lower-back hyperextension at the top.',
+          fix: 'Keep chin softly tucked and look straight ahead at your thighs/knees.',
+        },
+        {
+          mistake: 'Feet positioned too close or too far away',
+          whyItMatters: 'Too close biases quads; too far biases hamstrings/cramping.',
+          fix: 'Adjust stance until shins hit straight 90° vertical at top lockout.',
+        },
+        {
+          mistake: 'Using an unanchored bench that slides backward',
+          whyItMatters: 'Safety hazard under loaded barbell reps.',
+          fix: 'Always wedge the bench firmly against a wall, rack frame, or heavy plates.',
+        },
+      ],
+      safetyNotes: [
+        'Use a thick barbell foam pad or folded mat across the hip crease to avoid bruising.',
+        'Start light or with a single dumbbell across your hips while dialing in bench height and foot spacing.',
+      ],
+      easierVariant: 'Bodyweight Glute Bridge or Dumbbell Hip Thrust',
+      harderVariant: '2-Second Top-Pause Hip Thrust or B-Stance (single-leg bias) Hip Thrust',
+    },
+    relatedSlugs: ['glute-bridge', 'dumbbell-romanian-deadlift', 'barbell-back-squat'],
+    sources: [
+      {
+        title: 'BarBend — Hip Thrust Exercise Guide',
+        url: 'https://barbend.com/hip-thrust-exercise-guide/',
+      },
+      {
+        title: 'WeightTraining.Guide — Barbell Hip Thrust Instructions',
+        url: 'https://weighttraining.guide/exercises/barbell-hip-thrust/',
+      },
+    ],
+    reviewedAt: '2026-12-24',
+  },
+  {
+    slug: 'dumbbell-reverse-lunge',
+    name: 'Dumbbell Reverse Lunge',
+    altNames: ['Dumbbell Rear Lunge', 'Step-Back Lunge'],
+    category: 'strength',
+    primaryMuscle: 'quads',
+    bodyViews: ['front', 'back'],
+    equipment: 'dumbbells',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'squat',
+    grip: 'Neutral grip at sides, arms hanging relaxed',
+    starterPrescription: '3 × 8–10 reps / leg',
+    tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Inhale stepping back and lowering; exhale driving tall through the front foot.',
+    activations: [
+      { muscleId: 'quads', label: 'Quads (Lead Leg)', role: 'primary', percentEstimate: 48 },
+      { muscleId: 'glutes', label: 'Glutes', role: 'secondary', percentEstimate: 34 },
+      { muscleId: 'hamstrings', label: 'Hamstrings', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'core', label: 'Core (Balance)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'revlunge-1',
+        phaseLabel: '1. Tall Start',
+        cueCaption: 'Feet hip-width on railroad tracks (not tightrope), dumbbells hanging quietly at sides.',
+        svgComponentKey: 'revlunge-setup',
+      },
+      {
+        id: 'revlunge-2',
+        phaseLabel: '2. Step Back',
+        cueCaption: 'Lower back knee softly toward floor (~90°/90° bends), front heel flat, slight ~10° forward lean.',
+        svgComponentKey: 'revlunge-bottom',
+      },
+      {
+        id: 'revlunge-3',
+        phaseLabel: '3. Drive Up',
+        cueCaption: 'Push cleanly through the front mid-foot & heel to stand tall back to the start position.',
+        svgComponentKey: 'revlunge-drive',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/dumbbell-reverse-lunge.webp',
+      alt: 'Medical-textbook style anatomical illustration of the dumbbell reverse lunge highlighting primary lead quads in red, secondary glutes and hamstrings in orange, and stabilizing core in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 view • bottom lunge position',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A knee-friendly unilateral squat stepping backward to build balanced quad and glute strength while challenging hip stability on each leg.',
+      steps: [
+        {
+          title: 'Stand tall on railroad tracks',
+          instruction:
+            'Hold dumbbells neutrally at your sides with shoulders relaxed down. Stand feet roughly hip-width apart — imagine standing on parallel railroad tracks rather than a narrow tightrope for better balance.',
+        },
+        {
+          title: 'Step smoothly straight back',
+          instruction:
+            'Inhale and take a measured step straight backward onto the ball of your trailing foot, keeping hips level and squared straight ahead.',
+        },
+        {
+          title: 'Lower until both knees sit near 90°',
+          instruction:
+            'Lower straight down with control until your back knee hovers ~1 inch above the floor (never slamming hard). Allow a light natural ~10° torso lean while keeping your entire front foot glued flat.',
+        },
+        {
+          title: 'Drive through the front leg to stand',
+          instruction:
+            'Exhale and push firmly through the front heel and mid-foot (avoid launching lazily off the back toes) to return smoothly to standing. Alternate sides or complete all reps per leg.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Stance', cue: 'Step straight back hip-width ("railroad tracks") — never directly behind the front heel.' },
+        { category: 'Alignment', cue: 'Front knee tracks cleanly over toes; torso remains tall with neutral spine.' },
+        { category: 'Bracing', cue: 'Light core tension keeps hips level side-to-side with zero leaning.' },
+        { category: 'Breathing', cue: 'Inhale lowering into the step-back; exhale driving up.' },
+        { category: 'ROM', cue: 'Control back knee gently to ~1 inch above mat with front heel grounded flat.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Stepping directly behind the lead foot ("tightrope")',
+          whyItMatters: 'Destroys balance and wobbles the front knee.',
+          fix: 'Keep feet separated hip-width wide throughout the entire step back.',
+        },
+        {
+          mistake: 'Banging the back knee hard into the floor',
+          whyItMatters: 'Risks kneecap bruising and loses eccentric quad tension.',
+          fix: 'Stop quietly ~1 inch above the floor (or tap softly onto a foam mat).',
+        },
+        {
+          mistake: 'Front heel lifting off the ground',
+          whyItMatters: 'Step is too short and shifts excessive shear force to the front kneecap.',
+          fix: 'Take a slightly longer step backward so the front shin remains balanced.',
+        },
+      ],
+      safetyNotes: [
+        'Easier on sensitive knees than forward lunges because the front shin stays steadier during deceleration.',
+        'Start with bodyweight holding onto a rack/chair lightly if balance feels shaky.',
+      ],
+      easierVariant: 'Bodyweight Reverse Lunge with fingertip balance support',
+      harderVariant: 'Front-Foot-Elevated Deficit Reverse Lunge or Bulgarian Split Squat',
+    },
+    relatedSlugs: ['barbell-back-squat', 'barbell-hip-thrust', 'dumbbell-romanian-deadlift'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Reverse Lunge',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/319/reverse-lunge/',
+      },
+      {
+        title: 'WeightTraining.Guide — Dumbbell Rear Lunge Guide',
+        url: 'https://weighttraining.guide/exercises/dumbbell-rear-lunge-exercise-instructions-and-video/',
+      },
+    ],
+    reviewedAt: '2026-12-24',
+  },
+  {
+    slug: 'dumbbell-romanian-deadlift',
+    name: 'Dumbbell Romanian Deadlift',
+    altNames: ['Dumbbell RDL', 'DB Hip Hinge'],
+    category: 'strength',
+    primaryMuscle: 'hamstrings',
+    bodyViews: ['back'],
+    equipment: 'dumbbells',
+    difficulty: 'intermediate',
+    mechanic: 'compound',
+    force: 'hinge',
+    grip: 'Overhand/neutral close against front/side thighs',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Deep breath & brace before hinging; exhale standing tall through hips.',
+    activations: [
+      { muscleId: 'hamstrings', label: 'Hamstrings', role: 'primary', percentEstimate: 52 },
+      { muscleId: 'glutes', label: 'Glutes', role: 'secondary', percentEstimate: 28 },
+      { muscleId: 'lower-back', label: 'Lower Back (Isometric)', role: 'stabilizer', percentEstimate: 14 },
+      { muscleId: 'forearms', label: 'Forearms (Grip)', role: 'stabilizer', percentEstimate: 6 },
+    ],
+    vectorFrames: [
+      {
+        id: 'rdl-1',
+        phaseLabel: '1. Tall Setup',
+        cueCaption: 'Feet hip-width, slight soft knees, shoulders packed down & dumbbells grazing front thighs.',
+        svgComponentKey: 'rdl-setup',
+      },
+      {
+        id: 'rdl-2',
+        phaseLabel: '2. Hip Hinge',
+        cueCaption: 'Push hips straight back keeping spine flat & dumbbells close to shins to mid-shin stretch.',
+        svgComponentKey: 'rdl-hinge',
+      },
+      {
+        id: 'rdl-3',
+        phaseLabel: '3. Stand Tall',
+        cueCaption: 'Drive hips forward smoothly squeezing glutes at upright lockout — zero lower-back lean back.',
+        svgComponentKey: 'rdl-stand',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/dumbbell-romanian-deadlift.webp',
+      alt: 'Medical-textbook style anatomical illustration of the dumbbell Romanian deadlift highlighting primary hamstrings in red, secondary glutes in orange, and stabilizing lower back and forearms in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 view • mid-shin hinge stretch',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'The signature free-weight hip hinge developing long hamstring strength, glute extension power, and rock-solid neutral spinal bracing.',
+      steps: [
+        {
+          title: 'Stand tall with soft knees & packed lats',
+          instruction:
+            'Stand feet hip-width apart holding dumbbells snugly against the fronts or outer fronts of your thighs. Unlock knees softly (~10–15° bend — keep this exact angle locked), pull shoulder blades slightly back and down, and brace your midsection.',
+        },
+        {
+          title: 'Push hips straight back like closing a door',
+          instruction:
+            'Inhale and hinge smoothly backward — imagine pressing your glutes straight back toward a wall behind you while letting the dumbbells "shave" closely down the front of your thighs and shins.',
+        },
+        {
+          title: 'Pause at peak hamstring stretch',
+          instruction:
+            'Stop descending as soon as your hips stop traveling backward (usually around knee-to-mid-shin level) with a deep hamstring stretch and completely flat neutral spine. Pause quietly for 1 full second.',
+        },
+        {
+          title: 'Drive hips forward to tall lockout',
+          instruction:
+            'Exhale and push through your mid-foot/heels, sweeping your hips forward until standing tall and vertical squeezing glutes softly — never lean backward past straight.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Spine remains rigidly flat from head to tailbone (tuck chin gently to neutral).' },
+        { category: 'Grip', cue: 'Dumbbells stay glued right beside legs — never drifting forward into empty air.' },
+        { category: 'Bracing', cue: '360° trunk brace locked before hips hinge back; lats stay tight.' },
+        { category: 'Breathing', cue: 'Inhale/brace at the top; exhale steadily on the return past knee height.' },
+        { category: 'ROM', cue: 'Stop when hips quit moving back — reaching lower only rounds the lumbar spine.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Rounding the lower back chasing the floor',
+          whyItMatters: 'Shifts tension straight off the hamstrings onto lumbar spinal discs.',
+          fix: 'Stop at mid-shin (or right below knees) the instant your hips stop pushing backward.',
+        },
+        {
+          mistake: 'Letting the dumbbells drift far forward ahead of shins',
+          whyItMatters: 'Multiplies lower-back lever stress immediately.',
+          fix: 'Keep lats squeezed and brush weights snugly down the fronts of your legs.',
+        },
+        {
+          mistake: 'Bending knees more and turning it into a squat',
+          whyItMatters: 'Takes the stretch straight off the hamstrings.',
+          fix: 'Freeze the slight ~15° knee bend and push ONLY the hips backward.',
+        },
+      ],
+      safetyNotes: [
+        'Practice the bodyweight dowel/wall-touch hip hinge before loading heavier dumbbells.',
+        'Use lifting straps only if forearm grip fails consistently before your hamstrings.',
+      ],
+      easierVariant: 'Lighter Dumbbell RDL stopping cleanly just below the knees',
+      harderVariant: 'Barbell Romanian Deadlift or Single-Leg Dumbbell RDL',
+    },
+    relatedSlugs: ['lying-leg-curl', 'barbell-hip-thrust', '45-back-extension'],
+    sources: [
+      {
+        title: 'BarBend — Romanian Deadlift Complete Guide',
+        url: 'https://barbend.com/romanian-deadlift/',
+      },
+      {
+        title: 'WeightTraining.Guide — Dumbbell Straight-Leg / Hinge Guide',
+        url: 'https://weighttraining.guide/exercises/dumbbell-straight-leg-deadlift/',
+      },
+    ],
+    reviewedAt: '2026-12-24',
+  },
+  {
+    slug: 'lying-leg-curl',
+    name: 'Lying Leg Curl',
+    altNames: ['Prone Hamstring Curl', 'Machine Lying Leg Curl'],
+    category: 'strength',
+    primaryMuscle: 'hamstrings',
+    bodyViews: ['back'],
+    equipment: 'machine',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'Side handles gripped lightly for hip stability',
+    starterPrescription: '3 × 10–15 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
+    breathing: 'Exhale curling pad smoothly toward glutes; inhale lowering over 3 seconds.',
+    activations: [
+      { muscleId: 'hamstrings', label: 'Hamstrings', role: 'primary', percentEstimate: 86 },
+      { muscleId: 'calves', label: 'Calves (Knee Assist)', role: 'secondary', percentEstimate: 14 },
+    ],
+    vectorFrames: [
+      {
+        id: 'legcurl-1',
+        phaseLabel: '1. Pad Setup',
+        cueCaption: 'Knees lined up just past bench edge/pivot axle; ankle pad snug above heels; hips pressed down.',
+        svgComponentKey: 'legcurl-setup',
+      },
+      {
+        id: 'legcurl-2',
+        phaseLabel: '2. Curl & Squeeze',
+        cueCaption: 'Exhale and bend knees curling pad smoothly toward glutes; keep hips glued flat to pad.',
+        svgComponentKey: 'legcurl-curl',
+      },
+      {
+        id: 'legcurl-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Extend knees steadily over 3s to near-straight bottom stretch without slamming stack.',
+        svgComponentKey: 'legcurl-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/lying-leg-curl.webp',
+      alt: 'Medical-textbook style anatomical illustration of the lying leg curl machine highlighting primary hamstrings in red and secondary gastrocnemius calves in orange.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 prone machine view • peak curl',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A direct prone knee-flexion machine isolation exercise targeting the hamstrings thoroughly with zero lower-back bracing fatigue.',
+      steps: [
+        {
+          title: 'Align knee joints with machine pivot',
+          instruction:
+            'Lie face down on the padded bench so your kneecaps sit just past the lower edge of the pad, aligned cleanly with the machine’s pivot axis. Position the ankle roller snugly just above your heels (Achilles region).',
+        },
+        {
+          title: 'Anchor hips gently into the pad',
+          instruction:
+            'Hold the front/side handles lightly and lightly engage your glutes/abs to press the front of your hips comfortably down into the bench pad. Keep your neck neutral looking slightly down.',
+        },
+        {
+          title: 'Curl heels cleanly toward glutes',
+          instruction:
+            'Exhale and flex strictly at the knees, sweeping the roller smoothly upward toward the backs of your thighs while keeping hips pinned flat — pause 1 full second at peak squeeze.',
+        },
+        {
+          title: 'Lower over 3 slow seconds',
+          instruction:
+            'Inhale and lower the weight smoothly until legs are nearly straight (keep light tension without slamming the weight stack or hyperextending knees).',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Knees line up directly beside the machine pivot bolt for natural joint tracking.' },
+        { category: 'Bracing', cue: 'Front of pelvis/hips stay continuously glued against the bench pad.' },
+        { category: 'Grip', cue: 'Light steady grip on handles — avoid violently yanking the torso upward.' },
+        { category: 'Breathing', cue: 'Exhale curling upward; inhale lowering down.' },
+        { category: 'ROM', cue: 'Full controlled stretch near straight knees and crisp 1s peak contraction.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Hips popping high off the bench during hard reps',
+          whyItMatters: 'Shortens hamstring leverage and forces the lower back to arch hard.',
+          fix: 'Drop the pin weight by 15–20% and actively pin your hip bones into the bench.',
+        },
+        {
+          mistake: 'Ankle pad placed too high on the calves',
+          whyItMatters: 'Feels unstable and shortens knee-flexion leverage.',
+          fix: 'Slide the roller down right behind the Achilles just above the heel.',
+        },
+        {
+          mistake: 'Dropping legs down fast to slam the stack',
+          whyItMatters: 'Misses eccentric hamstring work and jars the knee.',
+          fix: 'Use a smooth 3-second lowering tempo pausing gently before bottoming out.',
+        },
+      ],
+      safetyNotes: [
+        'Keep toes relaxed/slightly flexed comfortably if pointing toes causes calf cramping.',
+        'Stop immediately if sharp discomfort occurs behind the knee joint.',
+      ],
+      easierVariant: 'Lighter pin weight or alternating Single-Leg Stability-Ball Curl',
+      harderVariant: '2-Down / 1-Up Eccentric Overload Lying Leg Curl or 2s peak pause',
+    },
+    relatedSlugs: ['dumbbell-romanian-deadlift', 'seated-calf-raise', 'glute-bridge'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Lying Hamstrings Curl',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/153/lying-hamstrings-curl/',
+      },
+      {
+        title: 'WeightTraining.Guide — Lying Leg Curl Instructions',
+        url: 'https://weighttraining.guide/exercises/lying-leg-curl/',
+      },
+    ],
+    reviewedAt: '2026-12-24',
+  },
+];
