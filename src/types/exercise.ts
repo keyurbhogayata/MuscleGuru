@@ -1,0 +1,184 @@
+export type MuscleId =
+  | 'chest'
+  | 'upper-back-lats'
+  | 'lower-back'
+  | 'shoulders'
+  | 'biceps'
+  | 'triceps'
+  | 'forearms'
+  | 'core'
+  | 'glutes'
+  | 'quads'
+  | 'hamstrings'
+  | 'calves';
+
+export type BodyView = 'front' | 'back';
+
+// Progressive body-map granularity levels (v1 ships 'standard';
+// 'intermediate', 'detailed', and 'joints' expand in later sprints).
+export type MapLayer = 'standard' | 'intermediate' | 'detailed' | 'joints';
+
+// Future-proof modality categories (v1 POC ships 'strength';
+// stretches, mobility, cardio, yoga-pilates, and recovery arrive later).
+export type ExerciseCategory =
+  | 'strength'
+  | 'stretch'
+  | 'mobility'
+  | 'cardio'
+  | 'yoga-pilates'
+  | 'recovery';
+
+export type Equipment = 'bodyweight' | 'dumbbells' | 'barbell' | 'cable' | 'machine';
+export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
+export type Mechanic = 'compound' | 'isolation';
+export type ForceType = 'push' | 'pull' | 'hinge' | 'squat' | 'carry' | 'isometric';
+export type MuscleRole = 'primary' | 'secondary' | 'stabilizer';
+export type DrawingMode = 'vector' | 'anatomy';
+
+export interface MuscleDefinition {
+  id: MuscleId;
+  name: string;
+  latinName: string;
+  views: BodyView[];
+  description: string;
+  plannedSubMuscles: string[]; // Shown transparently on POC coming-soon cards & future map roadmap
+  mapLayer: MapLayer;
+  parentMuscleId?: MuscleId;
+  plannedV1Count: number; // Always 2 in the 24-exercise v1 plan
+}
+
+export interface MuscleActivation {
+  muscleId: MuscleId;
+  label: string;
+  role: MuscleRole;
+  percentEstimate: number; // Illustrative learning guide; sums to 100
+}
+
+export type VectorPoseKey =
+  | 'pushup-setup'
+  | 'pushup-bottom'
+  | 'pushup-press'
+  | 'row-setup'
+  | 'row-pull'
+  | 'row-lower'
+  | 'squat-setup'
+  | 'squat-bottom'
+  | 'squat-drive'
+  | 'bench-setup'
+  | 'bench-bottom'
+  | 'bench-press'
+  | 'pulldown-setup'
+  | 'pulldown-pull'
+  | 'pulldown-return'
+  | 'ohp-setup'
+  | 'ohp-mid'
+  | 'ohp-lockout'
+  | 'latraise-setup'
+  | 'latraise-top'
+  | 'latraise-lower'
+  | 'deadbug-setup'
+  | 'deadbug-reach'
+  | 'deadbug-return'
+  | 'standcalf-stretch'
+  | 'standcalf-top'
+  | 'standcalf-lower'
+  | 'seatcalf-stretch'
+  | 'seatcalf-top'
+  | 'seatcalf-lower'
+  | 'bicepcurl-setup'
+  | 'bicepcurl-mid'
+  | 'bicepcurl-top'
+  | 'hammer-setup'
+  | 'hammer-mid'
+  | 'hammer-top'
+  | 'pushdown-setup'
+  | 'pushdown-press'
+  | 'pushdown-return'
+  | 'ohtricep-setup'
+  | 'ohtricep-stretch'
+  | 'ohtricep-press'
+  | 'deadhang-grip'
+  | 'deadhang-hang'
+  | 'deadhang-release'
+  | 'wristcurl-stretch'
+  | 'wristcurl-curl'
+  | 'wristcurl-lower'
+  | 'plank-setup'
+  | 'plank-hold'
+  | 'plank-cue'
+  | 'birddog-setup'
+  | 'birddog-reach'
+  | 'birddog-return'
+  | 'backext-setup'
+  | 'backext-hinge'
+  | 'backext-top'
+  | 'bridge-setup'
+  | 'bridge-lift'
+  | 'bridge-lower'
+  | 'hipthrust-setup'
+  | 'hipthrust-top'
+  | 'hipthrust-lower'
+  | 'revlunge-setup'
+  | 'revlunge-bottom'
+  | 'revlunge-drive'
+  | 'rdl-setup'
+  | 'rdl-hinge'
+  | 'rdl-stand'
+  | 'legcurl-setup'
+  | 'legcurl-curl'
+  | 'legcurl-lower';
+
+export interface VectorFrameSpec {
+  id: string;
+  phaseLabel: string;
+  cueCaption: string;
+  svgComponentKey: VectorPoseKey;
+}
+
+export interface ExerciseFormGuide {
+  summary: string;
+  steps: { title: string; instruction: string }[];
+  properFormChecklist: {
+    category: 'Alignment' | 'Grip' | 'Stance' | 'Bracing' | 'Breathing' | 'ROM';
+    cue: string;
+  }[];
+  commonMistakes: { mistake: string; whyItMatters: string; fix: string }[];
+  safetyNotes: string[];
+  easierVariant: string;
+  harderVariant?: string;
+}
+
+export interface Exercise {
+  slug: string;
+  name: string;
+  altNames: string[];
+  category: ExerciseCategory;
+  primaryMuscle: MuscleId;
+  bodyViews: BodyView[];
+  equipment: Equipment;
+  difficulty: Difficulty;
+  mechanic: Mechanic;
+  force: ForceType;
+  grip: string;
+  starterPrescription: string;
+  tempo: {
+    eccentric: number;
+    bottomPause: number;
+    concentric: number;
+    topPause: number;
+  };
+  breathing: string;
+  activations: MuscleActivation[];
+  vectorFrames: VectorFrameSpec[];
+  anatomyImage: {
+    src: string;
+    alt: string;
+    aspectRatio: '16/10';
+    cameraAngle: string;
+    status?: 'ready' | 'pending';
+  };
+  formGuide: ExerciseFormGuide;
+  relatedSlugs: string[];
+  sources: { title: string; url: string }[];
+  reviewedAt: string;
+}
