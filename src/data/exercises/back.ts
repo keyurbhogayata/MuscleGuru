@@ -278,7 +278,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the quadruped bird-dog exercise highlighting primary lower back erectors in red, secondary glutes in orange, and anti-rotation core stabilizers in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 kneeling view • full extension hold',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -393,7 +392,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the 45-degree back extension on a Roman chair highlighting primary lower back erectors in red and secondary glutes and hamstrings in orange.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 view • neutral top alignment',
-      status: 'pending',
     },
     formGuide: {
       summary:

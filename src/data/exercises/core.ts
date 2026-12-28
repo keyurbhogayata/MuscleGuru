@@ -161,7 +161,6 @@ export const CORE_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of a forearm plank highlighting primary core and abs in red, secondary shoulders in orange, and stabilizing glutes and quads in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 low side view • isometric hold',
-      status: 'pending',
     },
     formGuide: {
       summary:

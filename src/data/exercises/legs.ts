@@ -390,7 +390,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the floor glute bridge highlighting primary glutes in red, secondary hamstrings in orange, and stabilizing core in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Low side-3/4 view • peak hip bridge',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -507,7 +506,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the barbell hip thrust highlighting primary glutes in red, secondary hamstrings and quads in orange, and stabilizing core in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 bench view • top lockout',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -624,7 +622,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the dumbbell reverse lunge highlighting primary lead quads in red, secondary glutes and hamstrings in orange, and stabilizing core in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 view • bottom lunge position',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -741,7 +738,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the dumbbell Romanian deadlift highlighting primary hamstrings in red, secondary glutes in orange, and stabilizing lower back and forearms in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 view • mid-shin hinge stretch',
-      status: 'pending',
     },
     formGuide: {
       summary:

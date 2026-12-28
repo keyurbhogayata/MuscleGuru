@@ -46,7 +46,6 @@ export const ARMS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the dumbbell bicep curl showing primary biceps in red, secondary forearms in orange, and stabilizing front delts in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 standing view • mid-curl',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -162,7 +161,6 @@ export const ARMS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the dumbbell hammer curl showing primary biceps and brachialis in red, secondary brachioradialis forearms in orange, and stabilizing front delts in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 standing view • neutral grip',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -278,7 +276,6 @@ export const ARMS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the cable tricep pushdown showing primary triceps horseshoe in red and stabilizing core and forearms in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 standing view • full extension',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -394,7 +391,6 @@ export const ARMS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the overhead dumbbell tricep extension from rear view highlighting primary long-head triceps in red and stabilizing core and shoulders in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Rear-3/4 standing view • stretched bottom',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -510,7 +506,6 @@ export const ARMS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of a bar dead hang highlighting primary forearms and grip flexors in red, secondary lats in orange, and shoulder stabilizers in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 full-body hanging view',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -624,7 +619,6 @@ export const ARMS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of seated dumbbell wrist curls highlighting primary wrist flexor forearms in red and stabilizing biceps in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 seated closeup view • peak curl',
-      status: 'pending',
     },
     formGuide: {
       summary:
