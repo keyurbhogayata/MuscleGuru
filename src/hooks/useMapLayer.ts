@@ -1,16 +1,32 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { STANDARD_BODY_MAP } from '../data/body-map/standard';
-import type { BodyMapLayerSpec, MuscleMapLayer } from '../types/exercise';
+import type { BodyMapLayerSpec, MapZoomRegion, MuscleMapLayer } from '../types/exercise';
 
 const STORAGE_KEY = 'muscleguru_map_layer';
-const AVAILABLE_LAYERS = new Set<MuscleMapLayer>(['standard', 'intermediate']);
+const AVAILABLE_LAYERS = new Set<MuscleMapLayer>(['standard', 'intermediate', 'detailed']);
+const VALID_ZOOMS = new Set<MapZoomRegion>(['full', 'upper', 'core', 'legs']);
 const LAYER_CACHE = new Map<MuscleMapLayer, BodyMapLayerSpec>([
   ['standard', STANDARD_BODY_MAP],
 ]);
 
 function isAvailableLayer(val: string | null): val is MuscleMapLayer {
   return val !== null && AVAILABLE_LAYERS.has(val as MuscleMapLayer);
+}
+
+function isMapZoomRegion(val: string | null): val is MapZoomRegion {
+  return val !== null && VALID_ZOOMS.has(val as MapZoomRegion);
+}
+
+function loadLayerSpec(layer: MuscleMapLayer): Promise<BodyMapLayerSpec> {
+  switch (layer) {
+    case 'intermediate':
+      return import('../data/body-map/intermediate').then((m) => m.INTERMEDIATE_BODY_MAP);
+    case 'detailed':
+      return import('../data/body-map/detailed').then((m) => m.DETAILED_BODY_MAP);
+    case 'standard':
+      return Promise.resolve(STANDARD_BODY_MAP);
+  }
 }
 
 function readStoredLayer(): MuscleMapLayer {
@@ -45,6 +61,7 @@ export function useMapLayer(): [MuscleMapLayer, (next: MuscleMapLayer) => void] 
           const nextParams = new URLSearchParams(prev);
           if (next === 'standard') {
             nextParams.delete('layer');
+            nextParams.delete('zoom');
           } else {
             nextParams.set('layer', next);
           }
@@ -69,6 +86,36 @@ export function useMapLayer(): [MuscleMapLayer, (next: MuscleMapLayer) => void] 
   return [layer, setLayer];
 }
 
+export function useMapZoom(
+  mapLayer: MuscleMapLayer,
+): [MapZoomRegion, (next: MapZoomRegion) => void] {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlZoom = searchParams.get('zoom');
+  const zoom: MapZoomRegion =
+    mapLayer === 'standard' ? 'full' : isMapZoomRegion(urlZoom) ? urlZoom : 'full';
+
+  const setZoom = useCallback(
+    (next: MapZoomRegion) => {
+      if (mapLayer === 'standard' || !VALID_ZOOMS.has(next)) return;
+      setSearchParams(
+        (prev) => {
+          const nextParams = new URLSearchParams(prev);
+          if (next === 'full') {
+            nextParams.delete('zoom');
+          } else {
+            nextParams.set('zoom', next);
+          }
+          return nextParams;
+        },
+        { replace: true },
+      );
+    },
+    [mapLayer, setSearchParams],
+  );
+
+  return [zoom, setZoom];
+}
+
 export function useBodyMapLayer(layer: MuscleMapLayer): {
   spec: BodyMapLayerSpec;
   isLoading: boolean;
@@ -84,23 +131,23 @@ export function useBodyMapLayer(layer: MuscleMapLayer): {
 
   if (prevLayer !== layer) {
     setPrevLayer(layer);
-    if (failedLayer !== null) {
+    if (failedLayer !== null && failedLayer !== layer) {
       setFailedLayer(null);
     }
   }
 
   useEffect(() => {
-    if (!isSupported || LAYER_CACHE.has(layer) || layer !== 'intermediate') {
+    if (!isSupported || LAYER_CACHE.has(layer) || layer === 'standard') {
       return;
     }
 
     let cancelled = false;
 
-    import('../data/body-map/intermediate')
-      .then((mod) => {
-        LAYER_CACHE.set(layer, mod.INTERMEDIATE_BODY_MAP);
+    loadLayerSpec(layer)
+      .then((spec) => {
+        LAYER_CACHE.set(layer, spec);
         if (!cancelled) {
-          setLastLoadedSpec(mod.INTERMEDIATE_BODY_MAP);
+          setLastLoadedSpec(spec);
         }
       })
       .catch(() => {

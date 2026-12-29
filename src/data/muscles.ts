@@ -13,7 +13,7 @@ export const MAP_LAYER_OPTIONS: {
 }[] = [
   { id: 'standard', label: 'Basic', available: true, hint: '12 major muscle groups' },
   { id: 'intermediate', label: 'Intermediate', available: true, hint: '26 sub-groups' },
-  { id: 'detailed', label: 'Advanced', available: false, hint: '38 muscles — coming soon' },
+  { id: 'detailed', label: 'Advanced', available: true, hint: '38 muscles' },
 ];
 
 export const EQUIPMENT_OPTIONS: { id: 'all' | Equipment; label: string }[] = [

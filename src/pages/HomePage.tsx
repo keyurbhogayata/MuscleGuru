@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BodyMapSvg } from '../components/body-map/BodyMapSvg';
+import { MAP_ZOOM_OPTIONS } from '../data/body-map/shared';
 import { EQUIPMENT_OPTIONS, MAP_LAYER_OPTIONS, MUSCLE_MAP, MUSCLES } from '../data/muscles';
 import {
   EXERCISES,
@@ -9,7 +10,7 @@ import {
   getMuscleExerciseMatches,
 } from '../data/exercises';
 import { muscleAppearsOnLayer } from '../lib/muscleTree';
-import { useBodyMapLayer, useMapLayer } from '../hooks/useMapLayer';
+import { useBodyMapLayer, useMapLayer, useMapZoom } from '../hooks/useMapLayer';
 import type { BodyView, Equipment, MuscleId } from '../types/exercise';
 
 interface HomePageProps {
@@ -19,6 +20,7 @@ interface HomePageProps {
 export function HomePage({ onOpenWelcome }: HomePageProps) {
   const [mapView, setMapView] = useState<BodyView>('front');
   const [mapLayer, setMapLayer] = useMapLayer();
+  const [mapZoom, setMapZoom] = useMapZoom(mapLayer);
   const { spec: layerSpec, isLoading, error: layerError } = useBodyMapLayer(mapLayer);
   const [equipment, setEquipment] = useState<'all' | Equipment>('all');
   const [hoveredMuscle, setHoveredMuscle] = useState<MuscleId | null>(null);
@@ -166,6 +168,35 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
         </button>
       </div>
 
+      {mapLayer !== 'standard' && (
+        <div
+          className="inline-flex items-center p-[3px] bg-surface-muted border border-line-strong rounded-full gap-0.5 mb-1 max-w-full overflow-x-auto"
+          role="group"
+          aria-label="Map region zoom"
+        >
+          {MAP_ZOOM_OPTIONS.map((opt) => {
+            const active = mapZoom === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setMapZoom(opt.id);
+                  setHoveredMuscle(null);
+                  setTooltipPos(null);
+                }}
+                className={`px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer transition ${
+                  active ? 'bg-ink text-white shadow-xs' : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* MAX-SCREEN CENTERPIECE: ONLY THE INTERACTIVE MUSCLE DIAGRAM */}
       <div className="relative flex-1 w-full flex flex-col items-center justify-center min-h-[380px] py-1">
         <div className="hidden lg:flex flex-col gap-1.5 absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-wider text-ink-subtle pointer-events-none">
@@ -199,6 +230,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             equipmentFilter={equipment}
             hoveredMuscle={hoveredMuscle}
             layerSpec={layerSpec}
+            zoom={mapZoom}
             isTransitioning={isLoading}
             onHover={handleHover}
             onSelect={openMuscle}
@@ -270,7 +302,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             className="self-center font-mono text-[10px] text-amber-800 bg-amber-50/80 border border-dashed border-amber-400/70 rounded px-2.5 py-0.5"
           >
             Could not load requested map layer — showing{' '}
-            {layerSpec.layer === 'standard' ? 'Basic' : 'Intermediate'} map.
+            {MAP_LAYER_OPTIONS.find((o) => o.id === layerSpec.layer)?.label ?? 'Basic'} map.
           </p>
         )}
 

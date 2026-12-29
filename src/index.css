@@ -173,7 +173,39 @@
   transition: opacity 0.14s ease;
 }
 
-.is-transitioning {
+.body-map-svg-main.is-zoomed {
+  overflow: hidden;
+  width: 100%;
+  max-width: min(100%, 540px);
+  height: auto;
+  max-height: clamp(320px, calc(100vh - 230px), 680px);
+  border-radius: 10px;
+}
+
+.body-map-svg-main.is-zoomed.zoom-upper {
+  max-width: min(100%, 540px, calc(clamp(320px, calc(100vh - 230px), 680px) * 280 / 245));
+}
+
+.body-map-svg-main.is-zoomed.zoom-core {
+  max-width: min(100%, 540px, calc(clamp(320px, calc(100vh - 230px), 680px) * 170 / 200));
+}
+
+.body-map-svg-main.is-zoomed.zoom-legs {
+  max-width: min(100%, 540px, calc(clamp(320px, calc(100vh - 230px), 680px) * 160 / 332));
+}
+
+.body-map-svg-main.is-zoomed .muscle-region {
+  stroke-width: 1.1;
+}
+
+.body-map-svg-main.is-zoomed .muscle-region:hover,
+.body-map-svg-main.is-zoomed .muscle-region:focus-visible,
+.body-map-svg-main.is-zoomed .muscle-region.is-hovered {
+  stroke-width: 1.6;
+}
+
+.is-transitioning,
+.body-map-svg-main.is-transitioning {
   opacity: 0.55;
 }
 

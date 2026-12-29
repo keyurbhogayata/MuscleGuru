@@ -6,7 +6,7 @@ import { EQUIPMENT_OPTIONS, MUSCLES, MUSCLE_MAP } from '../data/muscles';
 import { EXERCISES, getMuscleExerciseMatches } from '../data/exercises';
 import { getAncestors, muscleAppearsOnLayer, resolveRoleMapForLayer } from '../lib/muscleTree';
 import { useBodyMapLayer } from '../hooks/useMapLayer';
-import type { Difficulty, Equipment, MuscleId, MuscleRole } from '../types/exercise';
+import type { Difficulty, Equipment, MuscleId, MuscleMapLayer, MuscleRole } from '../types/exercise';
 
 export function MuscleDetailPage() {
   const { muscleId } = useParams<{ muscleId: string }>();
@@ -40,12 +40,20 @@ export function MuscleDetailPage() {
     );
   };
 
-  const backToMapTo =
-    searchParams.get('layer') === 'intermediate' ? '/?layer=intermediate' : '/';
+  const rawLayerParam = searchParams.get('layer');
+  const layerParam: 'intermediate' | 'detailed' | null =
+    rawLayerParam === 'intermediate' || rawLayerParam === 'detailed' ? rawLayerParam : null;
+  const mapHref = layerParam ? `/?layer=${layerParam}` : '/';
+  const layerQuery = layerParam ? `?layer=${layerParam}` : '';
 
   const muscle = muscleId ? MUSCLE_MAP[muscleId as MuscleId] : undefined;
-  const miniLayer =
-    !muscle || muscleAppearsOnLayer(muscle, 'standard') ? 'standard' : 'intermediate';
+  const miniLayer: MuscleMapLayer = muscle
+    ? muscleAppearsOnLayer(muscle, 'standard')
+      ? 'standard'
+      : muscleAppearsOnLayer(muscle, 'intermediate')
+        ? 'intermediate'
+        : 'detailed'
+    : 'standard';
   const { spec: miniLayerSpec, isLoading: miniLoading } = useBodyMapLayer(miniLayer);
 
   const miniRoleMap = useMemo(
@@ -81,7 +89,7 @@ export function MuscleDetailPage() {
           <p className="text-sm text-ink-muted mb-4">
             Head back to the muscle map to pick a muscle group.
           </p>
-          <Link to={backToMapTo} className="inline-block px-4 py-2 rounded-md bg-ink text-white text-sm font-semibold">
+          <Link to={mapHref} className="inline-block px-4 py-2 rounded-md bg-ink text-white text-sm font-semibold">
             ← Back to Muscle Map
           </Link>
         </div>
@@ -95,13 +103,13 @@ export function MuscleDetailPage() {
   return (
     <div className="max-w-[1160px] mx-auto px-3 sm:px-5 pt-5 pb-14">
       <div className="flex items-center gap-2 font-mono text-xs text-ink-subtle mb-3.5 flex-wrap">
-        <Link to={backToMapTo} className="hover:text-ink hover:underline">
+        <Link to={mapHref} className="hover:text-ink hover:underline">
           ← Muscle Map
         </Link>
         {ancestors.map((anc) => (
           <span key={anc.id} className="inline-flex items-center gap-2">
             <span>/</span>
-            <Link to={`/muscles/${anc.id}`} className="hover:text-ink hover:underline">
+            <Link to={`/muscles/${anc.id}${layerQuery}`} className="hover:text-ink hover:underline">
               {anc.name}
             </Link>
           </span>
@@ -150,7 +158,7 @@ export function MuscleDetailPage() {
                 {childMuscles.map((child) => (
                   <Link
                     key={child.id}
-                    to={`/muscles/${child.id}`}
+                    to={`/muscles/${child.id}${layerQuery}`}
                     className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-line-strong bg-surface text-ink hover:border-ink hover:bg-surface-muted transition"
                   >
                     {child.name}

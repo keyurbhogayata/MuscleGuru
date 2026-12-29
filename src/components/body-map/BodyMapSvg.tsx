@@ -1,12 +1,14 @@
 import { useId, useMemo } from 'react';
 import { MUSCLE_MAP } from '../../data/muscles';
 import { getMuscleExerciseMatches } from '../../data/exercises';
+import { MAP_ZOOM_VIEWBOXES } from '../../data/body-map/shared';
 import { STANDARD_BODY_MAP } from '../../data/body-map/standard';
 import type {
   BodyMapLayerSpec,
   BodyMapRegionSpec,
   BodyView,
   Equipment,
+  MapZoomRegion,
   MuscleId,
   MuscleRole,
   SvgShapeSpec,
@@ -20,6 +22,7 @@ interface BodyMapSvgProps {
   hoveredMuscle?: MuscleId | null;
   roleMap?: Partial<Record<MuscleId, MuscleRole>>;
   layerSpec?: BodyMapLayerSpec;
+  zoom?: MapZoomRegion;
   isTransitioning?: boolean;
   onHover?: (muscleId: MuscleId | null, clientX?: number, clientY?: number) => void;
   onSelect?: (muscleId: MuscleId) => void;
@@ -97,11 +100,14 @@ export function BodyMapSvg({
   hoveredMuscle = null,
   roleMap,
   layerSpec = STANDARD_BODY_MAP,
+  zoom = 'full',
   isTransitioning = false,
   onHover,
   onSelect,
 }: BodyMapSvgProps) {
   const viewSpec = layerSpec.views[view];
+  const activeViewBox = zoom === 'full' ? layerSpec.viewBox : MAP_ZOOM_VIEWBOXES[zoom];
+  const svgClassName = `${className}${isTransitioning ? ' is-transitioning' : ''}${zoom !== 'full' ? ` is-zoomed zoom-${zoom}` : ''}`;
   const hasRoleMap = Boolean(roleMap);
   const hatchPatternId = `hatch-secondary-${useId().replace(/:/g, '')}`;
 
@@ -172,9 +178,9 @@ export function BodyMapSvg({
 
   return (
     <svg
-      className={`${className}${isTransitioning ? ' is-transitioning' : ''}`}
+      className={svgClassName}
       style={!roleMap ? ({ '--hatch-secondary': `url(#${hatchPatternId})` } as React.CSSProperties) : undefined}
-      viewBox={layerSpec.viewBox}
+      viewBox={activeViewBox}
       role={interactive && !roleMap ? 'group' : 'img'}
       aria-label={viewSpec.ariaLabel}
     >
