@@ -56,7 +56,7 @@ if (exerciseRecords.length === 0) {
 // 4. Verify exercise slugs are unique
 const uniqueSlugs = new Set();
 for (const { file, ex } of exerciseRecords) {
-  if (!ex || typeof ex !== 'object') {
+  if (!ex || typeof ex !== 'object' || Array.isArray(ex)) {
     failures.push(`Exercise in "${file}" is not an object`);
     continue;
   }
@@ -81,7 +81,7 @@ let totalKb = 0;
 
 // 5. Validate each exercise record directly
 for (const { file, ex } of exerciseRecords) {
-  if (!ex || typeof ex !== 'object') continue;
+  if (!ex || typeof ex !== 'object' || Array.isArray(ex)) continue;
   const slug = ex.slug ?? `<unknown in ${file}>`;
 
   // primaryMuscle validity
@@ -115,6 +115,10 @@ for (const { file, ex } of exerciseRecords) {
     let sum = 0;
     const seenActIds = new Set();
     for (const act of ex.activations) {
+      if (!act || typeof act !== 'object' || Array.isArray(act)) {
+        failures.push(`Exercise "${slug}" (${file}) contains a non-object activation entry`);
+        continue;
+      }
       if (!Number.isInteger(act.percentEstimate) || act.percentEstimate <= 0) {
         failures.push(
           `Exercise "${slug}" (${file}) has invalid activation percentEstimate: ${String(act.percentEstimate)}`,
@@ -136,11 +140,17 @@ for (const { file, ex } of exerciseRecords) {
     if (sum !== 100) {
       failures.push(`Exercise "${slug}" (${file}) activation percentages sum to ${sum} (expected 100)`);
     }
-    const primarySubtree = getSubtreeIds(ex.primaryMuscle, MUSCLES);
-    if (!ex.activations.some((a) => a.role === 'primary' && primarySubtree.has(a.muscleId))) {
-      failures.push(
-        `Exercise "${slug}" (${file}) activations lack a primary entry matching primaryMuscle "${ex.primaryMuscle}" (or its descendants)`,
-      );
+    if (muscleIds.has(ex.primaryMuscle)) {
+      const primarySubtree = getSubtreeIds(ex.primaryMuscle, MUSCLES);
+      if (
+        !ex.activations.some(
+          (a) => a && typeof a === 'object' && !Array.isArray(a) && a.role === 'primary' && primarySubtree.has(a.muscleId),
+        )
+      ) {
+        failures.push(
+          `Exercise "${slug}" (${file}) activations lack a primary entry matching primaryMuscle "${ex.primaryMuscle}" (or its descendants)`,
+        );
+      }
     }
   }
 
