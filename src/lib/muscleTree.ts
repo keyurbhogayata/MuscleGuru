@@ -98,10 +98,8 @@ export function getExercisesForMuscle<TExercise extends MuscleExerciseLike, TMus
   const { equipment = 'all', difficulty = 'all' } = options;
   const subtree = getSubtreeIds(muscleId, muscles);
 
-  const primary: TExercise[] = [];
-  const secondary: TExercise[] = [];
-  const primarySlugs = new Set<string>();
-  const secondarySlugs = new Set<string>();
+  const primaryBySlug = new Map<string, TExercise>();
+  const secondaryBySlug = new Map<string, TExercise>();
 
   for (const ex of exercises) {
     if (equipment !== 'all' && ex.equipment !== equipment) continue;
@@ -112,10 +110,10 @@ export function getExercisesForMuscle<TExercise extends MuscleExerciseLike, TMus
       ex.activations.some((act) => act.role === 'primary' && subtree.has(act.muscleId));
 
     if (isPrimary) {
-      if (!primarySlugs.has(ex.slug)) {
-        primarySlugs.add(ex.slug);
-        primary.push(ex);
+      if (!primaryBySlug.has(ex.slug)) {
+        primaryBySlug.set(ex.slug, ex);
       }
+      secondaryBySlug.delete(ex.slug);
       continue;
     }
 
@@ -123,12 +121,13 @@ export function getExercisesForMuscle<TExercise extends MuscleExerciseLike, TMus
       (act) => (act.role === 'secondary' || act.role === 'stabilizer') && subtree.has(act.muscleId),
     );
 
-    if (isSecondaryOrStabilizer && !secondarySlugs.has(ex.slug)) {
-      secondarySlugs.add(ex.slug);
-      secondary.push(ex);
+    if (isSecondaryOrStabilizer && !primaryBySlug.has(ex.slug) && !secondaryBySlug.has(ex.slug)) {
+      secondaryBySlug.set(ex.slug, ex);
     }
   }
 
+  const primary = [...primaryBySlug.values()];
+  const secondary = [...secondaryBySlug.values()];
   return {
     primary,
     secondary,
@@ -138,14 +137,12 @@ export function getExercisesForMuscle<TExercise extends MuscleExerciseLike, TMus
 
 export function validateMuscleTree<T extends MuscleNodeLike>(muscles: readonly T[]): string[] {
   const errors: string[] = [];
-  const seenIds = new Set<string>();
   const index = new Map<string, T>();
 
   for (const muscle of muscles) {
-    if (seenIds.has(muscle.id)) {
+    if (index.has(muscle.id)) {
       errors.push(`Duplicate muscle id: ${muscle.id}`);
     } else {
-      seenIds.add(muscle.id);
       index.set(muscle.id, muscle);
     }
 

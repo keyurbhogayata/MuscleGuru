@@ -125,7 +125,7 @@ describe('getExercisesForMuscle roll-up & classification', () => {
     );
   });
 
-  it('returns secondary/stabilizer matches for sub-muscles with no primary exercises', () => {
+  it('separates primary and stabilizer matches for a leaf muscle', () => {
     const matches = getExercisesForMuscle('lats', SAMPLE_EXERCISES, SAMPLE_TREE);
     assert.deepEqual(
       matches.primary.map((e) => e.slug),
@@ -134,6 +134,79 @@ describe('getExercisesForMuscle roll-up & classification', () => {
     assert.deepEqual(
       matches.secondary.map((e) => e.slug),
       ['barbell-shrug'],
+    );
+  });
+
+  it('returns secondary/stabilizer matches for a sub-muscle with no primary exercises', () => {
+    const tree = [
+      ...SAMPLE_TREE,
+      {
+        id: 'rhomboids',
+        parentMuscleId: 'upper-back-lats',
+        views: ['back'] as const,
+        mapLayer: 'detailed' as const,
+      },
+    ];
+    const exercises = [
+      {
+        slug: 'seated-row',
+        primaryMuscle: 'lats',
+        equipment: 'cable' as const,
+        difficulty: 'beginner' as const,
+        activations: [
+          { muscleId: 'lats', role: 'primary' as const },
+          { muscleId: 'rhomboids', role: 'secondary' as const },
+        ],
+      },
+      {
+        slug: 'face-pull',
+        primaryMuscle: 'shoulders',
+        equipment: 'cable' as const,
+        difficulty: 'beginner' as const,
+        activations: [
+          { muscleId: 'shoulders', role: 'primary' as const },
+          { muscleId: 'rhomboids', role: 'stabilizer' as const },
+        ],
+      },
+    ];
+    const matches = getExercisesForMuscle('rhomboids', exercises, tree);
+    assert.deepEqual(matches.primary, []);
+    assert.deepEqual(
+      matches.secondary.map((e) => e.slug),
+      ['seated-row', 'face-pull'],
+    );
+    assert.deepEqual(
+      matches.all.map((e) => e.slug),
+      ['seated-row', 'face-pull'],
+    );
+  });
+
+  it('deduplicates duplicate slugs across buckets when secondary precedes primary', () => {
+    const exercises = [
+      {
+        slug: 'row-variant',
+        primaryMuscle: 'shoulders',
+        equipment: 'cable' as const,
+        difficulty: 'beginner' as const,
+        activations: [{ muscleId: 'lats', role: 'secondary' as const }],
+      },
+      {
+        slug: 'row-variant',
+        primaryMuscle: 'upper-traps',
+        equipment: 'cable' as const,
+        difficulty: 'beginner' as const,
+        activations: [{ muscleId: 'upper-traps', role: 'primary' as const }],
+      },
+    ];
+    const matches = getExercisesForMuscle('upper-back-lats', exercises, SAMPLE_TREE);
+    assert.deepEqual(
+      matches.primary.map((e) => e.slug),
+      ['row-variant'],
+    );
+    assert.deepEqual(matches.secondary, []);
+    assert.deepEqual(
+      matches.all.map((e) => e.slug),
+      ['row-variant'],
     );
   });
 
@@ -147,6 +220,44 @@ describe('getExercisesForMuscle roll-up & classification', () => {
       filtered.secondary.map((e) => e.slug),
       ['lateral-raise'],
     );
+  });
+
+  it('excludes non-matching exercises when filtering by difficulty', () => {
+    const exercises = [
+      {
+        slug: 'lat-pulldown',
+        primaryMuscle: 'lats',
+        equipment: 'cable' as const,
+        difficulty: 'beginner' as const,
+        activations: [{ muscleId: 'lats', role: 'primary' as const }],
+      },
+      {
+        slug: 'weighted-pullup',
+        primaryMuscle: 'lats',
+        equipment: 'bodyweight' as const,
+        difficulty: 'intermediate' as const,
+        activations: [{ muscleId: 'lats', role: 'primary' as const }],
+      },
+    ];
+    const intermediate = getExercisesForMuscle('lats', exercises, SAMPLE_TREE, {
+      difficulty: 'intermediate',
+    });
+    assert.deepEqual(
+      intermediate.primary.map((e) => e.slug),
+      ['weighted-pullup'],
+    );
+    assert.deepEqual(intermediate.secondary, []);
+    assert.deepEqual(
+      intermediate.all.map((e) => e.slug),
+      ['weighted-pullup'],
+    );
+
+    const advanced = getExercisesForMuscle('lats', exercises, SAMPLE_TREE, {
+      difficulty: 'advanced',
+    });
+    assert.deepEqual(advanced.primary, []);
+    assert.deepEqual(advanced.secondary, []);
+    assert.deepEqual(advanced.all, []);
   });
 });
 
