@@ -12,9 +12,32 @@ export type StandardMuscleId =
   | 'hamstrings'
   | 'calves';
 
-// Expands in Sprint 10.1-B ('intermediate') and 10.1-C ('detailed')
+export type IntermediateMuscleId =
+  | 'upper-chest'
+  | 'mid-lower-chest'
+  | 'traps'
+  | 'lats'
+  | 'rhomboids-mid-back'
+  | 'anterior-deltoid'
+  | 'lateral-deltoid'
+  | 'posterior-deltoid'
+  | 'brachialis'
+  | 'wrist-flexors'
+  | 'wrist-extensors'
+  | 'abs'
+  | 'obliques'
+  | 'gluteus-maximus'
+  | 'gluteus-medius'
+  | 'hip-flexors'
+  | 'adductors'
+  | 'abductors'
+  | 'gastrocnemius'
+  | 'soleus'
+  | 'tibialis-anterior';
+
+// Expands in Sprint 10.1-C ('detailed')
 // while keeping all 12 StandardMuscleId URLs backward-compatible.
-export type MuscleId = StandardMuscleId;
+export type MuscleId = StandardMuscleId | IntermediateMuscleId;
 
 export type BodyView = 'front' | 'back';
 
@@ -22,26 +45,23 @@ export type BodyView = 'front' | 'back';
 // 'intermediate' and 'detailed' expand in Sprints 10.1-B/C;
 // 'joints' lives in the Section 10.2 Stretches & Mobility section).
 export type MapLayer = 'standard' | 'intermediate' | 'detailed' | 'joints';
+export type MuscleMapLayer = Exclude<MapLayer, 'joints'>;
+
+export interface SvgStrokeStyle {
+  stroke?: string;
+  strokeOpacity?: number;
+  strokeWidth?: number;
+}
+
+export type SvgDetailLineSpec = (
+  | { kind: 'path'; d: string }
+  | { kind: 'line'; x1: number; y1: number; x2: number; y2: number }
+) &
+  SvgStrokeStyle;
 
 export type SvgShapeSpec =
-  | {
-      kind: 'path';
-      d: string;
-      fill?: string;
-      stroke?: string;
-      strokeOpacity?: number;
-      strokeWidth?: number;
-    }
-  | {
-      kind: 'line';
-      x1: number;
-      y1: number;
-      x2: number;
-      y2: number;
-      stroke?: string;
-      strokeOpacity?: number;
-      strokeWidth?: number;
-    }
+  | ({ kind: 'path'; d: string; fill?: string } & SvgStrokeStyle)
+  | ({ kind: 'line'; x1: number; y1: number; x2: number; y2: number } & SvgStrokeStyle)
   | { kind: 'ellipse'; cx: number; cy: number; rx: number; ry: number }
   | { kind: 'rect'; x: number; y: number; width: number; height: number; rx?: number };
 
@@ -53,24 +73,25 @@ export interface SilhouetteShapeSpec {
 export interface BodyMapRegionSpec {
   regionId: string;
   muscleId: MuscleId;
-  shapes: SvgShapeSpec[];
-  detailLines?: SvgShapeSpec[];
+  shapes: readonly SvgShapeSpec[];
+  /** Interior striation/fiber lines; renderer defaults to fill="none", stroke="currentColor", pointerEvents="none". */
+  detailLines?: readonly SvgDetailLineSpec[];
 }
 
 export interface BodyMapLayerSpec {
-  layer: MapLayer;
+  layer: MuscleMapLayer;
   viewBox: string;
   views: Record<
     BodyView,
     {
       ariaLabel: string;
-      silhouette: SilhouetteShapeSpec[];
-      regions: BodyMapRegionSpec[];
+      silhouette: readonly SilhouetteShapeSpec[];
+      regions: readonly BodyMapRegionSpec[];
     }
   >;
 }
 
-// Future-proof modality categories (v1 POC ships 'strength';
+// Future-proof modality categories (v1 ships 'strength';
 // stretches, mobility, cardio, yoga-pilates, and recovery arrive later).
 export type ExerciseCategory =
   | 'strength'
@@ -93,8 +114,9 @@ export interface MuscleDefinition {
   latinName: string;
   views: BodyView[];
   description: string;
-  plannedSubMuscles: string[]; // Shown transparently on POC coming-soon cards & future map roadmap
+  plannedSubMuscles: string[]; // Shown transparently on muscle detail cards & future map roadmap
   mapLayer: MapLayer;
+  layers?: readonly MuscleMapLayer[];
   parentMuscleId?: MuscleId;
   plannedV1Count: number; // Always 2 in the 24-exercise v1 plan
 }
