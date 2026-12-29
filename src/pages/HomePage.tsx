@@ -153,7 +153,11 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                 <div className="flex items-center gap-2 flex-wrap text-sm font-bold text-ink">
                   <span>{previewMuscle.name}</span>
                   <span className="font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded border border-line-strong bg-surface-muted text-ink">
-                    {previewCount > 0 ? `${previewCount} live guide${previewCount === 1 ? '' : 's'}` : 'Planned in next batch'}
+                    {previewCount > 0
+                      ? `${previewCount} live guide${previewCount === 1 ? '' : 's'}`
+                      : equipment === 'all'
+                        ? '0 guides yet'
+                        : `0 ${equipment} guides`}
                   </span>
                 </div>
                 <p className="text-xs text-ink-subtle sm:truncate">
@@ -233,7 +237,12 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
         >
           <div className="text-[13px] font-bold leading-tight">{previewMuscle.name}</div>
           <div className="font-mono text-[10px] text-slate-300">
-            {previewMuscle.latinName} • {previewCount > 0 ? `${previewCount} guide${previewCount === 1 ? '' : 's'}` : 'Next batch'}
+            {previewMuscle.latinName} •{' '}
+            {previewCount > 0
+              ? `${previewCount} guide${previewCount === 1 ? '' : 's'}`
+              : equipment === 'all'
+                ? '0 guides yet'
+                : `0 ${equipment}`}
           </div>
         </div>
       )}

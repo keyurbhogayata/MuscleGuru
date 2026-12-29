@@ -29,7 +29,9 @@ export function ExerciseDetailPage() {
       <div className="max-w-[1160px] mx-auto px-4 py-12 text-center">
         <div className="bg-surface border-[1.5px] border-dashed border-line-strong rounded-[10px] p-9">
           <h1 className="text-xl font-bold mb-2">Exercise not found</h1>
-          <p className="text-sm text-ink-muted mb-4">Return to the muscle map or browse the 3 live POC guides.</p>
+          <p className="text-sm text-ink-muted mb-4">
+            Return to the muscle map or browse the {EXERCISES.length} live exercise guides.
+          </p>
           <Link to="/" className="inline-block px-4 py-2 rounded-md bg-ink text-white text-sm font-semibold">
             ← Back to Muscle Map
           </Link>
