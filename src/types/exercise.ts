@@ -1,4 +1,4 @@
-export type MuscleId =
+export type StandardMuscleId =
   | 'chest'
   | 'upper-back-lats'
   | 'lower-back'
@@ -12,11 +12,63 @@ export type MuscleId =
   | 'hamstrings'
   | 'calves';
 
+// Expands in Sprint 10.1-B ('intermediate') and 10.1-C ('detailed')
+// while keeping all 12 StandardMuscleId URLs backward-compatible.
+export type MuscleId = StandardMuscleId;
+
 export type BodyView = 'front' | 'back';
 
 // Progressive body-map granularity levels (v1 ships 'standard';
-// 'intermediate', 'detailed', and 'joints' expand in later sprints).
+// 'intermediate' and 'detailed' expand in Sprints 10.1-B/C;
+// 'joints' lives in the Section 10.2 Stretches & Mobility section).
 export type MapLayer = 'standard' | 'intermediate' | 'detailed' | 'joints';
+
+export type SvgShapeSpec =
+  | {
+      kind: 'path';
+      d: string;
+      fill?: string;
+      stroke?: string;
+      strokeOpacity?: number;
+      strokeWidth?: number;
+    }
+  | {
+      kind: 'line';
+      x1: number;
+      y1: number;
+      x2: number;
+      y2: number;
+      stroke?: string;
+      strokeOpacity?: number;
+      strokeWidth?: number;
+    }
+  | { kind: 'ellipse'; cx: number; cy: number; rx: number; ry: number }
+  | { kind: 'rect'; x: number; y: number; width: number; height: number; rx?: number };
+
+export interface SilhouetteShapeSpec {
+  shape: SvgShapeSpec;
+  className: 'body-silhouette' | 'body-detail-line';
+}
+
+export interface BodyMapRegionSpec {
+  regionId: string;
+  muscleId: MuscleId;
+  shapes: SvgShapeSpec[];
+  detailLines?: SvgShapeSpec[];
+}
+
+export interface BodyMapLayerSpec {
+  layer: MapLayer;
+  viewBox: string;
+  views: Record<
+    BodyView,
+    {
+      ariaLabel: string;
+      silhouette: SilhouetteShapeSpec[];
+      regions: BodyMapRegionSpec[];
+    }
+  >;
+}
 
 // Future-proof modality categories (v1 POC ships 'strength';
 // stretches, mobility, cardio, yoga-pilates, and recovery arrive later).
