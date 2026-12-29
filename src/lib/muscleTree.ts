@@ -1,0 +1,232 @@
+import type { BodyMapLayerSpec, BodyView, Difficulty, Equipment, MapLayer, MuscleRole } from '../types/exercise';
+
+export interface MuscleNodeLike {
+  id: string;
+  parentMuscleId?: string;
+  views?: readonly BodyView[];
+  mapLayer?: MapLayer;
+}
+
+export interface MuscleExerciseLike {
+  slug: string;
+  primaryMuscle: string;
+  equipment: Equipment;
+  difficulty: Difficulty;
+  activations: readonly { muscleId: string; role: MuscleRole }[];
+}
+
+export interface ExerciseMatchOptions {
+  equipment?: 'all' | Equipment;
+  difficulty?: 'all' | Difficulty;
+}
+
+export interface MuscleExerciseMatches<TExercise extends MuscleExerciseLike> {
+  primary: TExercise[];
+  secondary: TExercise[];
+  all: TExercise[];
+}
+
+export function buildMuscleIndex<T extends MuscleNodeLike>(muscles: readonly T[]): Map<string, T> {
+  const index = new Map<string, T>();
+  for (const muscle of muscles) {
+    index.set(muscle.id, muscle);
+  }
+  return index;
+}
+
+export function getAncestors<T extends MuscleNodeLike>(muscleId: string, muscles: readonly T[]): T[] {
+  const index = buildMuscleIndex(muscles);
+  const start = index.get(muscleId);
+  if (!start) return [];
+
+  const ancestors: T[] = [];
+  const visited = new Set<string>([muscleId]);
+  let parentId = start.parentMuscleId;
+
+  while (parentId && !visited.has(parentId)) {
+    const parent = index.get(parentId);
+    if (!parent) break;
+    ancestors.push(parent);
+    visited.add(parent.id);
+    parentId = parent.parentMuscleId;
+  }
+
+  return ancestors;
+}
+
+export function getDescendants<T extends MuscleNodeLike>(muscleId: string, muscles: readonly T[]): T[] {
+  const childrenByParent = new Map<string, T[]>();
+  for (const muscle of muscles) {
+    if (!muscle.parentMuscleId) continue;
+    const list = childrenByParent.get(muscle.parentMuscleId) ?? [];
+    list.push(muscle);
+    childrenByParent.set(muscle.parentMuscleId, list);
+  }
+
+  const descendants: T[] = [];
+  const visited = new Set<string>([muscleId]);
+  const queue: string[] = [muscleId];
+
+  while (queue.length > 0) {
+    const currentId = queue.shift()!;
+    const children = childrenByParent.get(currentId) ?? [];
+    for (const child of children) {
+      if (visited.has(child.id)) continue;
+      visited.add(child.id);
+      descendants.push(child);
+      queue.push(child.id);
+    }
+  }
+
+  return descendants;
+}
+
+export function getSubtreeIds<T extends MuscleNodeLike>(muscleId: string, muscles: readonly T[]): Set<string> {
+  const ids = new Set<string>([muscleId]);
+  for (const desc of getDescendants(muscleId, muscles)) {
+    ids.add(desc.id);
+  }
+  return ids;
+}
+
+export function getExercisesForMuscle<TExercise extends MuscleExerciseLike, TMuscle extends MuscleNodeLike>(
+  muscleId: string,
+  exercises: readonly TExercise[],
+  muscles: readonly TMuscle[],
+  options: ExerciseMatchOptions = {},
+): MuscleExerciseMatches<TExercise> {
+  const { equipment = 'all', difficulty = 'all' } = options;
+  const subtree = getSubtreeIds(muscleId, muscles);
+
+  const primary: TExercise[] = [];
+  const secondary: TExercise[] = [];
+  const primarySlugs = new Set<string>();
+  const secondarySlugs = new Set<string>();
+
+  for (const ex of exercises) {
+    if (equipment !== 'all' && ex.equipment !== equipment) continue;
+    if (difficulty !== 'all' && ex.difficulty !== difficulty) continue;
+
+    const isPrimary =
+      subtree.has(ex.primaryMuscle) ||
+      ex.activations.some((act) => act.role === 'primary' && subtree.has(act.muscleId));
+
+    if (isPrimary) {
+      if (!primarySlugs.has(ex.slug)) {
+        primarySlugs.add(ex.slug);
+        primary.push(ex);
+      }
+      continue;
+    }
+
+    const isSecondaryOrStabilizer = ex.activations.some(
+      (act) => (act.role === 'secondary' || act.role === 'stabilizer') && subtree.has(act.muscleId),
+    );
+
+    if (isSecondaryOrStabilizer && !secondarySlugs.has(ex.slug)) {
+      secondarySlugs.add(ex.slug);
+      secondary.push(ex);
+    }
+  }
+
+  return {
+    primary,
+    secondary,
+    all: [...primary, ...secondary],
+  };
+}
+
+export function validateMuscleTree<T extends MuscleNodeLike>(muscles: readonly T[]): string[] {
+  const errors: string[] = [];
+  const seenIds = new Set<string>();
+  const index = new Map<string, T>();
+
+  for (const muscle of muscles) {
+    if (seenIds.has(muscle.id)) {
+      errors.push(`Duplicate muscle id: ${muscle.id}`);
+    } else {
+      seenIds.add(muscle.id);
+      index.set(muscle.id, muscle);
+    }
+
+    if (muscle.views && muscle.views.length === 0) {
+      errors.push(`Muscle "${muscle.id}" must declare at least one view`);
+    }
+  }
+
+  for (const muscle of index.values()) {
+    if (!muscle.parentMuscleId) continue;
+
+    if (muscle.parentMuscleId === muscle.id) {
+      errors.push(`Muscle "${muscle.id}" parentMuscleId cannot reference itself`);
+      continue;
+    }
+
+    if (!index.has(muscle.parentMuscleId)) {
+      errors.push(`Muscle "${muscle.id}" has broken parentMuscleId "${muscle.parentMuscleId}"`);
+      continue;
+    }
+
+    const path = new Set<string>([muscle.id]);
+    let current = muscle.parentMuscleId;
+    while (current) {
+      if (path.has(current)) {
+        errors.push(`Cycle detected in muscle tree involving "${muscle.id}" -> "${current}"`);
+        break;
+      }
+      path.add(current);
+      current = index.get(current)?.parentMuscleId ?? '';
+    }
+  }
+
+  return errors;
+}
+
+export function validateBodyMapLayer<T extends MuscleNodeLike>(
+  spec: BodyMapLayerSpec,
+  muscles: readonly T[],
+): string[] {
+  const errors: string[] = [];
+  const index = buildMuscleIndex(muscles);
+  const views: BodyView[] = ['front', 'back'];
+
+  for (const view of views) {
+    const viewSpec = spec.views[view];
+    const seenRegionIds = new Set<string>();
+    const presentMuscleIds = new Set<string>();
+
+    for (const region of viewSpec.regions) {
+      if (seenRegionIds.has(region.regionId)) {
+        errors.push(`Duplicate regionId "${region.regionId}" in ${spec.layer}/${view}`);
+      } else {
+        seenRegionIds.add(region.regionId);
+      }
+
+      if (region.shapes.length === 0) {
+        errors.push(`Region "${region.regionId}" in ${spec.layer}/${view} has no shapes`);
+      }
+
+      const muscle = index.get(region.muscleId);
+      if (!muscle) {
+        errors.push(`Region "${region.regionId}" in ${spec.layer}/${view} references unknown muscleId "${region.muscleId}"`);
+        continue;
+      }
+
+      presentMuscleIds.add(region.muscleId);
+      if (muscle.views && !muscle.views.includes(view)) {
+        errors.push(
+          `Layer ${spec.layer}/${view} unexpectedly renders "${region.muscleId}" (declared views: ${muscle.views.join(', ')})`,
+        );
+      }
+    }
+
+    for (const muscle of muscles) {
+      if (muscle.mapLayer !== spec.layer) continue;
+      if (muscle.views?.includes(view) && !presentMuscleIds.has(muscle.id)) {
+        errors.push(`Layer ${spec.layer}/${view} is missing expected region for "${muscle.id}"`);
+      }
+    }
+  }
+
+  return errors;
+}

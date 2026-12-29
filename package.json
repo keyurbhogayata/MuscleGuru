@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "test:tree": "node --test tests/muscleTree.test.ts",
     "test:schema": "node scripts/validate-data.mjs"
   },
   "dependencies": {
