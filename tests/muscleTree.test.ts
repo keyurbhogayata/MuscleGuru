@@ -266,12 +266,13 @@ describe('getExercisesForMuscle roll-up & classification', () => {
 });
 
 describe('validateMuscleTree', () => {
-  it('passes for all 33 MUSCLES entries (synced with MUSCLE_MAP) and valid synthetic hierarchy', () => {
-    assert.equal(MUSCLES.length, 33);
+  it('passes for all 51 MUSCLES entries (synced with MUSCLE_MAP) and valid synthetic hierarchy', () => {
+    assert.equal(MUSCLES.length, 51);
     assert.equal(Object.keys(MUSCLE_MAP).length, MUSCLES.length);
     for (const m of MUSCLES) {
       assert.ok(Object.hasOwn(MUSCLE_MAP, m.id), `MUSCLE_MAP missing "${m.id}"`);
     }
+    assert.equal(MUSCLES.filter((m) => muscleAppearsOnLayer(m, 'detailed')).length, 38);
     assert.deepEqual(validateMuscleTree(MUSCLES), []);
     assert.deepEqual(validateMuscleTree(SAMPLE_TREE), []);
   });

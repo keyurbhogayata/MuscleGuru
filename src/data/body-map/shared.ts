@@ -1,6 +1,20 @@
-import type { SilhouetteShapeSpec } from '../../types/exercise';
+import type { MapZoomRegion, SilhouetteShapeSpec } from '../../types/exercise';
 
 export const BODY_MAP_VIEWBOX = '0 0 340 600';
+
+export const MAP_ZOOM_VIEWBOXES: Record<MapZoomRegion, string> = {
+  full: '0 0 340 600',
+  upper: '30 65 280 245',
+  core: '85 150 170 200',
+  legs: '90 260 160 332',
+};
+
+export const MAP_ZOOM_OPTIONS: { id: MapZoomRegion; label: string }[] = [
+  { id: 'full', label: 'Full' },
+  { id: 'upper', label: 'Upper' },
+  { id: 'core', label: 'Core' },
+  { id: 'legs', label: 'Legs' },
+];
 
 export const TORSO_SILHOUETTE: SilhouetteShapeSpec = {
   className: 'body-silhouette',

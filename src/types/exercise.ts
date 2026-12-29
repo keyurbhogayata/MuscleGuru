@@ -35,9 +35,30 @@ export type IntermediateMuscleId =
   | 'soleus'
   | 'tibialis-anterior';
 
-// Expands in Sprint 10.1-C ('detailed')
-// while keeping all 12 StandardMuscleId URLs backward-compatible.
-export type MuscleId = StandardMuscleId | IntermediateMuscleId;
+export type DetailedMuscleId =
+  | 'upper-traps'
+  | 'mid-traps'
+  | 'lower-traps'
+  | 'serratus-anterior'
+  | 'teres-major'
+  | 'infraspinatus'
+  | 'biceps-long-head'
+  | 'biceps-short-head'
+  | 'triceps-long-head'
+  | 'triceps-lateral-head'
+  | 'triceps-medial-head'
+  | 'brachioradialis'
+  | 'rectus-abdominis'
+  | 'rectus-femoris'
+  | 'vastus-lateralis'
+  | 'vastus-medialis'
+  | 'biceps-femoris'
+  | 'semitendinosus-semimembranosus';
+
+// Keeps all 12 StandardMuscleId and 21 IntermediateMuscleId URLs backward-compatible.
+export type MuscleId = StandardMuscleId | IntermediateMuscleId | DetailedMuscleId;
+
+export type MapZoomRegion = 'full' | 'upper' | 'core' | 'legs';
 
 export type BodyView = 'front' | 'back';
 

@@ -31,7 +31,7 @@ export const STANDARD_MUSCLES: MuscleDefinition[] = [
     description: 'Deep spinal extensors that stabilize and extend the lower trunk during hinges and bracing.',
     plannedSubMuscles: ['Spinal Erectors', 'Quadratus Lumborum'],
     mapLayer: 'standard',
-    layers: ['standard', 'intermediate'],
+    layers: ['standard', 'intermediate', 'detailed'],
     plannedV1Count: 2,
   },
   {

@@ -1,8 +1,9 @@
 import type { Equipment, MuscleDefinition, MuscleId, MuscleMapLayer } from '../types/exercise';
+import { DETAILED_MUSCLES } from './muscles/detailed.ts';
 import { INTERMEDIATE_MUSCLES } from './muscles/intermediate.ts';
 import { STANDARD_MUSCLES } from './muscles/standard.ts';
 
-export { INTERMEDIATE_MUSCLES, STANDARD_MUSCLES };
+export { DETAILED_MUSCLES, INTERMEDIATE_MUSCLES, STANDARD_MUSCLES };
 
 export const MAP_LAYER_OPTIONS: {
   id: MuscleMapLayer;
@@ -24,7 +25,11 @@ export const EQUIPMENT_OPTIONS: { id: 'all' | Equipment; label: string }[] = [
   { id: 'machine', label: 'Machine' },
 ];
 
-export const MUSCLES: MuscleDefinition[] = [...STANDARD_MUSCLES, ...INTERMEDIATE_MUSCLES];
+export const MUSCLES: MuscleDefinition[] = [
+  ...STANDARD_MUSCLES,
+  ...INTERMEDIATE_MUSCLES,
+  ...DETAILED_MUSCLES,
+];
 
 export const MUSCLE_MAP: Record<MuscleId, MuscleDefinition> = MUSCLES.reduce(
   (acc, muscle) => {
