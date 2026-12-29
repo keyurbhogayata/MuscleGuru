@@ -27,21 +27,14 @@ function readStoredLayer(): MuscleMapLayer {
 
 export function useMapLayer(): [MuscleMapLayer, (next: MuscleMapLayer) => void] {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [storedLayer, setStoredLayer] = useState<MuscleMapLayer>(readStoredLayer);
   const urlLayer = searchParams.get('layer');
-
-  const [layer, setLayerState] = useState<MuscleMapLayer>(() =>
-    isAvailableLayer(urlLayer) ? urlLayer : readStoredLayer(),
-  );
-
-  // Sync React state when URL ?layer= changes dynamically (e.g., Back/Forward)
-  useEffect(() => {
-    setLayerState(isAvailableLayer(urlLayer) ? urlLayer : readStoredLayer());
-  }, [urlLayer]);
+  const layer: MuscleMapLayer = isAvailableLayer(urlLayer) ? urlLayer : storedLayer;
 
   const setLayer = useCallback(
     (next: MuscleMapLayer) => {
       if (!AVAILABLE_LAYERS.has(next)) return;
-      setLayerState(next);
+      setStoredLayer(next);
       try {
         window.localStorage.setItem(STORAGE_KEY, next);
       } catch {
@@ -65,13 +58,13 @@ export function useMapLayer(): [MuscleMapLayer, (next: MuscleMapLayer) => void] 
 
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY && isAvailableLayer(event.newValue) && !isAvailableLayer(urlLayer)) {
-        setLayerState(event.newValue);
+      if (event.key === STORAGE_KEY || event.key === null) {
+        setStoredLayer(isAvailableLayer(event.newValue) ? event.newValue : 'standard');
       }
     };
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
-  }, [urlLayer]);
+  }, []);
 
   return [layer, setLayer];
 }
@@ -79,31 +72,33 @@ export function useMapLayer(): [MuscleMapLayer, (next: MuscleMapLayer) => void] 
 export function useBodyMapLayer(layer: MuscleMapLayer): {
   spec: BodyMapLayerSpec;
   isLoading: boolean;
+  error: boolean;
 } {
+  const isSupported = AVAILABLE_LAYERS.has(layer);
   const cached = LAYER_CACHE.get(layer);
   const [lastLoadedSpec, setLastLoadedSpec] = useState<BodyMapLayerSpec>(
     cached ?? STANDARD_BODY_MAP,
   );
   const [failedLayer, setFailedLayer] = useState<MuscleMapLayer | null>(null);
+  const [prevLayer, setPrevLayer] = useState<MuscleMapLayer>(layer);
+
+  if (prevLayer !== layer) {
+    setPrevLayer(layer);
+    if (failedLayer !== null) {
+      setFailedLayer(null);
+    }
+  }
 
   useEffect(() => {
-    const hit = LAYER_CACHE.get(layer);
-    if (hit) {
-      setLastLoadedSpec(hit);
-      setFailedLayer(null);
-      return;
-    }
-
-    if (layer !== 'intermediate') {
+    if (!isSupported || LAYER_CACHE.has(layer) || layer !== 'intermediate') {
       return;
     }
 
     let cancelled = false;
-    setFailedLayer(null);
 
     import('../data/body-map/intermediate')
       .then((mod) => {
-        LAYER_CACHE.set('intermediate', mod.INTERMEDIATE_BODY_MAP);
+        LAYER_CACHE.set(layer, mod.INTERMEDIATE_BODY_MAP);
         if (!cancelled) {
           setLastLoadedSpec(mod.INTERMEDIATE_BODY_MAP);
         }
@@ -117,11 +112,19 @@ export function useBodyMapLayer(layer: MuscleMapLayer): {
     return () => {
       cancelled = true;
     };
-  }, [layer]);
+  }, [layer, isSupported]);
 
-  if (cached) {
-    return { spec: cached, isLoading: false };
+  if (!isSupported) {
+    return { spec: STANDARD_BODY_MAP, isLoading: false, error: true };
   }
 
-  return { spec: lastLoadedSpec, isLoading: failedLayer !== layer };
+  if (cached) {
+    return { spec: cached, isLoading: false, error: false };
+  }
+
+  if (failedLayer === layer) {
+    return { spec: lastLoadedSpec, isLoading: false, error: true };
+  }
+
+  return { spec: lastLoadedSpec, isLoading: true, error: false };
 }

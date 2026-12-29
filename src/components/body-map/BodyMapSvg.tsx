@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import { MUSCLE_MAP } from '../../data/muscles';
 import { getMuscleExerciseMatches } from '../../data/exercises';
 import { STANDARD_BODY_MAP } from '../../data/body-map/standard';
@@ -103,6 +103,7 @@ export function BodyMapSvg({
 }: BodyMapSvgProps) {
   const viewSpec = layerSpec.views[view];
   const hasRoleMap = Boolean(roleMap);
+  const hatchPatternId = `hatch-secondary-${useId().replace(/:/g, '')}`;
 
   const matchCountsByMuscle = useMemo(() => {
     const map = new Map<MuscleId, { primaryCount: number; secondaryCount: number }>();
@@ -172,13 +173,14 @@ export function BodyMapSvg({
   return (
     <svg
       className={`${className}${isTransitioning ? ' is-transitioning' : ''}`}
+      style={!roleMap ? ({ '--hatch-secondary': `url(#${hatchPatternId})` } as React.CSSProperties) : undefined}
       viewBox={layerSpec.viewBox}
       role={interactive && !roleMap ? 'group' : 'img'}
       aria-label={viewSpec.ariaLabel}
     >
-      {interactive && !roleMap && (
+      {!roleMap && (
         <defs>
-          <pattern id="hatch-secondary" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <pattern id={hatchPatternId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill="#eef2f6" />
             <line x1="0" y1="0" x2="0" y2="6" stroke="#d97706" strokeOpacity="0.45" strokeWidth="1.6" />
           </pattern>
