@@ -41,8 +41,7 @@ export function buildMuscleIndex<T extends MuscleNodeLike>(muscles: readonly T[]
   return index;
 }
 
-export function getAncestors<T extends MuscleNodeLike>(muscleId: string, muscles: readonly T[]): T[] {
-  const index = buildMuscleIndex(muscles);
+function getAncestorsFromIndex<T extends MuscleNodeLike>(muscleId: string, index: Map<string, T>): T[] {
   const start = index.get(muscleId);
   if (!start) return [];
 
@@ -59,6 +58,10 @@ export function getAncestors<T extends MuscleNodeLike>(muscleId: string, muscles
   }
 
   return ancestors;
+}
+
+export function getAncestors<T extends MuscleNodeLike>(muscleId: string, muscles: readonly T[]): T[] {
+  return getAncestorsFromIndex(muscleId, buildMuscleIndex(muscles));
 }
 
 export function getDescendants<T extends MuscleNodeLike>(muscleId: string, muscles: readonly T[]): T[] {
@@ -112,7 +115,7 @@ export function resolveRoleMapForLayer<T extends MuscleNodeLike>(
   const roles: Partial<Record<string, MuscleRole>> = {};
 
   const assign = (muscleId: string, role: MuscleRole) => {
-    const existing = roles[muscleId];
+    const existing = Object.hasOwn(roles, muscleId) ? roles[muscleId] : undefined;
     if (!existing || ROLE_PRIORITY[role] > ROLE_PRIORITY[existing]) {
       roles[muscleId] = role;
     }
@@ -127,7 +130,7 @@ export function resolveRoleMapForLayer<T extends MuscleNodeLike>(
       continue;
     }
 
-    for (const ancestor of getAncestors(node.id, muscles)) {
+    for (const ancestor of getAncestorsFromIndex(node.id, index)) {
       if (muscleAppearsOnLayer(ancestor, targetLayer)) {
         assign(ancestor.id, act.role);
         break;
@@ -245,6 +248,12 @@ export function validateBodyMapLayer<T extends MuscleNodeLike>(
     const viewSpec = spec.views[view];
     const presentMuscleIds = new Set<string>();
 
+    for (const item of viewSpec.silhouette) {
+      if (item.shape.kind === 'path' && item.shape.d.trim().length === 0) {
+        errors.push(`Silhouette in ${spec.layer}/${view} has an empty path "d" attribute`);
+      }
+    }
+
     for (const region of viewSpec.regions) {
       if (seenRegionIds.has(region.regionId)) {
         errors.push(`Duplicate regionId "${region.regionId}" in ${spec.layer}/${view}`);
@@ -262,6 +271,12 @@ export function validateBodyMapLayer<T extends MuscleNodeLike>(
         }
       }
 
+      for (const line of region.detailLines ?? []) {
+        if (line.kind === 'path' && line.d.trim().length === 0) {
+          errors.push(`Region "${region.regionId}" detailLines in ${spec.layer}/${view} has an empty path "d" attribute`);
+        }
+      }
+
       const muscle = index.get(region.muscleId);
       if (!muscle) {
         errors.push(`Region "${region.regionId}" in ${spec.layer}/${view} references unknown muscleId "${region.muscleId}"`);
@@ -269,6 +284,9 @@ export function validateBodyMapLayer<T extends MuscleNodeLike>(
       }
 
       presentMuscleIds.add(region.muscleId);
+      if (!muscleAppearsOnLayer(muscle, spec.layer)) {
+        errors.push(`Layer ${spec.layer}/${view} unexpectedly renders "${region.muscleId}" (not on layer "${spec.layer}")`);
+      }
       if (muscle.views && !muscle.views.includes(view)) {
         errors.push(
           `Layer ${spec.layer}/${view} unexpectedly renders "${region.muscleId}" (declared views: ${muscle.views.join(', ')})`,
