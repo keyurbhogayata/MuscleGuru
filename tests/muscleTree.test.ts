@@ -12,6 +12,7 @@ import {
 } from '../src/lib/muscleTree.ts';
 import { MUSCLE_MAP, MUSCLES } from '../src/data/muscles.ts';
 import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
+import { INTERMEDIATE_BODY_MAP } from '../src/data/body-map/intermediate.ts';
 
 const SAMPLE_TREE = [
   { id: 'upper-back-lats', views: ['back'] as const, mapLayer: 'standard' as const },
@@ -510,5 +511,35 @@ describe('STANDARD_BODY_MAP spec', () => {
       assert.ok(STANDARD_BODY_MAP.views[view].silhouette.length > 0, `empty silhouette on ${view}`);
     }
     assert.deepEqual(validateBodyMapLayer(STANDARD_BODY_MAP, MUSCLES), []);
+  });
+});
+
+describe('INTERMEDIATE_BODY_MAP spec', () => {
+  it('covers all 26 intermediate muscles across 15 front and 13 back regions with dual-view muscles intact', () => {
+    assert.equal(INTERMEDIATE_BODY_MAP.layer, 'intermediate');
+    assert.equal(INTERMEDIATE_BODY_MAP.viewBox, '0 0 340 600');
+    for (const view of ['front', 'back'] as const) {
+      assert.ok(INTERMEDIATE_BODY_MAP.views[view].ariaLabel.trim().length > 0, `empty ariaLabel on ${view}`);
+      assert.ok(INTERMEDIATE_BODY_MAP.views[view].silhouette.length > 0, `empty silhouette on ${view}`);
+    }
+    assert.deepEqual(validateBodyMapLayer(INTERMEDIATE_BODY_MAP, MUSCLES), []);
+
+    const frontRegions = INTERMEDIATE_BODY_MAP.views.front.regions;
+    const backRegions = INTERMEDIATE_BODY_MAP.views.back.regions;
+    assert.equal(new Set(frontRegions.map((r) => r.regionId)).size, 15);
+    assert.equal(new Set(backRegions.map((r) => r.regionId)).size, 13);
+
+    const frontMuscleIds = new Set(frontRegions.map((r) => r.muscleId));
+    const backMuscleIds = new Set(backRegions.map((r) => r.muscleId));
+    const allMuscleIds = new Set([...frontMuscleIds, ...backMuscleIds]);
+    assert.equal(allMuscleIds.size, 26);
+
+    assert.ok(frontMuscleIds.has('traps') && backMuscleIds.has('traps'));
+    assert.ok(frontMuscleIds.has('lateral-deltoid') && backMuscleIds.has('lateral-deltoid'));
+
+    assert.ok(frontMuscleIds.has('tibialis-anterior'));
+    assert.ok(!frontMuscleIds.has('calves'));
+    assert.ok(backMuscleIds.has('gastrocnemius'));
+    assert.ok(backMuscleIds.has('soleus'));
   });
 });

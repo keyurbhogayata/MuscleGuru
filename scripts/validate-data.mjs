@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MUSCLES } from '../src/data/muscles.ts';
 import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
-import { validateBodyMapLayer, validateMuscleTree } from '../src/lib/muscleTree.ts';
+import { INTERMEDIATE_BODY_MAP } from '../src/data/body-map/intermediate.ts';
+import { getSubtreeIds, validateBodyMapLayer, validateMuscleTree } from '../src/lib/muscleTree.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const exercisesDir = path.join(root, 'src', 'data', 'exercises');
@@ -24,8 +25,11 @@ const muscleIds = new Set(MUSCLES.map((m) => m.id));
 const validRoles = new Set(['primary', 'secondary', 'stabilizer']);
 
 // 2. Validate declarative SVG body-map layer integrity (unique regionIds, view coverage, valid muscleIds)
-for (const err of validateBodyMapLayer(STANDARD_BODY_MAP, MUSCLES)) {
-  failures.push(`Body map layer: ${err}`);
+const BODY_MAP_LAYERS = [STANDARD_BODY_MAP, INTERMEDIATE_BODY_MAP];
+for (const layerSpec of BODY_MAP_LAYERS) {
+  for (const err of validateBodyMapLayer(layerSpec, MUSCLES)) {
+    failures.push(`Body map layer (${layerSpec.layer}): ${err}`);
+  }
 }
 
 // 3. Dynamically import all exercise modules and collect { file, ex } records
@@ -33,7 +37,9 @@ const exerciseRecords = [];
 for (const file of exerciseFiles) {
   const filePath = path.join(exercisesDir, file);
   const mod = await import(pathToFileURL(filePath).href);
-  const exercises = Object.values(mod).filter(Array.isArray).flat();
+  const exercises = Object.entries(mod)
+    .filter(([k, v]) => k.endsWith('_EXERCISES') && Array.isArray(v))
+    .flatMap(([, v]) => v);
   if (exercises.length === 0) {
     failures.push(`Exercise module "${file}" exported 0 exercises`);
     continue;
@@ -50,7 +56,11 @@ if (exerciseRecords.length === 0) {
 // 4. Verify exercise slugs are unique
 const uniqueSlugs = new Set();
 for (const { file, ex } of exerciseRecords) {
-  if (!ex?.slug || typeof ex.slug !== 'string') {
+  if (!ex || typeof ex !== 'object') {
+    failures.push(`Exercise in "${file}" is not an object`);
+    continue;
+  }
+  if (!ex.slug || typeof ex.slug !== 'string') {
     failures.push(`Exercise in "${file}" is missing a valid slug`);
     continue;
   }
@@ -71,7 +81,8 @@ let totalKb = 0;
 
 // 5. Validate each exercise record directly
 for (const { file, ex } of exerciseRecords) {
-  const slug = ex?.slug ?? `<unknown in ${file}>`;
+  if (!ex || typeof ex !== 'object') continue;
+  const slug = ex.slug ?? `<unknown in ${file}>`;
 
   // primaryMuscle validity
   if (!muscleIds.has(ex.primaryMuscle)) {
@@ -97,11 +108,12 @@ for (const { file, ex } of exerciseRecords) {
     }
   }
 
-  // activations validity, sum === 100, and primaryMuscle parity
+  // activations validity, unique muscleIds, sum === 100, and subtree-aware primaryMuscle parity
   if (!Array.isArray(ex.activations) || ex.activations.length === 0) {
     failures.push(`Exercise "${slug}" (${file}) must have a non-empty activations array`);
   } else {
     let sum = 0;
+    const seenActIds = new Set();
     for (const act of ex.activations) {
       if (!Number.isInteger(act.percentEstimate) || act.percentEstimate <= 0) {
         failures.push(
@@ -112,6 +124,10 @@ for (const { file, ex } of exerciseRecords) {
       }
       if (!muscleIds.has(act.muscleId)) {
         failures.push(`Exercise "${slug}" (${file}) has invalid activation muscleId: "${act.muscleId}"`);
+      } else if (seenActIds.has(act.muscleId)) {
+        failures.push(`Exercise "${slug}" (${file}) has duplicate activation muscleId: "${act.muscleId}"`);
+      } else {
+        seenActIds.add(act.muscleId);
       }
       if (!validRoles.has(act.role)) {
         failures.push(`Exercise "${slug}" (${file}) has invalid activation role: "${act.role}"`);
@@ -120,9 +136,10 @@ for (const { file, ex } of exerciseRecords) {
     if (sum !== 100) {
       failures.push(`Exercise "${slug}" (${file}) activation percentages sum to ${sum} (expected 100)`);
     }
-    if (!ex.activations.some((a) => a.muscleId === ex.primaryMuscle && a.role === 'primary')) {
+    const primarySubtree = getSubtreeIds(ex.primaryMuscle, MUSCLES);
+    if (!ex.activations.some((a) => a.role === 'primary' && primarySubtree.has(a.muscleId))) {
       failures.push(
-        `Exercise "${slug}" (${file}) activations lack a primary entry matching primaryMuscle "${ex.primaryMuscle}"`,
+        `Exercise "${slug}" (${file}) activations lack a primary entry matching primaryMuscle "${ex.primaryMuscle}" (or its descendants)`,
       );
     }
   }
@@ -134,6 +151,8 @@ for (const { file, ex } of exerciseRecords) {
         failures.push(`Exercise "${slug}" (${file}) has broken relatedSlug reference: "${ref}"`);
       }
     }
+  } else {
+    failures.push(`Exercise "${slug}" (${file}) must have a relatedSlugs array`);
   }
 
   // vectorFrames svgComponentKey resolution
@@ -144,6 +163,8 @@ for (const { file, ex } of exerciseRecords) {
         failures.push(`Exercise "${slug}" (${file}) references missing VectorPoseFrame case for key: "${key}"`);
       }
     }
+  } else {
+    failures.push(`Exercise "${slug}" (${file}) must have a vectorFrames array`);
   }
 
   // sources HTTPS URLs
@@ -153,6 +174,8 @@ for (const { file, ex } of exerciseRecords) {
         failures.push(`Exercise "${slug}" (${file}) has non-HTTPS source URL: ${String(src?.url)}`);
       }
     }
+  } else {
+    failures.push(`Exercise "${slug}" (${file}) must have a sources array`);
   }
 }
 
@@ -162,6 +185,10 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
+const layerSummary = BODY_MAP_LAYERS.map(
+  (l) => `${l.layer}: ${l.views.front.regions.length} front / ${l.views.back.regions.length} back`,
+).join('; ');
+
 console.log(
-  `Schema validation PASSED (${exerciseRecords.length} exercises across ${exerciseFiles.length} modules, ${MUSCLES.length} muscles, ${STANDARD_BODY_MAP.views.front.regions.length} front / ${STANDARD_BODY_MAP.views.back.regions.length} back SVG regions, ${readyPlates} ready plates = ${totalKb} KB, ${pendingPlates} queued pending).`,
+  `Schema validation PASSED (${exerciseRecords.length} exercises across ${exerciseFiles.length} modules, ${MUSCLES.length} muscles, SVG layers [${layerSummary}], ${readyPlates} ready plates = ${totalKb} KB, ${pendingPlates} queued pending).`,
 );
