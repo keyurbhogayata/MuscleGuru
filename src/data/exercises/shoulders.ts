@@ -135,7 +135,7 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
     activations: [
       { muscleId: 'lateral-deltoid', label: 'Side Deltoid', role: 'primary', percentEstimate: 75 },
       { muscleId: 'traps', label: 'Upper Traps (Assist)', role: 'secondary', percentEstimate: 15 },
-      { muscleId: 'wrist-extensors', label: 'Wrist Extensors (Grip)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'wrist-extensors', label: 'Wrist Extensors (Stabilize)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [
       {

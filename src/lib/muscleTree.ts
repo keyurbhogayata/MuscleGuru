@@ -28,9 +28,9 @@ export interface ExerciseMatchOptions {
 }
 
 export interface MuscleExerciseMatches<TExercise extends MuscleExerciseLike> {
-  primary: TExercise[];
-  secondary: TExercise[];
-  all: TExercise[];
+  readonly primary: readonly TExercise[];
+  readonly secondary: readonly TExercise[];
+  readonly all: readonly TExercise[];
 }
 
 export function buildMuscleIndex<T extends MuscleNodeLike>(muscles: readonly T[]): Map<string, T> {

@@ -38,7 +38,12 @@ export function getMuscleExerciseMatches(
   const cached = MATCHES_CACHE.get(key);
   if (cached) return cached;
 
-  const matches = getExercisesForMuscle(muscleId, EXERCISES, MUSCLES, { equipment, difficulty });
+  const raw = getExercisesForMuscle(muscleId, EXERCISES, MUSCLES, { equipment, difficulty });
+  const matches: MuscleExerciseMatches<Exercise> = Object.freeze({
+    primary: Object.freeze(raw.primary),
+    secondary: Object.freeze(raw.secondary),
+    all: Object.freeze(raw.all),
+  });
   MATCHES_CACHE.set(key, matches);
   return matches;
 }

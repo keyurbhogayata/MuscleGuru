@@ -134,7 +134,7 @@ export const ARMS_EXERCISES: Exercise[] = [
     activations: [
       { muscleId: 'brachialis', label: 'Brachialis', role: 'primary', percentEstimate: 44 },
       { muscleId: 'biceps', label: 'Biceps', role: 'secondary', percentEstimate: 20 },
-      { muscleId: 'wrist-extensors', label: 'Wrist Extensors', role: 'secondary', percentEstimate: 30 },
+      { muscleId: 'wrist-extensors', label: 'Brachioradialis & Wrist Extensors', role: 'secondary', percentEstimate: 30 },
       { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Stabilize)', role: 'stabilizer', percentEstimate: 6 },
     ],
     vectorFrames: [
@@ -480,7 +480,7 @@ export const ARMS_EXERCISES: Exercise[] = [
     activations: [
       { muscleId: 'wrist-flexors', label: 'Wrist Flexors', role: 'primary', percentEstimate: 62 },
       { muscleId: 'lats', label: 'Lats', role: 'secondary', percentEstimate: 24 },
-      { muscleId: 'traps', label: 'Upper Traps (Stabilize)', role: 'stabilizer', percentEstimate: 14 },
+      { muscleId: 'traps', label: 'Traps (Scapular Control)', role: 'stabilizer', percentEstimate: 14 },
     ],
     vectorFrames: [
       {
