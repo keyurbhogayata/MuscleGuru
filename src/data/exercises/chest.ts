@@ -6,7 +6,7 @@ export const CHEST_EXERCISES: Exercise[] = [
     name: 'Push-Up',
     altNames: ['Press-Up', 'Bodyweight Chest Press', 'Standard Push-Up'],
     category: 'strength',
-    primaryMuscle: 'chest',
+    primaryMuscle: 'mid-lower-chest',
     bodyViews: ['front'],
     equipment: 'bodyweight',
     difficulty: 'beginner',
@@ -17,10 +17,10 @@ export const CHEST_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
     breathing: 'Inhale slowly on the way down; exhale as you push the floor away.',
     activations: [
-      { muscleId: 'chest', label: 'Chest (Pectoralis Major)', role: 'primary', percentEstimate: 55 },
+      { muscleId: 'mid-lower-chest', label: 'Mid/Lower Chest', role: 'primary', percentEstimate: 55 },
       { muscleId: 'triceps', label: 'Triceps', role: 'secondary', percentEstimate: 20 },
-      { muscleId: 'shoulders', label: 'Front Deltoids', role: 'secondary', percentEstimate: 15 },
-      { muscleId: 'core', label: 'Core (Plank Brace)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'secondary', percentEstimate: 15 },
+      { muscleId: 'abs', label: 'Abs (Plank Brace)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [
       {
@@ -122,7 +122,7 @@ export const CHEST_EXERCISES: Exercise[] = [
     name: 'Barbell Bench Press',
     altNames: ['Flat Bench Press', 'Chest Press'],
     category: 'strength',
-    primaryMuscle: 'chest',
+    primaryMuscle: 'mid-lower-chest',
     bodyViews: ['front'],
     equipment: 'barbell',
     difficulty: 'intermediate',
@@ -133,10 +133,10 @@ export const CHEST_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
     breathing: 'Deep breath and brace before lowering; exhale after passing the sticking point.',
     activations: [
-      { muscleId: 'chest', label: 'Chest (Pectoralis Major)', role: 'primary', percentEstimate: 60 },
+      { muscleId: 'mid-lower-chest', label: 'Mid/Lower Chest', role: 'primary', percentEstimate: 60 },
       { muscleId: 'triceps', label: 'Triceps', role: 'secondary', percentEstimate: 20 },
-      { muscleId: 'shoulders', label: 'Front Deltoids', role: 'secondary', percentEstimate: 15 },
-      { muscleId: 'upper-back-lats', label: 'Upper Back & Lats (Base)', role: 'stabilizer', percentEstimate: 5 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'secondary', percentEstimate: 15 },
+      { muscleId: 'rhomboids-mid-back', label: 'Rhomboids & Mid Back (Base)', role: 'stabilizer', percentEstimate: 5 },
     ],
     vectorFrames: [
       {

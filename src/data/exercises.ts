@@ -23,14 +23,30 @@ export function getExerciseBySlug(slug: string): Exercise | undefined {
   return EXERCISES.find((ex) => ex.slug === slug);
 }
 
+const MATCHES_CACHE = new Map<string, MuscleExerciseMatches<Exercise>>();
+
+/**
+ * Returns subtree-aware primary, secondary (including stabilizers), and combined
+ * exercise matches for a muscle ID, memoized by muscle, equipment, and difficulty.
+ */
 export function getMuscleExerciseMatches(
   muscleId: MuscleId,
   equipment: 'all' | Equipment = 'all',
   difficulty: 'all' | Difficulty = 'all',
 ): MuscleExerciseMatches<Exercise> {
-  return getExercisesForMuscle(muscleId, EXERCISES, MUSCLES, { equipment, difficulty });
+  const key = `${muscleId}|${equipment}|${difficulty}`;
+  const cached = MATCHES_CACHE.get(key);
+  if (cached) return cached;
+
+  const matches = getExercisesForMuscle(muscleId, EXERCISES, MUSCLES, { equipment, difficulty });
+  MATCHES_CACHE.set(key, matches);
+  return matches;
 }
 
+/**
+ * Counts exercises matching a muscle (primary-only for v1 parity), or all
+ * exercises when `muscleId` is `'all'`.
+ */
 export function countExercisesForMuscle(muscleId: MuscleId | 'all', equipment: 'all' | Equipment): number {
   if (muscleId === 'all') {
     return EXERCISES.filter((ex) => equipment === 'all' || ex.equipment === equipment).length;
@@ -38,6 +54,10 @@ export function countExercisesForMuscle(muscleId: MuscleId | 'all', equipment: '
   return getMuscleExerciseMatches(muscleId, equipment).primary.length;
 }
 
+/**
+ * Counts non-primary exercises matching a muscle; includes BOTH `'secondary'`
+ * and `'stabilizer'` activation roles.
+ */
 export function countSecondaryExercisesForMuscle(
   muscleId: MuscleId,
   equipment: 'all' | Equipment = 'all',

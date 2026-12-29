@@ -18,8 +18,8 @@ export const ARMS_EXERCISES: Exercise[] = [
     breathing: 'Exhale while curling up smoothly; inhale during the 3-second controlled lower.',
     activations: [
       { muscleId: 'biceps', label: 'Biceps Brachii', role: 'primary', percentEstimate: 78 },
-      { muscleId: 'forearms', label: 'Forearms (Flexors)', role: 'secondary', percentEstimate: 14 },
-      { muscleId: 'shoulders', label: 'Front Delts (Stabilize)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Stabilize)', role: 'stabilizer', percentEstimate: 8 },
     ],
     vectorFrames: [
       {
@@ -121,7 +121,7 @@ export const ARMS_EXERCISES: Exercise[] = [
     name: 'Hammer Curl',
     altNames: ['Neutral-Grip Dumbbell Curl', 'Dumbbell Hammer Curl'],
     category: 'strength',
-    primaryMuscle: 'biceps',
+    primaryMuscle: 'brachialis',
     bodyViews: ['front'],
     equipment: 'dumbbells',
     difficulty: 'beginner',
@@ -132,9 +132,10 @@ export const ARMS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
     breathing: 'Exhale curling thumbs upward; inhale lowering slowly with straight wrists.',
     activations: [
-      { muscleId: 'biceps', label: 'Biceps & Brachialis', role: 'primary', percentEstimate: 64 },
-      { muscleId: 'forearms', label: 'Brachioradialis / Forearms', role: 'secondary', percentEstimate: 30 },
-      { muscleId: 'shoulders', label: 'Front Delts (Stabilize)', role: 'stabilizer', percentEstimate: 6 },
+      { muscleId: 'brachialis', label: 'Brachialis', role: 'primary', percentEstimate: 44 },
+      { muscleId: 'biceps', label: 'Biceps', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'wrist-extensors', label: 'Wrist Extensors', role: 'secondary', percentEstimate: 30 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Stabilize)', role: 'stabilizer', percentEstimate: 6 },
     ],
     vectorFrames: [
       {
@@ -248,8 +249,8 @@ export const ARMS_EXERCISES: Exercise[] = [
     breathing: 'Exhale pressing down to straight arms; inhale returning elbows to ~90°.',
     activations: [
       { muscleId: 'triceps', label: 'Triceps Brachii', role: 'primary', percentEstimate: 84 },
-      { muscleId: 'forearms', label: 'Forearms (Grip)', role: 'stabilizer', percentEstimate: 8 },
-      { muscleId: 'core', label: 'Core (Posture)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'abs', label: 'Abs (Posture)', role: 'stabilizer', percentEstimate: 8 },
     ],
     vectorFrames: [
       {
@@ -363,8 +364,8 @@ export const ARMS_EXERCISES: Exercise[] = [
     breathing: 'Inhale lowering dumbbell gently behind head; exhale extending tall overhead.',
     activations: [
       { muscleId: 'triceps', label: 'Triceps (Long Head Focus)', role: 'primary', percentEstimate: 82 },
-      { muscleId: 'core', label: 'Core (Anti-Arch)', role: 'stabilizer', percentEstimate: 12 },
-      { muscleId: 'shoulders', label: 'Shoulders (Stabilize)', role: 'stabilizer', percentEstimate: 6 },
+      { muscleId: 'abs', label: 'Abs (Anti-Arch)', role: 'stabilizer', percentEstimate: 12 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Stabilize)', role: 'stabilizer', percentEstimate: 6 },
     ],
     vectorFrames: [
       {
@@ -466,7 +467,7 @@ export const ARMS_EXERCISES: Exercise[] = [
     name: 'Dead Hang',
     altNames: ['Bar Hang', 'Passive / Active Bar Hang'],
     category: 'strength',
-    primaryMuscle: 'forearms',
+    primaryMuscle: 'wrist-flexors',
     bodyViews: ['front', 'back'],
     equipment: 'bodyweight',
     difficulty: 'beginner',
@@ -477,9 +478,9 @@ export const ARMS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 1, bottomPause: 30, concentric: 1, topPause: 0 },
     breathing: 'Slow, calm nasal or steady breaths while hanging tall without clenching your jaw.',
     activations: [
-      { muscleId: 'forearms', label: 'Forearms & Grip', role: 'primary', percentEstimate: 62 },
-      { muscleId: 'upper-back-lats', label: 'Lats & Upper Back', role: 'secondary', percentEstimate: 24 },
-      { muscleId: 'shoulders', label: 'Shoulder Stabilizers', role: 'stabilizer', percentEstimate: 14 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors', role: 'primary', percentEstimate: 62 },
+      { muscleId: 'lats', label: 'Lats', role: 'secondary', percentEstimate: 24 },
+      { muscleId: 'traps', label: 'Upper Traps (Stabilize)', role: 'stabilizer', percentEstimate: 14 },
     ],
     vectorFrames: [
       {
@@ -580,7 +581,7 @@ export const ARMS_EXERCISES: Exercise[] = [
     name: 'Dumbbell Wrist Curl',
     altNames: ['Seated Wrist Flexion Curl', 'Forearm Wrist Curl'],
     category: 'strength',
-    primaryMuscle: 'forearms',
+    primaryMuscle: 'wrist-flexors',
     bodyViews: ['front'],
     equipment: 'dumbbells',
     difficulty: 'beginner',
@@ -591,7 +592,7 @@ export const ARMS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 1 },
     breathing: 'Exhale curling knuckles up smoothly; inhale rolling slowly down into stretch.',
     activations: [
-      { muscleId: 'forearms', label: 'Wrist Flexors', role: 'primary', percentEstimate: 90 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors', role: 'primary', percentEstimate: 90 },
       { muscleId: 'biceps', label: 'Biceps (Brace)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [

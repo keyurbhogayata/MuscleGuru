@@ -18,9 +18,9 @@ export const LEGS_EXERCISES: Exercise[] = [
     breathing: 'Deep belly breath & 360° core brace before descending; exhale after passing the sticking point.',
     activations: [
       { muscleId: 'quads', label: 'Quads (Quadriceps)', role: 'primary', percentEstimate: 46 },
-      { muscleId: 'glutes', label: 'Glutes', role: 'secondary', percentEstimate: 28 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 28 },
       { muscleId: 'lower-back', label: 'Lower Back (Brace)', role: 'stabilizer', percentEstimate: 14 },
-      { muscleId: 'core', label: 'Core (360° Brace)', role: 'stabilizer', percentEstimate: 12 },
+      { muscleId: 'abs', label: 'Abs (360° Brace)', role: 'stabilizer', percentEstimate: 12 },
     ],
     vectorFrames: [
       {
@@ -122,7 +122,7 @@ export const LEGS_EXERCISES: Exercise[] = [
     name: 'Standing Calf Raise',
     altNames: ['Bodyweight Calf Raise', 'Gastrocnemius Raise'],
     category: 'strength',
-    primaryMuscle: 'calves',
+    primaryMuscle: 'gastrocnemius',
     bodyViews: ['front', 'back'],
     equipment: 'bodyweight',
     difficulty: 'beginner',
@@ -133,8 +133,8 @@ export const LEGS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 2, concentric: 1, topPause: 1 },
     breathing: 'Exhale rising cleanly onto the balls of your feet; inhale lowering deep into the stretch.',
     activations: [
-      { muscleId: 'calves', label: 'Calves (Gastrocnemius)', role: 'primary', percentEstimate: 90 },
-      { muscleId: 'core', label: 'Core (Posture)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'gastrocnemius', label: 'Gastrocnemius', role: 'primary', percentEstimate: 90 },
+      { muscleId: 'abs', label: 'Abs (Posture)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [
       {
@@ -236,7 +236,7 @@ export const LEGS_EXERCISES: Exercise[] = [
     name: 'Seated Calf Raise',
     altNames: ['Machine Seated Calf Raise', 'Soleus Calf Raise'],
     category: 'strength',
-    primaryMuscle: 'calves',
+    primaryMuscle: 'soleus',
     bodyViews: ['back'],
     equipment: 'machine',
     difficulty: 'beginner',
@@ -247,7 +247,7 @@ export const LEGS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 2, concentric: 1, topPause: 1 },
     breathing: 'Exhale driving knee pads upward; inhale lowering into a 2-second bottom stretch.',
     activations: [
-      { muscleId: 'calves', label: 'Calves (Soleus Focus)', role: 'primary', percentEstimate: 94 },
+      { muscleId: 'soleus', label: 'Soleus', role: 'primary', percentEstimate: 94 },
       { muscleId: 'quads', label: 'Knee / Thigh Brace', role: 'stabilizer', percentEstimate: 6 },
     ],
     vectorFrames: [
@@ -350,7 +350,7 @@ export const LEGS_EXERCISES: Exercise[] = [
     name: 'Glute Bridge',
     altNames: ['Bodyweight Glute Bridge', 'Floor Hip Bridge'],
     category: 'strength',
-    primaryMuscle: 'glutes',
+    primaryMuscle: 'gluteus-maximus',
     bodyViews: ['back'],
     equipment: 'bodyweight',
     difficulty: 'beginner',
@@ -361,9 +361,9 @@ export const LEGS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 2 },
     breathing: 'Exhale driving hips up through heels; inhale lowering softly to mat.',
     activations: [
-      { muscleId: 'glutes', label: 'Glutes', role: 'primary', percentEstimate: 64 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'primary', percentEstimate: 64 },
       { muscleId: 'hamstrings', label: 'Hamstrings', role: 'secondary', percentEstimate: 22 },
-      { muscleId: 'core', label: 'Core (Ribs Down)', role: 'stabilizer', percentEstimate: 14 },
+      { muscleId: 'abs', label: 'Abs (Ribs Down)', role: 'stabilizer', percentEstimate: 14 },
     ],
     vectorFrames: [
       {
@@ -465,7 +465,7 @@ export const LEGS_EXERCISES: Exercise[] = [
     name: 'Barbell Hip Thrust',
     altNames: ['Bench Hip Thrust', 'Loaded Hip Thrust'],
     category: 'strength',
-    primaryMuscle: 'glutes',
+    primaryMuscle: 'gluteus-maximus',
     bodyViews: ['back'],
     equipment: 'barbell',
     difficulty: 'intermediate',
@@ -476,10 +476,10 @@ export const LEGS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 1 },
     breathing: 'Inhale lowering hips; exhale locking glutes tall at the top.',
     activations: [
-      { muscleId: 'glutes', label: 'Glutes', role: 'primary', percentEstimate: 70 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'primary', percentEstimate: 70 },
       { muscleId: 'hamstrings', label: 'Hamstrings', role: 'secondary', percentEstimate: 15 },
       { muscleId: 'quads', label: 'Quads (Shin Brace)', role: 'secondary', percentEstimate: 10 },
-      { muscleId: 'core', label: 'Core (Neutral Ribs)', role: 'stabilizer', percentEstimate: 5 },
+      { muscleId: 'abs', label: 'Abs (Neutral Ribs)', role: 'stabilizer', percentEstimate: 5 },
     ],
     vectorFrames: [
       {
@@ -593,9 +593,10 @@ export const LEGS_EXERCISES: Exercise[] = [
     breathing: 'Inhale stepping back and lowering; exhale driving tall through the front foot.',
     activations: [
       { muscleId: 'quads', label: 'Quads (Lead Leg)', role: 'primary', percentEstimate: 48 },
-      { muscleId: 'glutes', label: 'Glutes', role: 'secondary', percentEstimate: 34 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 26 },
+      { muscleId: 'gluteus-medius', label: 'Gluteus Medius', role: 'secondary', percentEstimate: 8 },
       { muscleId: 'hamstrings', label: 'Hamstrings', role: 'secondary', percentEstimate: 10 },
-      { muscleId: 'core', label: 'Core (Balance)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'abs', label: 'Abs (Balance)', role: 'stabilizer', percentEstimate: 8 },
     ],
     vectorFrames: [
       {
@@ -709,9 +710,9 @@ export const LEGS_EXERCISES: Exercise[] = [
     breathing: 'Deep breath & brace before hinging; exhale standing tall through hips.',
     activations: [
       { muscleId: 'hamstrings', label: 'Hamstrings', role: 'primary', percentEstimate: 52 },
-      { muscleId: 'glutes', label: 'Glutes', role: 'secondary', percentEstimate: 28 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 28 },
       { muscleId: 'lower-back', label: 'Lower Back (Isometric)', role: 'stabilizer', percentEstimate: 14 },
-      { muscleId: 'forearms', label: 'Forearms (Grip)', role: 'stabilizer', percentEstimate: 6 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 6 },
     ],
     vectorFrames: [
       {
@@ -825,7 +826,7 @@ export const LEGS_EXERCISES: Exercise[] = [
     breathing: 'Exhale curling pad smoothly toward glutes; inhale lowering over 3 seconds.',
     activations: [
       { muscleId: 'hamstrings', label: 'Hamstrings', role: 'primary', percentEstimate: 86 },
-      { muscleId: 'calves', label: 'Calves (Knee Assist)', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'gastrocnemius', label: 'Gastrocnemius (Knee Assist)', role: 'secondary', percentEstimate: 14 },
     ],
     vectorFrames: [
       {

@@ -6,7 +6,7 @@ export const BACK_EXERCISES: Exercise[] = [
     name: 'One-Arm Dumbbell Row',
     altNames: ['Single-Arm Dumbbell Row', 'Bench-Supported Dumbbell Row'],
     category: 'strength',
-    primaryMuscle: 'upper-back-lats',
+    primaryMuscle: 'lats',
     bodyViews: ['back'],
     equipment: 'dumbbells',
     difficulty: 'beginner',
@@ -17,10 +17,11 @@ export const BACK_EXERCISES: Exercise[] = [
     tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 1 },
     breathing: 'Exhale while driving the elbow toward your hip; inhale on the controlled stretch down.',
     activations: [
-      { muscleId: 'upper-back-lats', label: 'Upper Back & Lats', role: 'primary', percentEstimate: 62 },
+      { muscleId: 'lats', label: 'Lats', role: 'primary', percentEstimate: 48 },
+      { muscleId: 'rhomboids-mid-back', label: 'Rhomboids & Mid Back', role: 'secondary', percentEstimate: 14 },
       { muscleId: 'biceps', label: 'Biceps', role: 'secondary', percentEstimate: 18 },
-      { muscleId: 'shoulders', label: 'Rear Deltoids', role: 'secondary', percentEstimate: 12 },
-      { muscleId: 'forearms', label: 'Forearms (Grip)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'posterior-deltoid', label: 'Rear Deltoid', role: 'secondary', percentEstimate: 12 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 8 },
     ],
     vectorFrames: [
       {
@@ -122,7 +123,7 @@ export const BACK_EXERCISES: Exercise[] = [
     name: 'Lat Pulldown',
     altNames: ['Front Cable Pulldown', 'Wide-Grip Lat Pulldown'],
     category: 'strength',
-    primaryMuscle: 'upper-back-lats',
+    primaryMuscle: 'lats',
     bodyViews: ['back'],
     equipment: 'cable',
     difficulty: 'beginner',
@@ -133,10 +134,10 @@ export const BACK_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
     breathing: 'Exhale while pulling the bar down to upper chest; inhale guiding it back up.',
     activations: [
-      { muscleId: 'upper-back-lats', label: 'Lats & Upper Back', role: 'primary', percentEstimate: 60 },
+      { muscleId: 'lats', label: 'Lats', role: 'primary', percentEstimate: 60 },
       { muscleId: 'biceps', label: 'Biceps', role: 'secondary', percentEstimate: 22 },
-      { muscleId: 'forearms', label: 'Forearms (Grip)', role: 'secondary', percentEstimate: 10 },
-      { muscleId: 'core', label: 'Core (Brace)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'abs', label: 'Abs (Brace)', role: 'stabilizer', percentEstimate: 8 },
     ],
     vectorFrames: [
       {
@@ -250,8 +251,8 @@ export const BACK_EXERCISES: Exercise[] = [
     breathing: 'Slow controlled breaths while holding extension — avoid holding breath.',
     activations: [
       { muscleId: 'lower-back', label: 'Lower Back (Erectors)', role: 'primary', percentEstimate: 48 },
-      { muscleId: 'glutes', label: 'Glutes', role: 'secondary', percentEstimate: 27 },
-      { muscleId: 'core', label: 'Core (Anti-Rotation)', role: 'stabilizer', percentEstimate: 25 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 27 },
+      { muscleId: 'abs', label: 'Abs (Anti-Rotation)', role: 'stabilizer', percentEstimate: 25 },
     ],
     vectorFrames: [
       {
@@ -364,7 +365,7 @@ export const BACK_EXERCISES: Exercise[] = [
     breathing: 'Inhale hinging down with control; exhale lifting to a neutral straight line.',
     activations: [
       { muscleId: 'lower-back', label: 'Lower Back (Erectors)', role: 'primary', percentEstimate: 45 },
-      { muscleId: 'glutes', label: 'Glutes', role: 'secondary', percentEstimate: 30 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 30 },
       { muscleId: 'hamstrings', label: 'Hamstrings', role: 'secondary', percentEstimate: 25 },
     ],
     vectorFrames: [

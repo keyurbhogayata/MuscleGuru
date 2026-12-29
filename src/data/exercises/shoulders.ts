@@ -6,7 +6,7 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
     name: 'Dumbbell Overhead Press',
     altNames: ['Dumbbell Shoulder Press', 'Standing DB Overhead Press'],
     category: 'strength',
-    primaryMuscle: 'shoulders',
+    primaryMuscle: 'anterior-deltoid',
     bodyViews: ['front', 'back'],
     equipment: 'dumbbells',
     difficulty: 'beginner',
@@ -17,9 +17,10 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 0 },
     breathing: 'Inhale lowering dumbbells to ear level; exhale pressing tall overhead.',
     activations: [
-      { muscleId: 'shoulders', label: 'Shoulders (Ant./Lat. Delts)', role: 'primary', percentEstimate: 58 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'primary', percentEstimate: 42 },
+      { muscleId: 'lateral-deltoid', label: 'Side Deltoid', role: 'secondary', percentEstimate: 16 },
       { muscleId: 'triceps', label: 'Triceps', role: 'secondary', percentEstimate: 24 },
-      { muscleId: 'core', label: 'Core (Vertical Brace)', role: 'stabilizer', percentEstimate: 18 },
+      { muscleId: 'abs', label: 'Abs (Vertical Brace)', role: 'stabilizer', percentEstimate: 18 },
     ],
     vectorFrames: [
       {
@@ -121,7 +122,7 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
     name: 'Dumbbell Lateral Raise',
     altNames: ['Side Lateral Raise', 'Dumbbell Side Raise'],
     category: 'strength',
-    primaryMuscle: 'shoulders',
+    primaryMuscle: 'lateral-deltoid',
     bodyViews: ['front', 'back'],
     equipment: 'dumbbells',
     difficulty: 'beginner',
@@ -132,9 +133,9 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
     breathing: 'Exhale raising smoothly to shoulder height; inhale controlling back down.',
     activations: [
-      { muscleId: 'shoulders', label: 'Lateral Deltoids', role: 'primary', percentEstimate: 75 },
-      { muscleId: 'upper-back-lats', label: 'Upper Traps (Assist)', role: 'secondary', percentEstimate: 15 },
-      { muscleId: 'forearms', label: 'Forearms (Grip)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'lateral-deltoid', label: 'Side Deltoid', role: 'primary', percentEstimate: 75 },
+      { muscleId: 'traps', label: 'Upper Traps (Assist)', role: 'secondary', percentEstimate: 15 },
+      { muscleId: 'wrist-extensors', label: 'Wrist Extensors (Grip)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [
       {

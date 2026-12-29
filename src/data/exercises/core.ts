@@ -6,7 +6,7 @@ export const CORE_EXERCISES: Exercise[] = [
     name: 'Dead Bug',
     altNames: ['Supine Dead Bug', 'Alternating Dead Bug'],
     category: 'strength',
-    primaryMuscle: 'core',
+    primaryMuscle: 'abs',
     bodyViews: ['front'],
     equipment: 'bodyweight',
     difficulty: 'beginner',
@@ -17,9 +17,9 @@ export const CORE_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 2, topPause: 1 },
     breathing: 'Slow, full exhale while reaching opposite arm & leg away; inhale returning to center.',
     activations: [
-      { muscleId: 'core', label: 'Deep Core & Abs', role: 'primary', percentEstimate: 76 },
-      { muscleId: 'quads', label: 'Hip Flexors / Quads', role: 'secondary', percentEstimate: 14 },
-      { muscleId: 'shoulders', label: 'Shoulders (Control)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'abs', label: 'Abs', role: 'primary', percentEstimate: 76 },
+      { muscleId: 'hip-flexors', label: 'Hip Flexors', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Control)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [
       {
@@ -120,7 +120,7 @@ export const CORE_EXERCISES: Exercise[] = [
     name: 'Plank',
     altNames: ['Forearm Plank', 'Front Plank', 'Low Plank'],
     category: 'strength',
-    primaryMuscle: 'core',
+    primaryMuscle: 'abs',
     bodyViews: ['front'],
     equipment: 'bodyweight',
     difficulty: 'beginner',
@@ -131,9 +131,10 @@ export const CORE_EXERCISES: Exercise[] = [
     tempo: { eccentric: 1, bottomPause: 30, concentric: 1, topPause: 0 },
     breathing: 'Slow, steady continuous breathing — never hold your breath.',
     activations: [
-      { muscleId: 'core', label: 'Core (Abs & Obliques)', role: 'primary', percentEstimate: 62 },
-      { muscleId: 'shoulders', label: 'Shoulders (Push Floor)', role: 'secondary', percentEstimate: 18 },
-      { muscleId: 'glutes', label: 'Glutes (Posterior Tilt)', role: 'stabilizer', percentEstimate: 12 },
+      { muscleId: 'abs', label: 'Abs', role: 'primary', percentEstimate: 46 },
+      { muscleId: 'obliques', label: 'Obliques', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Push Floor)', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus (Posterior Tilt)', role: 'stabilizer', percentEstimate: 12 },
       { muscleId: 'quads', label: 'Quads (Knee Lock)', role: 'stabilizer', percentEstimate: 8 },
     ],
     vectorFrames: [
