@@ -272,7 +272,10 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
               <>
                 <div className="text-sm font-bold text-ink">Hover or tap any muscle region</div>
                 <p className="text-xs text-ink-subtle">
-                  {EXERCISES.length} of {V1_TARGET_EXERCISE_COUNT} staple guides live{equipment !== 'all' ? ` for ${equipment}` : ''}. Dimmed regions have 0 matches for the active filter.
+                  {EXERCISES.length >= V1_TARGET_EXERCISE_COUNT
+                    ? `${EXERCISES.length} guides live`
+                    : `${EXERCISES.length} of ${V1_TARGET_EXERCISE_COUNT} staple guides live`}
+                  {equipment !== 'all' ? ` for ${equipment}` : ''}. Dimmed regions have 0 matches for the active filter.
                 </p>
               </>
             )}

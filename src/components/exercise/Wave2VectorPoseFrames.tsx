@@ -776,6 +776,372 @@ export function renderWave2VectorPose(
           <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">inhale • lower slow with control</text>
         </svg>
       );
+
+    /* =================== 36. BULGARIAN SPLIT SQUAT =================== */
+    case 'bss-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          {/* Rear bench */}
+          <rect x="34" y="124" width="44" height="9" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.6" />
+          <line x1="42" y1="133" x2="42" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="70" y1="133" x2="70" y2="176" stroke="#475569" strokeWidth="3" />
+          {/* Vertical torso guide */}
+          <line x1="154" y1="30" x2="154" y2="176" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* Far/rear leg elevated on bench */}
+          <polyline points="146,108 106,136 68,120" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Working front leg + red quad highlight */}
+          <polyline points="146,108 168,142 186,174" fill="none" stroke="#0f172a" strokeWidth="5.8" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="146" y1="108" x2="168" y2="142" stroke="#dc2626" strokeWidth="7.5" strokeLinecap="round" />
+          {/* Torso & head */}
+          <line x1="146" y1="108" x2="154" y2="62" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="158" cy="42" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Dumbbell hanging neutral at side */}
+          <line x1="154" y1="66" x2="154" y2="114" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <rect x="144" y="112" width="20" height="9" rx="2.5" fill="#0f172a" />
+          <line x1="204" y1="68" x2="204" y2="116" stroke="#0d9488" strokeWidth="2.4" markerEnd={m} />
+          <text x="212" y="96" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">lower down</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">rear laces on bench • tripod front foot</text>
+        </svg>
+      );
+    case 'bss-bottom':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <rect x="34" y="124" width="44" height="9" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.6" />
+          <line x1="42" y1="133" x2="42" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="70" y1="133" x2="70" y2="176" stroke="#475569" strokeWidth="3" />
+          {/* Vertical front shin guide */}
+          <line x1="186" y1="118" x2="186" y2="176" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* Rear leg hovering just above floor */}
+          <polyline points="140,134 110,162 68,120" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Front leg near 90° */}
+          <polyline points="140,134 184,136 186,174" fill="none" stroke="#0f172a" strokeWidth="5.8" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="140" y1="134" x2="184" y2="136" stroke="#dc2626" strokeWidth="7.8" strokeLinecap="round" />
+          {/* Slight ~10° forward lean torso & head */}
+          <line x1="140" y1="134" x2="158" y2="88" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="164" cy="68" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Dumbbell hanging down */}
+          <line x1="158" y1="92" x2="158" y2="140" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <rect x="148" y="138" width="20" height="9" rx="2.5" fill="#0f172a" />
+          {/* Cues */}
+          <circle cx="184" cy="136" r="3.8" fill="#7c3aed" />
+          <path d="M 176 136 L 176 144 L 185 144" fill="none" stroke="#7c3aed" strokeWidth="1.6" />
+          <text x="196" y="140" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">~90°</text>
+          <text x="58" y="106" fontFamily="monospace" fontSize="9" fill="#6d28d9" fontWeight="700">hover knee</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">front heel glued • pause 1s</text>
+        </svg>
+      );
+    case 'bss-drive':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <rect x="34" y="124" width="44" height="9" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.6" />
+          <line x1="42" y1="133" x2="42" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="70" y1="133" x2="70" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="154" y1="30" x2="154" y2="176" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <polyline points="146,108 106,136 68,120" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          <polyline points="146,108 168,142 186,174" fill="none" stroke="#0f172a" strokeWidth="5.8" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="146" y1="108" x2="168" y2="142" stroke="#dc2626" strokeWidth="7.5" strokeLinecap="round" />
+          <line x1="146" y1="108" x2="154" y2="62" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="158" cy="42" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="154" y1="66" x2="154" y2="114" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <rect x="144" y="112" width="20" height="9" rx="2.5" fill="#0f172a" />
+          <circle cx="186" cy="173" r="3.8" fill="#7c3aed" />
+          <line x1="204" y1="118" x2="204" y2="66" stroke="#0d9488" strokeWidth="2.4" markerEnd={m} />
+          <text x="212" y="92" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">drive up</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">push through front foot • exhale</text>
+        </svg>
+      );
+
+    /* =================== 37. LEG EXTENSION =================== */
+    case 'legext-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          {/* Weight stack & machine frame */}
+          <rect x="30" y="92" width="20" height="84" rx="2" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
+          <line x1="72" y1="68" x2="88" y2="128" stroke="#475569" strokeWidth="9" strokeLinecap="round" />
+          <line x1="72" y1="68" x2="88" y2="128" stroke="#e2e8f0" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="88" y1="128" x2="148" y2="128" stroke="#475569" strokeWidth="9" strokeLinecap="round" />
+          <line x1="88" y1="128" x2="148" y2="128" stroke="#e2e8f0" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="116" y1="132" x2="116" y2="176" stroke="#475569" strokeWidth="3.5" />
+          <line x1="68" y1="176" x2="170" y2="176" stroke="#475569" strokeWidth="3" />
+          {/* Side handle */}
+          <line x1="106" y1="134" x2="132" y2="134" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+          {/* Slightly reclined seated body */}
+          <line x1="100" y1="118" x2="86" y2="72" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          <circle cx="82" cy="52" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="90" y1="78" x2="116" y2="132" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" />
+          {/* Thigh with red quad highlight */}
+          <line x1="100" y1="118" x2="150" y2="118" stroke="#0f172a" strokeWidth="6.8" strokeLinecap="round" />
+          <line x1="106" y1="114" x2="146" y2="114" stroke="#dc2626" strokeWidth="5.2" strokeLinecap="round" />
+          {/* Bent lower leg & ankle pad lever */}
+          <line x1="150" y1="118" x2="144" y2="164" stroke="#0f172a" strokeWidth="5.4" strokeLinecap="round" />
+          <line x1="144" y1="164" x2="158" y2="164" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="150" y1="128" x2="152" y2="158" stroke="#475569" strokeWidth="3.2" />
+          <circle cx="150" cy="128" r="4.8" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
+          <circle cx="152" cy="158" r="5.5" fill="#cbd5e1" stroke="#475569" strokeWidth="1.6" />
+          <path d="M 168 158 Q 204 148 214 118" fill="none" stroke="#0d9488" strokeWidth="2.3" markerEnd={m} />
+          <text x="216" y="138" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">extend</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">knee aligned to pivot • pad on shin</text>
+        </svg>
+      );
+    case 'legext-top':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <rect x="30" y="92" width="20" height="84" rx="2" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
+          <line x1="72" y1="68" x2="88" y2="128" stroke="#475569" strokeWidth="9" strokeLinecap="round" />
+          <line x1="72" y1="68" x2="88" y2="128" stroke="#e2e8f0" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="88" y1="128" x2="148" y2="128" stroke="#475569" strokeWidth="9" strokeLinecap="round" />
+          <line x1="88" y1="128" x2="148" y2="128" stroke="#e2e8f0" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="116" y1="132" x2="116" y2="176" stroke="#475569" strokeWidth="3.5" />
+          <line x1="68" y1="176" x2="170" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="106" y1="134" x2="132" y2="134" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+          <line x1="150" y1="118" x2="232" y2="118" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <line x1="100" y1="118" x2="86" y2="72" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          <circle cx="82" cy="52" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="90" y1="78" x2="116" y2="132" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" />
+          <line x1="100" y1="118" x2="150" y2="118" stroke="#0f172a" strokeWidth="6.8" strokeLinecap="round" />
+          <line x1="106" y1="114" x2="146" y2="114" stroke="#dc2626" strokeWidth="6" strokeLinecap="round" />
+          {/* Extended leg + lever arm */}
+          <line x1="150" y1="118" x2="206" y2="116" stroke="#0f172a" strokeWidth="5.4" strokeLinecap="round" />
+          <line x1="206" y1="116" x2="206" y2="104" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="150" y1="128" x2="198" y2="124" stroke="#475569" strokeWidth="3.2" />
+          <circle cx="150" cy="128" r="4.8" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
+          <circle cx="198" cy="124" r="5.5" fill="#cbd5e1" stroke="#475569" strokeWidth="1.6" />
+          <circle cx="150" cy="118" r="3.6" fill="#7c3aed" />
+          <text x="164" y="88" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s squeeze</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">smooth near-lockout • hips glued</text>
+        </svg>
+      );
+    case 'legext-lower':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <rect x="30" y="92" width="20" height="84" rx="2" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
+          <line x1="72" y1="68" x2="88" y2="128" stroke="#475569" strokeWidth="9" strokeLinecap="round" />
+          <line x1="72" y1="68" x2="88" y2="128" stroke="#e2e8f0" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="88" y1="128" x2="148" y2="128" stroke="#475569" strokeWidth="9" strokeLinecap="round" />
+          <line x1="88" y1="128" x2="148" y2="128" stroke="#e2e8f0" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="116" y1="132" x2="116" y2="176" stroke="#475569" strokeWidth="3.5" />
+          <line x1="68" y1="176" x2="170" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="106" y1="134" x2="132" y2="134" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+          <line x1="100" y1="118" x2="86" y2="72" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          <circle cx="82" cy="52" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="90" y1="78" x2="116" y2="132" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" />
+          <line x1="100" y1="118" x2="150" y2="118" stroke="#0f172a" strokeWidth="6.8" strokeLinecap="round" />
+          <line x1="106" y1="114" x2="146" y2="114" stroke="#dc2626" strokeWidth="5.2" strokeLinecap="round" />
+          {/* Mid-lower leg & lever arm */}
+          <line x1="150" y1="118" x2="184" y2="156" stroke="#0f172a" strokeWidth="5.4" strokeLinecap="round" />
+          <line x1="184" y1="156" x2="195" y2="149" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="150" y1="128" x2="184" y2="148" stroke="#475569" strokeWidth="3.2" />
+          <circle cx="150" cy="128" r="4.8" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
+          <circle cx="184" cy="148" r="5.5" fill="#cbd5e1" stroke="#475569" strokeWidth="1.6" />
+          <path d="M 216 116 Q 214 146 196 164" fill="none" stroke="#0d9488" strokeWidth="2.3" strokeDasharray="3 3" markerEnd={m} />
+          <text x="196" y="102" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">3s lower</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">inhale • don’t slam the stack</text>
+        </svg>
+      );
+
+    /* =================== 38. SIDE-LYING HIP ABDUCTION =================== */
+    case 'hipabd-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2.5" />
+          <line x1="152" y1="146" x2="246" y2="146" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* Bent bottom leg resting on mat */}
+          <polyline points="152,154 188,160 224,160" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Horizontal torso & head supported on bent lower arm */}
+          <line x1="88" y1="148" x2="152" y2="148" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <polyline points="88,148 56,158 76,158" fill="none" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="94" y1="142" x2="138" y2="142" stroke="#94a3b8" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="64" cy="142" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Top working leg + gluteus medius highlight */}
+          <line x1="152" y1="146" x2="232" y2="146" stroke="#0f172a" strokeWidth="5.6" strokeLinecap="round" />
+          <line x1="232" y1="146" x2="232" y2="134" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="144" y1="144" x2="170" y2="144" stroke="#dc2626" strokeWidth="7.5" strokeLinecap="round" />
+          <line x1="218" y1="130" x2="218" y2="92" stroke="#0d9488" strokeWidth="2.3" markerEnd={m} />
+          <text x="174" y="84" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">lift ~35–45°</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">hips stacked vertically • toes forward</text>
+        </svg>
+      );
+    case 'hipabd-lift':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2.5" />
+          <line x1="152" y1="146" x2="246" y2="146" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <polyline points="152,154 188,160 224,160" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="88" y1="148" x2="152" y2="148" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <polyline points="88,148 56,158 76,158" fill="none" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="94" y1="142" x2="138" y2="142" stroke="#94a3b8" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="64" cy="142" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Lifted top leg ~35° */}
+          <line x1="152" y1="146" x2="222" y2="96" stroke="#0f172a" strokeWidth="5.6" strokeLinecap="round" />
+          <line x1="222" y1="96" x2="215" y2="86" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="144" y1="144" x2="172" y2="132" stroke="#dc2626" strokeWidth="8" strokeLinecap="round" />
+          <path d="M 192 146 A 40 40 0 0 0 185 123" fill="none" stroke="#7c3aed" strokeWidth="2" />
+          <circle cx="152" cy="146" r="3.6" fill="#7c3aed" />
+          <text x="198" y="134" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">~35–45°</text>
+          <text x="144" y="88" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s pause</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">lead with heel • no waist hike</text>
+        </svg>
+      );
+    case 'hipabd-lower':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2.5" />
+          <line x1="152" y1="146" x2="246" y2="146" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <polyline points="152,154 188,160 224,160" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="88" y1="148" x2="152" y2="148" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <polyline points="88,148 56,158 76,158" fill="none" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="94" y1="142" x2="138" y2="142" stroke="#94a3b8" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="64" cy="142" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="152" y1="146" x2="226" y2="118" stroke="#0f172a" strokeWidth="5.6" strokeLinecap="round" />
+          <line x1="226" y1="118" x2="221" y2="107" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="144" y1="144" x2="170" y2="138" stroke="#dc2626" strokeWidth="7.5" strokeLinecap="round" />
+          <line x1="238" y1="92" x2="238" y2="134" stroke="#0d9488" strokeWidth="2.3" strokeDasharray="3 3" markerEnd={m} />
+          <text x="184" y="84" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">3s lower</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">inhale • keep hips square</text>
+        </svg>
+      );
+
+    /* =================== 39. SIDE-LYING ADDUCTOR LIFT =================== */
+    case 'hipadd-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2.5" />
+          <line x1="152" y1="160" x2="246" y2="160" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* Top bent leg planted cleanly on floor for clearance */}
+          <polyline points="152,144 176,112 188,162" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Torso & head */}
+          <line x1="88" y1="148" x2="152" y2="148" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <polyline points="88,148 56,158 76,158" fill="none" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="94" y1="144" x2="124" y2="162" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="64" cy="142" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Straight bottom working leg + red inner-thigh adductors */}
+          <line x1="152" y1="156" x2="226" y2="158" stroke="#0f172a" strokeWidth="5.6" strokeLinecap="round" />
+          <line x1="226" y1="158" x2="226" y2="146" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="154" y1="154" x2="192" y2="155" stroke="#dc2626" strokeWidth="7" strokeLinecap="round" />
+          <line x1="242" y1="150" x2="242" y2="112" stroke="#0d9488" strokeWidth="2.3" markerEnd={m} />
+          <text x="192" y="96" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">lift bottom</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">top foot planted • bottom leg straight</text>
+        </svg>
+      );
+    case 'hipadd-lift':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2.5" />
+          <line x1="152" y1="160" x2="246" y2="160" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <polyline points="152,144 176,112 188,162" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="88" y1="148" x2="152" y2="148" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <polyline points="88,148 56,158 76,158" fill="none" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="94" y1="144" x2="124" y2="162" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="64" cy="142" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Lifted bottom leg */}
+          <line x1="152" y1="156" x2="224" y2="126" stroke="#0f172a" strokeWidth="5.6" strokeLinecap="round" />
+          <line x1="224" y1="126" x2="220" y2="115" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="154" y1="154" x2="192" y2="138" stroke="#dc2626" strokeWidth="7.5" strokeLinecap="round" />
+          <circle cx="152" cy="156" r="3.6" fill="#7c3aed" />
+          <path d="M 240 160 L 240 126" fill="none" stroke="#7c3aed" strokeWidth="2" />
+          <line x1="236" y1="126" x2="244" y2="126" stroke="#7c3aed" strokeWidth="2" />
+          <text x="196" y="96" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s hold</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">squeeze inner thigh • no hip roll</text>
+        </svg>
+      );
+    case 'hipadd-lower':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2.5" />
+          <line x1="152" y1="160" x2="246" y2="160" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <polyline points="152,144 176,112 188,162" fill="none" stroke="#94a3b8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="88" y1="148" x2="152" y2="148" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <polyline points="88,148 56,158 76,158" fill="none" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="94" y1="144" x2="124" y2="162" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="64" cy="142" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="152" y1="156" x2="226" y2="142" stroke="#0f172a" strokeWidth="5.6" strokeLinecap="round" />
+          <line x1="226" y1="142" x2="224" y2="131" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="154" y1="154" x2="192" y2="147" stroke="#dc2626" strokeWidth="7" strokeLinecap="round" />
+          <line x1="242" y1="114" x2="242" y2="152" stroke="#0d9488" strokeWidth="2.3" strokeDasharray="3 3" markerEnd={m} />
+          <text x="196" y="96" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">3s lower</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">inhale • keep hips perpendicular</text>
+        </svg>
+      );
+
+    /* =================== 40. WALL TIBIALIS RAISE =================== */
+    case 'tibraise-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          {/* Vertical wall */}
+          <rect x="64" y="24" width="14" height="152" fill="#e2e8f0" stroke="#475569" strokeWidth="2" />
+          {/* Body leaning upper back/glutes against wall */}
+          <line x1="88" y1="114" x2="146" y2="174" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
+          {/* Primary tibialis anterior (front shin) highlight */}
+          <line x1="120" y1="142" x2="144" y2="167" stroke="#dc2626" strokeWidth="6.2" strokeLinecap="round" />
+          <line x1="146" y1="174" x2="176" y2="174" stroke="#0f172a" strokeWidth="5.2" strokeLinecap="round" />
+          <line x1="88" y1="114" x2="88" y2="66" stroke="#0f172a" strokeWidth="8.8" strokeLinecap="round" />
+          <line x1="90" y1="72" x2="98" y2="112" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" />
+          <circle cx="96" cy="44" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Wall-to-heel distance dashed line */}
+          <line x1="78" y1="168" x2="144" y2="168" stroke="#64748b" strokeWidth="1.2" strokeDasharray="3 3" />
+          <text x="86" y="162" fontFamily="monospace" fontSize="8" fill="#64748b">6–12 in</text>
+          <path d="M 184 170 Q 186 146 168 134" fill="none" stroke="#0d9488" strokeWidth="2.3" markerEnd={m} />
+          <text x="192" y="144" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">toes up</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">back against wall • heels planted</text>
+        </svg>
+      );
+    case 'tibraise-top':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <rect x="64" y="24" width="14" height="152" fill="#e2e8f0" stroke="#475569" strokeWidth="2" />
+          <line x1="88" y1="114" x2="146" y2="174" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
+          <line x1="120" y1="142" x2="144" y2="167" stroke="#dc2626" strokeWidth="7" strokeLinecap="round" />
+          {/* Foot dorsiflexed cleanly upward */}
+          <line x1="146" y1="174" x2="172" y2="152" stroke="#0f172a" strokeWidth="5.2" strokeLinecap="round" />
+          <line x1="88" y1="114" x2="88" y2="66" stroke="#0f172a" strokeWidth="8.8" strokeLinecap="round" />
+          <line x1="90" y1="72" x2="98" y2="112" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" />
+          <circle cx="96" cy="44" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <circle cx="146" cy="174" r="3.6" fill="#7c3aed" />
+          <path d="M 164 174 A 20 20 0 0 0 160 162" fill="none" stroke="#7c3aed" strokeWidth="1.9" />
+          <text x="176" y="138" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s squeeze</text>
+          <text x="180" y="152" fontFamily="monospace" fontSize="8.5" fill="#6d28d9">heels glued</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">knees straight • pull toes high</text>
+        </svg>
+      );
+    case 'tibraise-lower':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <rect x="64" y="24" width="14" height="152" fill="#e2e8f0" stroke="#475569" strokeWidth="2" />
+          <line x1="88" y1="114" x2="146" y2="174" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
+          <line x1="120" y1="142" x2="144" y2="167" stroke="#dc2626" strokeWidth="6.2" strokeLinecap="round" />
+          <line x1="146" y1="174" x2="174" y2="164" stroke="#0f172a" strokeWidth="5.2" strokeLinecap="round" />
+          <line x1="88" y1="114" x2="88" y2="66" stroke="#0f172a" strokeWidth="8.8" strokeLinecap="round" />
+          <line x1="90" y1="72" x2="98" y2="112" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" />
+          <circle cx="96" cy="44" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <path d="M 182 140 Q 192 154 184 170" fill="none" stroke="#0d9488" strokeWidth="2.3" strokeDasharray="3 3" markerEnd={m} />
+          <text x="194" y="148" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">3s lower</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">inhale • no foot slap on mat</text>
+        </svg>
+      );
     default: {
       const _exhaustive: never = poseKey;
       return _exhaustive;

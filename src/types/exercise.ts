@@ -182,7 +182,22 @@ export type Wave2VectorPoseKey =
   | 'sideplank-cue'
   | 'kneeraise-hang'
   | 'kneeraise-top'
-  | 'kneeraise-lower';
+  | 'kneeraise-lower'
+  | 'bss-setup'
+  | 'bss-bottom'
+  | 'bss-drive'
+  | 'legext-setup'
+  | 'legext-top'
+  | 'legext-lower'
+  | 'hipabd-setup'
+  | 'hipabd-lift'
+  | 'hipabd-lower'
+  | 'hipadd-setup'
+  | 'hipadd-lift'
+  | 'hipadd-lower'
+  | 'tibraise-setup'
+  | 'tibraise-top'
+  | 'tibraise-lower';
 
 export type VectorPoseKey =
   | 'pushup-setup'

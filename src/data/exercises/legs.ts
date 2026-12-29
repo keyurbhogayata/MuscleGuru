@@ -924,4 +924,604 @@ export const LEGS_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-24',
   },
+  {
+    slug: 'bulgarian-split-squat',
+    name: 'Bulgarian Split Squat',
+    altNames: ['Rear-Foot-Elevated Split Squat', 'RFESS', 'Dumbbell Bulgarian Split Squat'],
+    category: 'strength',
+    primaryMuscle: 'quads',
+    bodyViews: ['front', 'back'],
+    equipment: 'dumbbells',
+    difficulty: 'intermediate',
+    mechanic: 'compound',
+    force: 'squat',
+    grip: 'Neutral dumbbell grip hanging relaxed at sides',
+    starterPrescription: '3 × 8–10 reps / leg',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Inhale lowering smoothly toward the floor; exhale driving tall through the front foot.',
+    activations: [
+      { muscleId: 'vastus-lateralis', label: 'Outer Quad (Vastus Lateralis)', role: 'primary', percentEstimate: 17 },
+      { muscleId: 'vastus-medialis', label: 'Inner Quad / VMO (Vastus Medialis)', role: 'primary', percentEstimate: 17 },
+      { muscleId: 'rectus-femoris', label: 'Rectus Femoris', role: 'primary', percentEstimate: 14 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 24 },
+      { muscleId: 'gluteus-medius', label: 'Gluteus Medius (Hip Level)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'adductors', label: 'Adductors (Balance & Drive)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Brace)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'bss-1',
+        phaseLabel: '1. Split Setup',
+        cueCaption: 'Laces of rear foot resting lightly on bench, front foot tripod flat ahead, torso tall & braced.',
+        svgComponentKey: 'bss-setup',
+      },
+      {
+        id: 'bss-2',
+        phaseLabel: '2. Bottom Depth',
+        cueCaption: 'Lower rear knee gently ~1 inch from floor (~90° front bend), slight ~10° forward lean, heel flat.',
+        svgComponentKey: 'bss-bottom',
+      },
+      {
+        id: 'bss-3',
+        phaseLabel: '3. Drive Up',
+        cueCaption: 'Push floor away through the full front foot keeping knee aligned over toes; keep rear foot quiet.',
+        svgComponentKey: 'bss-drive',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/bulgarian-split-squat.webp',
+      alt: 'Medical-textbook style anatomical illustration of the dumbbell Bulgarian split squat highlighting primary quadriceps heads in red, secondary glutes and adductors in orange, and stabilizing core in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 view • bottom split-squat depth',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A demanding single-leg split squat with the rear foot elevated on a bench to build strong quads, glutes, and hip stability while ironing out left–right strength gaps.',
+      steps: [
+        {
+          title: 'Dial in your stance distance',
+          instruction:
+            'Sit on the front edge of a sturdy knee-height bench and extend your working leg straight out in front with heel on the floor — that foot placement is a reliable starting marker. Stand up holding dumbbells at your sides and rest the top laces (or tucked toes) of your rear foot gently on the bench.',
+        },
+        {
+          title: 'Square hips & set a tripod front foot',
+          instruction:
+            'Keep feet hip-width apart (never lined up single-file like a tightrope) so balance feels solid. Root your front heel, big-toe pad, and pinky-toe pad firmly into the floor and brace your ribs down over your pelvis.',
+        },
+        {
+          title: 'Lower straight down & slightly back',
+          instruction:
+            'Inhale and lower smoothly over 3 seconds until your back knee hovers roughly 1 inch off the floor and your front thigh nears parallel. Maintain a calm upright-to-slight ~10° forward torso lean (slightly more lean shifts extra emphasis toward the glutes).',
+        },
+        {
+          title: 'Drive tall through the front leg',
+          instruction:
+            'Exhale and press evenly through your front mid-foot and heel to rise cleanly back to standing, keeping the rear leg relaxed solely as a kickstand. Finish all reps on one side before switching.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Stance', cue: 'Hip-width lateral spacing prevents wobbling; rear foot rests lightly as balance support only.' },
+        { category: 'Alignment', cue: 'Front knee tracks cleanly over the second and third toes without caving inward.' },
+        { category: 'Bracing', cue: 'Torso stays tall and braced — avoid collapsing your chest onto your front thigh.' },
+        { category: 'Breathing', cue: 'Inhale on the controlled 3s descent; exhale driving upward past the sticking point.' },
+        { category: 'ROM', cue: 'Control the back knee softly to ~1 inch above the floor with front heel flat.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Pushing heavily off the back leg on the bench',
+          whyItMatters: 'Turns the rear hip flexor into a crutch and robs the front quad and glute of work.',
+          fix: 'Rest your rear shoelaces lightly and think "85–90% of my weight stays on the front foot."',
+        },
+        {
+          mistake: 'Setting up on a tightrope line',
+          whyItMatters: 'Destroys frontal-plane stability so balance gives out long before leg muscles.',
+          fix: 'Widen the stance slightly laterally so feet travel on parallel railroad tracks.',
+        },
+        {
+          mistake: 'Standing on a bench that is far too tall',
+          whyItMatters: 'Pulls the front of the rear hip tight and arches the lower back at bottom depth.',
+          fix: 'Use a lower step/box or bench roughly at mid-shin to knee height.',
+        },
+      ],
+      safetyNotes: [
+        'Use a soft foam pad beneath the rear-knee landing zone so you can judge depth without bruising your kneecap.',
+        'Start with bodyweight holding onto a rack lightly until balance and hip symmetry feel locked in.',
+      ],
+      easierVariant: 'Bodyweight Split Squat (rear foot flat on floor) or rack-supported BSS',
+      harderVariant: 'Front-Foot-Elevated Deficit BSS or 2-second bottom pause',
+    },
+    relatedSlugs: ['dumbbell-reverse-lunge', 'barbell-back-squat', 'side-lying-hip-abduction'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Dumbbell Bulgarian Split Squat Guide',
+        url: 'https://weighttraining.guide/exercises/dumbbell-bulgarian-split-squat/',
+      },
+      {
+        title: 'BarBend — Bulgarian Split Squat Guide',
+        url: 'https://barbend.com/bulgarian-split-squat/',
+      },
+      {
+        title: 'PubMed (PMID 40867012) — Muscle Activation in Bulgarian Split Squat Variations (2025)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/40867012/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'leg-extension',
+    name: 'Leg Extension',
+    altNames: ['Seated Leg Extension', 'Machine Knee Extension'],
+    category: 'strength',
+    primaryMuscle: 'rectus-femoris',
+    bodyViews: ['front'],
+    equipment: 'machine',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'push',
+    grip: 'Side seat handles gripped steadily to anchor hips down',
+    starterPrescription: '3 × 10–15 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
+    breathing: 'Exhale extending knees cleanly upward; inhale lowering smoothly over 3 seconds.',
+    activations: [
+      { muscleId: 'rectus-femoris', label: 'Rectus Femoris', role: 'primary', percentEstimate: 36 },
+      { muscleId: 'vastus-lateralis', label: 'Outer Quad (Vastus Lateralis)', role: 'secondary', percentEstimate: 29 },
+      { muscleId: 'vastus-medialis', label: 'Inner Quad / VMO (Vastus Medialis)', role: 'secondary', percentEstimate: 29 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Seat Brace)', role: 'stabilizer', percentEstimate: 6 },
+    ],
+    vectorFrames: [
+      {
+        id: 'legext-1',
+        phaseLabel: '1. Pivot Setup',
+        cueCaption: 'Knees aligned beside machine pivot bolt, shin pad snug just above ankles, backrest set comfortably.',
+        svgComponentKey: 'legext-setup',
+      },
+      {
+        id: 'legext-2',
+        phaseLabel: '2. Peak Extend',
+        cueCaption: 'Extend smoothly until knees reach near-straight without harsh snapping; squeeze quads 1 second.',
+        svgComponentKey: 'legext-top',
+      },
+      {
+        id: 'legext-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Lower steadily over 3 seconds keeping hips glued to seat — stop shy of slamming the stack.',
+        svgComponentKey: 'legext-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/leg-extension.webp',
+      alt: 'Medical-textbook style anatomical illustration of a seated leg extension machine highlighting primary rectus femoris in red, secondary outer and inner quads in orange, and stabilizing core in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 seated machine view • peak extension',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A seated machine knee-extension isolation lift training all three visible quadriceps heads directly — and uniquely challenging the biarticular rectus femoris without lower-back fatigue.',
+      steps: [
+        {
+          title: 'Align knees with the pivot axle',
+          instruction:
+            'Adjust the backrest so the backs of your knees sit flush against the front seat edge and line up directly alongside the machine’s pivot bolt. Position the lower roller pad comfortably across the bottom of your shins just above your ankles.',
+        },
+        {
+          title: 'Slightly open hip angle if adjustable',
+          instruction:
+            'If your machine lets you recline the backrest slightly, a modestly open hip angle stretches the central rectus femoris more favorably than sitting rigidly jammed upright. Hold the side handles steadily to glue your hips down into the seat.',
+        },
+        {
+          title: 'Extend smoothly & squeeze 1 second',
+          instruction:
+            'Exhale and straighten both knees smoothly in one controlled sweep until legs are near full extension (avoid slamming violently into lockout). Hold the peak quad contraction for 1 full second.',
+        },
+        {
+          title: 'Lower over 3 slow seconds',
+          instruction:
+            'Inhale and resist the lever smoothly downward over 3 seconds until knees bend slightly past 90° (or your comfortable pain-free range) without letting the weight plates crash down between reps.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Knee joint lines up directly beside the machine pivot bolt for natural joint tracking.' },
+        { category: 'Grip', cue: 'Pull gently downward on side handles to anchor pelvis flush against the seat.' },
+        { category: 'Bracing', cue: 'Keep your back and glutes pinned quietly — avoid lifting hips off the pad.' },
+        { category: 'Breathing', cue: 'Exhale extending up; inhale controlling down over 3 seconds.' },
+        { category: 'ROM', cue: 'Full controlled bend at the bottom and crisp 1s peak squeeze at top.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Kicking the weight upward using momentum',
+          whyItMatters: 'Reduces tension through the mid-range and spikes knee-joint impact at the top.',
+          fix: 'Lighten the pin weight and move smoothly with a quiet 1-second pause at full extension.',
+        },
+        {
+          mistake: 'Shin pad resting too high toward the knee or low on toes',
+          whyItMatters: 'Too low overloads the ankles; too high shortens leverage and feels awkward.',
+          fix: 'Set the roller snug across the lower shin just above the crease of the ankle.',
+        },
+        {
+          mistake: 'Letting hips pop up off the seat pad',
+          whyItMatters: 'Shortens leverage and leaks tension straight out of the quadriceps.',
+          fix: 'Grip the side handles firmly and actively press your tailbone back into the seat crease.',
+        },
+      ],
+      safetyNotes: [
+        'Use moderate, controlled loads — avoid violently swinging heavy weight against locked knees.',
+        'If you have active anterior knee or ACL rehab restrictions, confirm pain-free ROM angles with a clinician.',
+      ],
+      easierVariant: 'Lighter pin load stopping shy of deep knee bend if sore',
+      harderVariant: 'Single-Leg Extension or 2-second peak isometric squeeze',
+    },
+    relatedSlugs: ['barbell-back-squat', 'bulgarian-split-squat', 'lying-leg-curl'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Leg Extension Instructions',
+        url: 'https://weighttraining.guide/exercises/leg-extension/',
+      },
+      {
+        title: 'BarBend — Leg Extension Guide',
+        url: 'https://barbend.com/leg-extension/',
+      },
+      {
+        title: 'PubMed (PMID 39699974) — Hip Flexion Angle & Quadriceps Hypertrophy in Leg Extension (2025)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/39699974/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'side-lying-hip-abduction',
+    name: 'Side-Lying Hip Abduction',
+    altNames: ['Side Leg Lift', 'Lateral Hip Raise'],
+    category: 'strength',
+    primaryMuscle: 'gluteus-medius',
+    bodyViews: ['front', 'back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'push',
+    grip: 'Bottom arm under head; top hand lightly steadying hip or mat',
+    starterPrescription: '3 × 12–15 reps / side',
+    tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
+    breathing: 'Exhale lifting the top leg cleanly sideways; inhale lowering steadily over 3 seconds.',
+    activations: [
+      { muscleId: 'gluteus-medius', label: 'Gluteus Medius', role: 'primary', percentEstimate: 64 },
+      { muscleId: 'abductors', label: 'Abductors (TFL / Gluteus Minimus)', role: 'secondary', percentEstimate: 22 },
+      { muscleId: 'obliques', label: 'Obliques (Pelvis Stacked)', role: 'stabilizer', percentEstimate: 14 },
+    ],
+    vectorFrames: [
+      {
+        id: 'hipabd-1',
+        phaseLabel: '1. Stacked Setup',
+        cueCaption: 'Lie squarely on your side, bottom knee softly bent, top leg straight with hips vertically stacked.',
+        svgComponentKey: 'hipabd-setup',
+      },
+      {
+        id: 'hipabd-2',
+        phaseLabel: '2. Lift ~35–45°',
+        cueCaption: 'Exhale lifting top leg strictly sideways (toes forward, heel leads) until ~35–45°; pause 1 second.',
+        svgComponentKey: 'hipabd-lift',
+      },
+      {
+        id: 'hipabd-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Control leg down over 3 seconds keeping hips completely quiet — stop shy of collapsing onto mat.',
+        svgComponentKey: 'hipabd-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/side-lying-hip-abduction.webp',
+      alt: 'Medical-textbook style anatomical illustration of the side-lying hip abduction highlighting primary gluteus medius in red, secondary outer-hip abductors in orange, and stabilizing obliques in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Low side-3/4 floor view • ~40° leg lift',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A foundational floor hip-abduction isolation exercise strongly activating the gluteus medius and lateral hip stabilizers to keep the pelvis level on single-leg tasks.',
+      steps: [
+        {
+          title: 'Stack hips & shoulders vertically',
+          instruction:
+            'Lie on your side on a mat with your lower arm bent comfortably under your head for neck support and top fingertips lightly resting on your hip bone (or the floor in front for balance). Bend your bottom knee slightly (~45°) for stability and straighten your top leg directly in line with your torso.',
+        },
+        {
+          title: 'Align toes forward & brace lightly',
+          instruction:
+            'Keep your top ankle neutral and kneecap pointing straight forward (never rotating toes up toward the ceiling). Engage your waist lightly so your lower torso stays long without hiking the top hip toward your ribs.',
+        },
+        {
+          title: 'Lift sideways strictly to ~35–45°',
+          instruction:
+            'Exhale and raise the straight top leg smoothly upward and slightly behind your midline until roughly 35–45° high — stop before the pelvis tilts or lower back side-bends. Pause for 1 full second squeezing the outer-back glute.',
+        },
+        {
+          title: 'Lower steadily under 3-second control',
+          instruction:
+            'Inhale and descend smoothly over 3 seconds nearly back down to resting height (or touch lightly) without rolling backward or letting momentum bounce the rep. Switch sides after finishing the set.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Hips and shoulders stay stacked straight vertically — back against an imaginary wall.' },
+        { category: 'Stance', cue: 'Top knee straight, ankle neutral, toes pointing straight ahead (never rotated skyward).' },
+        { category: 'Bracing', cue: 'Keep your side-waist steady so the leg moves at the hip socket without waist hiking.' },
+        { category: 'Breathing', cue: 'Exhale raising smoothly; inhale lowering slowly over 3 seconds.' },
+        { category: 'ROM', cue: 'Stop at ~35–45° — lifting higher only shifts load into the side waist and lower back.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Rotating toes up & rolling hips backward',
+          whyItMatters: 'Hands the work off from the gluteus medius straight to the front hip flexors and TFL.',
+          fix: 'Practice with your heels and glutes lightly brushing a wall behind you to block backward roll.',
+        },
+        {
+          mistake: 'Swinging the leg way past 45°',
+          whyItMatters: 'Pure hip abduction peaks near 40–45°; extra height forces side-bending lumbar compensation.',
+          fix: 'Keep your fingers on the top hip bone and stop the instant it tries to hike toward your rib cage.',
+        },
+        {
+          mistake: 'Letting the top leg drift forward in front of the torso',
+          whyItMatters: 'Biases the anterior TFL rather than the outer-back gluteus medius.',
+          fix: 'Keep the working leg aligned directly under or even 1 inch behind your torso line.',
+        },
+      ],
+      safetyNotes: [
+        'Use a folded mat or towel under the bottom hip bone if lying directly on a hard floor feels bony or tender.',
+        'If outer-hip tendon soreness flares, reduce lift height slightly and slow down the tempo.',
+      ],
+      easierVariant: 'Shorter range (~25–30°) Side-Lying Hip Abduction with wall behind back',
+      harderVariant: 'Light ankle weight, mini-band above knees, or Side-Plank Hip Abduction',
+    },
+    relatedSlugs: ['glute-bridge', 'side-lying-adductor-lift', 'side-plank'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Side-Lying Hip Abduction',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/38/side-lying-hip-abduction/',
+      },
+      {
+        title: 'PubMed (PMID 19574661) — Gluteal Muscle Activation During Therapeutic Exercises (2009)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/19574661/',
+      },
+      {
+        title: 'PubMed (PMID 33344003) — Systematic Review of Gluteus Medius & Minimus Exercises (2020)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/33344003/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'side-lying-adductor-lift',
+    name: 'Side-Lying Adductor Lift',
+    altNames: ['Side-Lying Hip Adduction', 'Inner-Thigh Leg Lift'],
+    category: 'strength',
+    primaryMuscle: 'adductors',
+    bodyViews: ['front'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'Bottom arm under head; top hand lightly planted on floor for balance',
+    starterPrescription: '3 × 12–15 reps / side',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
+    breathing: 'Exhale drawing the bottom leg cleanly upward; inhale lowering softly toward the mat.',
+    activations: [
+      { muscleId: 'adductors', label: 'Adductors (Longus, Magnus & Gracilis)', role: 'primary', percentEstimate: 72 },
+      { muscleId: 'hip-flexors', label: 'Hip Flexors (Bottom Leg Control)', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'obliques', label: 'Obliques (Pelvic Alignment)', role: 'stabilizer', percentEstimate: 14 },
+    ],
+    vectorFrames: [
+      {
+        id: 'hipadd-1',
+        phaseLabel: '1. Clearance Setup',
+        cueCaption: 'Lie stacked on side, bend top leg with foot flat in front of lower knee, bottom leg straight.',
+        svgComponentKey: 'hipadd-setup',
+      },
+      {
+        id: 'hipadd-2',
+        phaseLabel: '2. Lift Inner Thigh',
+        cueCaption: 'Exhale raising straight bottom leg smoothly upward using the inner thigh; hold 1 second at top.',
+        svgComponentKey: 'hipadd-lift',
+      },
+      {
+        id: 'hipadd-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Lower steadily over 3 seconds back to hovering gently above the mat without rolling hips.',
+        svgComponentKey: 'hipadd-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/side-lying-adductor-lift.webp',
+      alt: 'Medical-textbook style anatomical illustration of the side-lying adductor lift highlighting primary inner-thigh adductors in red, secondary hip flexors in orange, and stabilizing obliques in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Low front side-lying view • lifted bottom leg',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A low-barrier bodyweight inner-thigh isolation exercise strengthening the adductor group (adductor longus, magnus, and gracilis) to balance outer-hip work and support groin resilience.',
+      steps: [
+        {
+          title: 'Set up side-lying with top leg cleared',
+          instruction:
+            'Lie on your side on a mat with your lower arm supporting your head neutrally and your top fingertips resting lightly on the floor in front of your chest. Bend your top knee and step that foot flat onto the mat in front of (or slightly behind) your lower thigh to clear room for the bottom leg.',
+        },
+        {
+          title: 'Align torso & straighten bottom leg',
+          instruction:
+            'Stack shoulders and hips perpendicular to the floor with ribs gently drawn in. Fully extend the bottom leg directly beneath your torso with your foot relaxed in neutral (90° ankle angle) pointing straight forward.',
+        },
+        {
+          title: 'Lift straight bottom leg smoothly',
+          instruction:
+            'Exhale and draw the entire bottom leg upward toward the ceiling using your inner thigh — lifting a controlled several inches without rolling your pelvis backward. Pause 1 full second squeezing the inner thigh at top.',
+        },
+        {
+          title: 'Lower slowly & stay stacked',
+          instruction:
+            'Inhale and lower steadily over 3 seconds back toward the mat (pause lightly without bouncing) before starting the next rep. Switch sides after completing the set.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Pelvis stays stacked straight vertically — avoid tipping backward toward the glutes.' },
+        { category: 'Stance', cue: 'Bottom knee stays straight; foot stays neutral facing forward rather than spinning upward.' },
+        { category: 'Bracing', cue: 'Light side-abdominal brace keeps your spine long and still throughout the lift.' },
+        { category: 'Breathing', cue: 'Exhale lifting smoothly; inhale lowering over 3 controlled seconds.' },
+        { category: 'ROM', cue: 'Pure hip adduction range is naturally modest (a few inches) — prioritize control over height.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Rolling hips backward to lift higher',
+          whyItMatters: 'Shifts load immediately off the inner thigh into the quads and hip flexors.',
+          fix: 'Rest your top hand flat in front of your torso to prevent rolling and accept a shorter, cleaner lift.',
+        },
+        {
+          mistake: 'Bending the bottom knee to heave the leg',
+          whyItMatters: 'Shortens the lever arm and leaks tension away from the adductors.',
+          fix: 'Keep the working knee comfortably straight and raise smoothly from the hip socket.',
+        },
+        {
+          mistake: 'Dropping the leg abruptly onto the floor',
+          whyItMatters: 'Skips the eccentric lowering phase that builds tendon and groin resilience.',
+          fix: 'Count a calm 3 seconds on the way down and lightly hover or kiss the mat.',
+        },
+      ],
+      safetyNotes: [
+        'Use extra mat padding under the bottom hip bone if side-lying pressure feels uncomfortable.',
+        'Ease into groin training gradually — stop immediately if you feel sharp inner-thigh pinching or pulling.',
+      ],
+      easierVariant: 'Seated pillow/ball squeeze (isometric hip adduction)',
+      harderVariant: 'Light ankle weight, 2-second peak pause, or Copenhagen adduction plank',
+    },
+    relatedSlugs: ['side-lying-hip-abduction', 'bulgarian-split-squat', 'side-plank'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Side-Lying Hip Adduction',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/39/side-lying-hip-adduction/',
+      },
+      {
+        title: 'PubMed (PMID 23945760) — Adductor Longus Activation During Common Hip Exercises (2014)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/23945760/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'wall-tibialis-raise',
+    name: 'Wall Tibialis Raise',
+    altNames: ['Wall Toe Raise', 'Bodyweight Tib Raise', 'Shin Raise'],
+    category: 'strength',
+    primaryMuscle: 'tibialis-anterior',
+    bodyViews: ['front'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'No grip required — upper back and glutes braced cleanly against wall',
+    starterPrescription: '3 × 15–20 reps',
+    tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
+    breathing: 'Exhale pulling toes cleanly toward your shins; inhale lowering feet gently back down.',
+    activations: [
+      { muscleId: 'tibialis-anterior', label: 'Tibialis Anterior (Shin)', role: 'primary', percentEstimate: 92 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Wall Posture)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'tibraise-1',
+        phaseLabel: '1. Wall Setup',
+        cueCaption: 'Upper back & glutes flat against wall, heels stepped ~6–12 in forward, knees straight.',
+        svgComponentKey: 'tibraise-setup',
+      },
+      {
+        id: 'tibraise-2',
+        phaseLabel: '2. Pull Toes High',
+        cueCaption: 'Keep heels glued to floor and pull balls of feet & toes sharply upward toward shins; pause 1s.',
+        svgComponentKey: 'tibraise-top',
+      },
+      {
+        id: 'tibraise-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Lower feet steadily over 3 seconds with zero slapping onto the floor; repeat smoothly.',
+        svgComponentKey: 'tibraise-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/wall-tibialis-raise.webp',
+      alt: 'Medical-textbook style anatomical illustration of the wall tibialis raise highlighting the primary tibialis anterior shin muscles in red and posture stabilizers in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 wall view • peak toe lift',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A bodyweight wall-supported ankle dorsiflexion drill directly strengthening the tibialis anterior on the front of the shin to balance heavy calf training and support walking and running mechanics.',
+      steps: [
+        {
+          title: 'Lean back comfortably against a wall',
+          instruction:
+            'Stand with your shoulder blades, mid-back, and glutes resting steadily against a solid wall. Walk both feet forward about 6–12 inches out from the wall (closer is easier; farther away increases shin leverage) hip-width apart.',
+        },
+        {
+          title: 'Keep knees straight & heels rooted',
+          instruction:
+            'Straighten both legs softly (avoid snapping knees sharply backward into harsh hyperextension) so your weight presses cleanly down through both heels. Let arms hang relaxed at your sides.',
+        },
+        {
+          title: 'Pull toes & forefeet sharply upward',
+          instruction:
+            'Exhale and dorsiflex strictly at the ankles — drawing the balls of both feet and all toes as high toward your shins as possible while heels stay glued to the floor. Pause for 1 full second squeezing the front of the shins.',
+        },
+        {
+          title: 'Lower steadily without slapping',
+          instruction:
+            'Inhale and control both feet smoothly downward over 3 seconds until toes kiss the floor lightly (never letting gravity slap the forefoot down), then smoothly repeat.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Stance', cue: 'Heels stepped ~6–12 inches forward hip-width; step closer to dial down intensity.' },
+        { category: 'Alignment', cue: 'Knees remain straight and quiet throughout the set — motion happens only at the ankles.' },
+        { category: 'Bracing', cue: 'Glutes and upper back remain gently anchored against the wall without hip thrusting.' },
+        { category: 'Breathing', cue: 'Exhale pulling forefeet upward; inhale lowering smoothly over 3 seconds.' },
+        { category: 'ROM', cue: 'Full top ankle pull with 1s shin squeeze AND quiet controlled lowering to floor.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Letting feet slap down loudly between reps',
+          whyItMatters: 'Throws away the valuable eccentric shin contraction that trains deceleration after heel strike.',
+          fix: 'Use a calm 3-second lower until soles rest quietly on the floor.',
+        },
+        {
+          mistake: 'Bending the knees or pushing hips off the wall',
+          whyItMatters: 'Uses body sway and momentum instead of pure ankle dorsiflexion strength.',
+          fix: 'Step heels 2–3 inches closer to the wall so you can keep thighs and hips completely quiet.',
+        },
+        {
+          mistake: 'Stepping too far out on day one',
+          whyItMatters: 'Causes premature cramping or tiny half-reps that skip full ankle range.',
+          fix: 'Start close enough to achieve 15 crisp full-height reps before inching feet farther forward.',
+        },
+      ],
+      safetyNotes: [
+        'Wear flat-soled shoes or train barefoot on a non-slip floor so your heels cannot slide forward unexpectedly.',
+        'Expect a noticeable localized "shin burn" quickly — scale back rep count gently if soreness lingers into walking.',
+      ],
+      easierVariant: 'Seated Heel-Planted Toe Raises or Wall Tibialis Raise with heels closer (~4 in)',
+      harderVariant: 'Heels stepped farther from wall, Single-Leg Wall Tibialis Raise, or banded/tib-bar raises',
+    },
+    relatedSlugs: ['standing-calf-raise', 'seated-calf-raise', 'barbell-back-squat'],
+    sources: [
+      {
+        title: 'RepCount — Tibialis Raise Wall Setup & Ankle Movement',
+        url: 'https://www.repcountapp.com/exercises/tibialis-raise',
+      },
+      {
+        title: 'TeachMeAnatomy — Anterior Compartment of the Leg (Tibialis Anterior)',
+        url: 'https://teachmeanatomy.info/lower-limb/muscles/leg/anterior-compartment/',
+      },
+      {
+        title: 'PubMed (PMID 39480882) — Corrective Exercise for Weight-Bearing Ankle Dorsiflexion (2024)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/39480882/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
 ];

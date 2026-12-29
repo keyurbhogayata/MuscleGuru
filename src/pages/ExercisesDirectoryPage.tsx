@@ -22,6 +22,13 @@ export function ExercisesDirectoryPage() {
   }, [muscleFilter, equipmentFilter, difficultyFilter]);
 
   const hasFilters = muscleFilter !== 'all' || equipmentFilter !== 'all' || difficultyFilter !== 'all';
+  const equipmentSummary = useMemo(
+    () =>
+      EQUIPMENT_OPTIONS.filter((opt) => opt.id !== 'all')
+        .map((opt) => `${opt.label} (${EXERCISES.filter((ex) => ex.equipment === opt.id).length})`)
+        .join(' • '),
+    [],
+  );
   const clearAll = () => {
     setMuscleFilter('all');
     setEquipmentFilter('all');
@@ -40,13 +47,13 @@ export function ExercisesDirectoryPage() {
 
       <div className="bg-surface border border-line-strong rounded-[10px] shadow-xs p-5 mb-4">
         <h1 className="text-[26px] sm:text-[28px] font-bold tracking-tight leading-tight text-ink">
-          All {EXERCISES.length} v1 Staple Exercises
+          All {EXERCISES.length} Exercises
         </h1>
         <p className="font-mono text-xs text-ink-subtle mt-1">
-          12 muscle groups × 2 exercises • Bodyweight (7) • Dumbbells (9) • Barbell (3) • Cable (2) • Machine (3)
+          {equipmentSummary}
         </p>
         <p className="text-sm text-ink-muted mt-2 max-w-[70ch]">
-          Browse every exercise across the full v1 library by muscle group, equipment, or difficulty. All 24 guides include Clean Vector pose diagrams, activation charts, tempo bars, and researched coaching cues.
+          Browse every exercise across the full library by muscle group, equipment, or difficulty. All {EXERCISES.length} guides include Clean Vector pose diagrams, activation charts, tempo bars, and researched coaching cues.
         </p>
       </div>
 
