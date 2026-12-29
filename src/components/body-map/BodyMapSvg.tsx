@@ -20,6 +20,7 @@ interface BodyMapSvgProps {
   hoveredMuscle?: MuscleId | null;
   roleMap?: Partial<Record<MuscleId, MuscleRole>>;
   layerSpec?: BodyMapLayerSpec;
+  isTransitioning?: boolean;
   onHover?: (muscleId: MuscleId | null, clientX?: number, clientY?: number) => void;
   onSelect?: (muscleId: MuscleId) => void;
 }
@@ -78,7 +79,7 @@ function formatRegionStatus(primaryCount: number, secondaryCount: number, equipm
   if (equipmentFilter === 'all') {
     if (primaryCount > 0) return `${primaryCount} guide${primaryCount === 1 ? '' : 's'}`;
     if (secondaryCount > 0) return `${secondaryCount} secondary/stabilizer match${secondaryCount === 1 ? '' : 'es'}`;
-    return '0 guides yet';
+    return '0 guides yet — planned next';
   }
   const eqLabel = equipmentFilter === 'dumbbells' ? 'dumbbell' : equipmentFilter;
   if (primaryCount > 0) return `${primaryCount} ${eqLabel} guide${primaryCount === 1 ? '' : 's'}`;
@@ -96,14 +97,16 @@ export function BodyMapSvg({
   hoveredMuscle = null,
   roleMap,
   layerSpec = STANDARD_BODY_MAP,
+  isTransitioning = false,
   onHover,
   onSelect,
 }: BodyMapSvgProps) {
   const viewSpec = layerSpec.views[view];
+  const hasRoleMap = Boolean(roleMap);
 
   const matchCountsByMuscle = useMemo(() => {
     const map = new Map<MuscleId, { primaryCount: number; secondaryCount: number }>();
-    if (roleMap) return map;
+    if (hasRoleMap) return map;
     for (const region of viewSpec.regions) {
       if (map.has(region.muscleId)) continue;
       const matches = getMuscleExerciseMatches(region.muscleId, equipmentFilter);
@@ -113,7 +116,7 @@ export function BodyMapSvg({
       });
     }
     return map;
-  }, [viewSpec, equipmentFilter, roleMap]);
+  }, [viewSpec, equipmentFilter, hasRoleMap]);
 
   const getRegionProps = (region: BodyMapRegionSpec) => {
     const { muscleId, regionId } = region;
@@ -129,9 +132,11 @@ export function BodyMapSvg({
       primaryCount: 0,
       secondaryCount: 0,
     };
-    const dimmed = equipmentFilter !== 'all' && primaryCount === 0;
+    const isDimmed = equipmentFilter !== 'all' && primaryCount === 0;
+    const isSecondaryOnly = equipmentFilter === 'all' && primaryCount === 0 && secondaryCount > 0;
+    const isEmptyLayer = equipmentFilter === 'all' && primaryCount === 0 && secondaryCount === 0;
     const isHovered = hoveredMuscle === muscleId;
-    const regionClass = `muscle-region${dimmed ? ' is-dimmed' : ''}${isHovered ? ' is-hovered' : ''}`;
+    const regionClass = `muscle-region${isDimmed ? ' is-dimmed' : ''}${isSecondaryOnly ? ' is-secondary-only' : ''}${isEmptyLayer ? ' is-empty-layer' : ''}${isHovered ? ' is-hovered' : ''}`;
 
     if (!interactive) {
       return {
@@ -166,11 +171,19 @@ export function BodyMapSvg({
 
   return (
     <svg
-      className={className}
+      className={`${className}${isTransitioning ? ' is-transitioning' : ''}`}
       viewBox={layerSpec.viewBox}
       role={interactive && !roleMap ? 'group' : 'img'}
       aria-label={viewSpec.ariaLabel}
     >
+      {interactive && !roleMap && (
+        <defs>
+          <pattern id="hatch-secondary" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill="#eef2f6" />
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#d97706" strokeOpacity="0.45" strokeWidth="1.6" />
+          </pattern>
+        </defs>
+      )}
       {viewSpec.silhouette.map((item, idx) =>
         renderSvgShape(item.shape, `sil-${idx}`, { className: item.className }),
       )}
