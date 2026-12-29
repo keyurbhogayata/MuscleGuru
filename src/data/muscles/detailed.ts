@@ -33,7 +33,7 @@ export const DETAILED_MUSCLES: MuscleDefinition[] = [
     latinName: 'Trapezius (Ascending)',
     views: ['back'],
     description:
-      'Ascending mid-to-lower fibers that depress and upwardly rotate the shoulder blades to stabilize overhead pressing and pulling.',
+      'Ascending lower-to-mid fibers that depress and upwardly rotate the shoulder blades to stabilize overhead pressing and pulling.',
     plannedSubMuscles: [],
     mapLayer: 'detailed',
     layers: ['detailed'],
@@ -163,7 +163,7 @@ export const DETAILED_MUSCLES: MuscleDefinition[] = [
     latinName: 'Rectus Abdominis',
     views: ['front'],
     description:
-      'Central front-abdominal wall that flexes the trunk and resists lower-back arching; overlays the deep transverse abdominis stabilizer.',
+      'Central front-abdominal wall that flexes the trunk and resists lower-back arching; works with the deep transversus abdominis stabilizer.',
     plannedSubMuscles: ['Transverse Abdominis (deep core)'],
     mapLayer: 'detailed',
     layers: ['detailed'],
@@ -215,7 +215,7 @@ export const DETAILED_MUSCLES: MuscleDefinition[] = [
     latinName: 'Biceps Femoris',
     views: ['back'],
     description:
-      'Outer back-thigh muscle whose long head extends the hip and flexes the knee while its short head crosses only the knee.',
+      'Outer back-thigh muscle that flexes the knee and gently rotates the shin outward; its long head also extends the hip while its short head crosses only the knee.',
     plannedSubMuscles: [],
     mapLayer: 'detailed',
     layers: ['detailed'],

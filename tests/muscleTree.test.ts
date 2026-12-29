@@ -13,6 +13,7 @@ import {
 import { MUSCLE_MAP, MUSCLES } from '../src/data/muscles.ts';
 import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
 import { INTERMEDIATE_BODY_MAP } from '../src/data/body-map/intermediate.ts';
+import { DETAILED_BODY_MAP } from '../src/data/body-map/detailed.ts';
 
 const SAMPLE_TREE = [
   { id: 'upper-back-lats', views: ['back'] as const, mapLayer: 'standard' as const },
@@ -542,5 +543,35 @@ describe('INTERMEDIATE_BODY_MAP spec', () => {
     assert.ok(!frontMuscleIds.has('calves'));
     assert.ok(backMuscleIds.has('gastrocnemius'));
     assert.ok(backMuscleIds.has('soleus'));
+  });
+});
+
+describe('DETAILED_BODY_MAP spec', () => {
+  it('covers all 38 detailed muscles across 20 front and 21 back regions with dual-view muscles intact', () => {
+    assert.equal(DETAILED_BODY_MAP.layer, 'detailed');
+    assert.equal(DETAILED_BODY_MAP.viewBox, '0 0 340 600');
+    for (const view of ['front', 'back'] as const) {
+      assert.ok(DETAILED_BODY_MAP.views[view].ariaLabel.trim().length > 0, `empty ariaLabel on ${view}`);
+      assert.ok(DETAILED_BODY_MAP.views[view].silhouette.length > 0, `empty silhouette on ${view}`);
+    }
+    assert.deepEqual(validateBodyMapLayer(DETAILED_BODY_MAP, MUSCLES), []);
+
+    const frontRegions = DETAILED_BODY_MAP.views.front.regions;
+    const backRegions = DETAILED_BODY_MAP.views.back.regions;
+    assert.equal(new Set(frontRegions.map((r) => r.regionId)).size, 20);
+    assert.equal(new Set(backRegions.map((r) => r.regionId)).size, 21);
+
+    const frontMuscleIds = new Set(frontRegions.map((r) => r.muscleId));
+    const backMuscleIds = new Set(backRegions.map((r) => r.muscleId));
+    const allMuscleIds = new Set([...frontMuscleIds, ...backMuscleIds]);
+    assert.equal(allMuscleIds.size, 38);
+
+    for (const dual of ['upper-traps', 'lateral-deltoid', 'brachioradialis'] as const) {
+      assert.ok(frontMuscleIds.has(dual) && backMuscleIds.has(dual), `expected dual-view muscle "${dual}"`);
+    }
+
+    for (const replaced of ['traps', 'abs', 'biceps', 'triceps', 'quads', 'hamstrings'] as const) {
+      assert.ok(!allMuscleIds.has(replaced), `parent muscle "${replaced}" should not appear on detailed layer`);
+    }
   });
 });

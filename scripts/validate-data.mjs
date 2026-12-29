@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MUSCLES } from '../src/data/muscles.ts';
 import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
 import { INTERMEDIATE_BODY_MAP } from '../src/data/body-map/intermediate.ts';
+import { DETAILED_BODY_MAP } from '../src/data/body-map/detailed.ts';
 import { getSubtreeIds, validateBodyMapLayer, validateMuscleTree } from '../src/lib/muscleTree.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,7 +26,7 @@ const muscleIds = new Set(MUSCLES.map((m) => m.id));
 const validRoles = new Set(['primary', 'secondary', 'stabilizer']);
 
 // 2. Validate declarative SVG body-map layer integrity (unique regionIds, view coverage, valid muscleIds)
-const BODY_MAP_LAYERS = [STANDARD_BODY_MAP, INTERMEDIATE_BODY_MAP];
+const BODY_MAP_LAYERS = [STANDARD_BODY_MAP, INTERMEDIATE_BODY_MAP, DETAILED_BODY_MAP];
 for (const layerSpec of BODY_MAP_LAYERS) {
   for (const err of validateBodyMapLayer(layerSpec, MUSCLES)) {
     failures.push(`Body map layer (${layerSpec.layer}): ${err}`);

@@ -3,7 +3,7 @@ import type { MapZoomRegion, SilhouetteShapeSpec } from '../../types/exercise';
 export const BODY_MAP_VIEWBOX = '0 0 340 600';
 
 export const MAP_ZOOM_VIEWBOXES: Record<MapZoomRegion, string> = {
-  full: '0 0 340 600',
+  full: BODY_MAP_VIEWBOX,
   upper: '30 65 280 245',
   core: '85 150 170 200',
   legs: '90 260 160 332',
