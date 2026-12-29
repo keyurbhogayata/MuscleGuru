@@ -167,7 +167,22 @@ export type Wave2VectorPoseKey =
   | 'yraise-lower'
   | 'reardelt-setup'
   | 'reardelt-open'
-  | 'reardelt-lower';
+  | 'reardelt-lower'
+  | 'pullup-hang'
+  | 'pullup-top'
+  | 'pullup-lower'
+  | 'extrot-setup'
+  | 'extrot-open'
+  | 'extrot-return'
+  | 'revwrist-stretch'
+  | 'revwrist-lift'
+  | 'revwrist-lower'
+  | 'sideplank-setup'
+  | 'sideplank-hold'
+  | 'sideplank-cue'
+  | 'kneeraise-hang'
+  | 'kneeraise-top'
+  | 'kneeraise-lower';
 
 export type VectorPoseKey =
   | 'pushup-setup'

@@ -231,4 +231,240 @@ export const CORE_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-24',
   },
+  {
+    slug: 'side-plank',
+    name: 'Side Plank',
+    altNames: ['Forearm Side Plank', 'Side Bridge'],
+    category: 'strength',
+    primaryMuscle: 'obliques',
+    bodyViews: ['front'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'isometric',
+    grip: 'Support forearm flat on mat perpendicular to body, elbow under shoulder',
+    starterPrescription: '3 × 20–40 sec holds / side',
+    tempo: { eccentric: 1, bottomPause: 30, concentric: 1, topPause: 0 },
+    breathing: 'Slow, steady continuous breaths — never hold your breath during the hold.',
+    activations: [
+      { muscleId: 'obliques', label: 'Obliques (Anti-Lateral Flexion)', role: 'primary', percentEstimate: 44 },
+      { muscleId: 'gluteus-medius', label: 'Gluteus Medius (Lateral Hip)', role: 'secondary', percentEstimate: 24 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Brace)', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'lateral-deltoid', label: 'Side Deltoid (Support)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Stabilize)', role: 'stabilizer', percentEstimate: 6 },
+    ],
+    vectorFrames: [
+      {
+        id: 'sideplank-1',
+        phaseLabel: '1. Side Setup',
+        cueCaption: 'Elbow stacked directly under shoulder, legs extended with feet stacked or staggered.',
+        svgComponentKey: 'sideplank-setup',
+      },
+      {
+        id: 'sideplank-2',
+        phaseLabel: '2. Straight Hold',
+        cueCaption: 'Lift hips into a rigid straight head-to-ankle line with top arm stacked straight up.',
+        svgComponentKey: 'sideplank-hold',
+      },
+      {
+        id: 'sideplank-3',
+        phaseLabel: '3. Breath & Reset',
+        cueCaption: 'Keep hips square and high for 20–40s per side; lower softly as soon as hips sag.',
+        svgComponentKey: 'sideplank-cue',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/side-plank.webp',
+      alt: 'Medical-textbook style anatomical illustration of a forearm side plank highlighting primary obliques in red, secondary gluteus medius and rectus abdominis in orange, and stabilizing side and front deltoids in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-facing low side view • full isometric hold',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A spine-sparing anti-lateral-flexion core hold strengthening the obliques, gluteus medius, and shoulder stabilizers without side-bending stress.',
+      steps: [
+        {
+          title: 'Set elbow directly under shoulder',
+          instruction:
+            'Lie on your side on a mat with your legs extended straight out and feet stacked (or staggered top foot forward for easier balance). Place your bottom forearm flat pointing forward with your elbow directly below your shoulder joint.',
+        },
+        {
+          title: 'Brace core & glutes',
+          instruction:
+            'Pull your lower ribs gently inward, tighten your glutes, and push your bottom forearm down into the mat so your shoulder stays tall and packed rather than sagging toward your ear.',
+        },
+        {
+          title: 'Lift hips into one straight line',
+          instruction:
+            'Exhale and drive through your forearm and the outside edge of your bottom foot to elevate your hips until ears, shoulders, hips, knees, and ankles form a crisp straight diagonal line. Rest your top hand on your hip or reach it straight up.',
+        },
+        {
+          title: 'Hold steady & match sides',
+          instruction:
+            'Look straight ahead with a neutral neck and take slow, steady breaths throughout the hold. Lower softly to the mat before form deteriorates, then perform the exact same duration on the opposite side.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Straight ear–shoulder–hip–ankle line viewed from both front and overhead.' },
+        { category: 'Stance', cue: 'Feet stacked vertically (or heel-to-toe staggered for added lateral balance).' },
+        { category: 'Bracing', cue: 'Glutes squeezed slightly forward so hips never hinge backward into a V.' },
+        { category: 'Breathing', cue: 'Calm rhythmic breathing — exhale steadily rather than clamping your breath.' },
+        { category: 'ROM', cue: 'Stop each set cleanly when hips begin drifting downward or shoulders roll forward.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Dropping hips down toward the mat',
+          whyItMatters: 'Removes oblique and lateral-hip tension while loading the passive shoulder joint.',
+          fix: 'End the set earlier (e.g. 20s) or bend knees into a modified kneeling side plank.',
+        },
+        {
+          mistake: 'Rolling the top hip or chest forward',
+          whyItMatters: 'Takes load off the side-trunk obliques and shifts into a twisted front plank.',
+          fix: 'Stack shoulders and hips directly one atop the other like standing between two panes of glass.',
+        },
+        {
+          mistake: 'Placing the support elbow too far away from the ribs',
+          whyItMatters: 'Creates awkward leverage and shoulder irritation.',
+          fix: 'Verify the elbow sits perpendicularly straight beneath your shoulder crease.',
+        },
+      ],
+      safetyNotes: [
+        'Use a folded towel or thicker mat under the bottom elbow and outer ankle for joint comfort.',
+        'Start with your weaker side first and match that exact clean hold duration on your stronger side.',
+      ],
+      easierVariant: 'Modified Knee Side Plank (knees bent 90° anchored on mat) or Staggered-Foot Side Plank',
+      harderVariant: 'Star Side Plank (top leg abducted upward) or Side Plank with Controlled Hip Dip',
+    },
+    relatedSlugs: ['plank', 'dead-bug', 'bird-dog'],
+    sources: [
+      {
+        title: 'Healthline — Side Plank: How-to, Benefits, Variations, Safety Tips',
+        url: 'https://www.healthline.com/health/side-plank',
+      },
+      {
+        title: 'Ekstrom et al. (PubMed) — EMG Analysis of Core Trunk, Hip, and Thigh Muscles During 9 Rehabilitation Exercises',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/18560185/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'hanging-knee-raise',
+    name: 'Hanging Knee Raise',
+    altNames: ['Bar Hanging Knee Raise', 'Hanging Knee Tuck'],
+    category: 'strength',
+    primaryMuscle: 'hip-flexors',
+    bodyViews: ['front'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'pull',
+    grip: 'Overhand (pronated) shoulder-width grip, thumbs wrapped',
+    starterPrescription: '3 × 8–12 slow reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
+    breathing: 'Exhale lifting knees and tucking pelvis upward; inhale lowering steadily to hang.',
+    activations: [
+      { muscleId: 'hip-flexors', label: 'Hip Flexors (Iliopsoas)', role: 'primary', percentEstimate: 42 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Pelvic Tuck)', role: 'secondary', percentEstimate: 26 },
+      { muscleId: 'obliques', label: 'Obliques (Anti-Swing)', role: 'secondary', percentEstimate: 12 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 12 },
+      { muscleId: 'lats', label: 'Lats (Shoulder Stability)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'kneeraise-1',
+        phaseLabel: '1. Active Hang',
+        cueCaption: 'Arms straight overhand, shoulders gently packed down, legs still directly beneath hips.',
+        svgComponentKey: 'kneeraise-hang',
+      },
+      {
+        id: 'kneeraise-2',
+        phaseLabel: '2. Raise & Tuck',
+        cueCaption: 'Draw knees smoothly past hip height and curl pelvis slightly under; hold 1s cleanly.',
+        svgComponentKey: 'kneeraise-top',
+      },
+      {
+        id: 'kneeraise-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Extend hips steadily over 3 seconds back to dead-still vertical hang with zero swing.',
+        svgComponentKey: 'kneeraise-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/hanging-knee-raise.webp',
+      alt: 'Medical-textbook style anatomical illustration of a hanging knee raise from side three-quarter view highlighting primary hip flexors in red, secondary rectus abdominis and obliques in orange, and stabilizing wrist flexors and lats in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 / side hanging view • top pelvic tuck',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A vertical hanging drill pairing hip-flexor strength with lower-abdominal pelvic-tuck control while challenging grip endurance and anti-swing stability.',
+      steps: [
+        {
+          title: 'Set a quiet active hang',
+          instruction:
+            'Step cleanly to grip a pull-up bar overhand about shoulder-width apart with thumbs wrapped securely. Settle straight down with arms extended, legs together, and shoulders gently packed down away from your ears so your torso hangs dead still.',
+        },
+        {
+          title: 'Initiate from hips with zero swing',
+          instruction:
+            'Before lifting, lightly squeeze your abs to minimize lower-back arching. Keep your upper body quiet as you exhale and flex both hips smoothly, drawing knees up toward your chest.',
+        },
+        {
+          title: 'Add a controlled pelvic tuck at top',
+          instruction:
+            'Once thighs pass parallel (90°), gently curl your tailbone forward and upward toward your ribs to actively recruit the rectus abdominis alongside the hip flexors. Pause cleanly for 1 full second.',
+        },
+        {
+          title: 'Lower smoothly to a dead stop',
+          instruction:
+            'Inhale and uncurl your pelvis before lowering legs steadily over 3 seconds back to straight hang. Pause 1 beat to kill any pendulum swing before starting the next repetition.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Grip', cue: 'Full overhand grip (or lifting straps if forearms fatigue ahead of hips/core).' },
+        { category: 'Alignment', cue: 'Upper back and head stay tall and stacked beneath the bar without swinging back.' },
+        { category: 'Bracing', cue: 'Abs lightly braced at bottom so the lumbar spine never snaps into an arch.' },
+        { category: 'Breathing', cue: 'Full exhale raising knees and tucking pelvis; slow inhale extending downward.' },
+        { category: 'ROM', cue: 'Controlled hang at bottom; knees rise above hip height with a subtle pelvic curl.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Swinging legs forward and backward for momentum',
+          whyItMatters: 'Lets momentum do the lifting and reduces both hip-flexor and abdominal work.',
+          fix: 'Pause 1 full second motionless at the bottom of every rep.',
+        },
+        {
+          mistake: 'Skipping the pelvic tuck and only bobbing knees partway',
+          whyItMatters: 'Limits the drill almost exclusively to short-range hip flexion with minimal ab demand.',
+          fix: 'Curl the belt buckle gently upward toward the bottom of your ribcage at the top.',
+        },
+        {
+          mistake: 'Arching the lower back aggressively as legs descend',
+          whyItMatters: 'Increases shear pull from the iliopsoas onto the lumbar spine.',
+          fix: 'Lower legs slowly over 3 seconds and stop extending if lower-back tension spikes.',
+        },
+      ],
+      safetyNotes: [
+        'Use a Captain’s Chair with back support or lifting straps if weak grip or lower-back sensitivity limits strict bar form.',
+        'Avoid dropping abruptly off the bottom — lower feet calmly onto a box/floor step.',
+      ],
+      easierVariant: 'Captain’s Chair Knee Raise (supported back) or Supine Dead Bug',
+      harderVariant: 'Hanging Straight-Leg Raise or Toes-to-Bar with strict pause at bottom',
+    },
+    relatedSlugs: ['dead-bug', 'dead-hang', 'plank'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Hanging Leg Raise Exercise Instructions',
+        url: 'https://weighttraining.guide/exercises/hanging-leg-raise/',
+      },
+      {
+        title: 'McGill et al. (PubMed) — Muscle Activity and Spine Load During Anterior Chain Exercises Including the Hanging Leg Raise',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/25111163/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
 ];

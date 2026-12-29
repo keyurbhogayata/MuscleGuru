@@ -816,4 +816,240 @@ export const BACK_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-29',
   },
+  {
+    slug: 'bodyweight-pull-up',
+    name: 'Pull-Up',
+    altNames: ['Strict Overhand Pull-Up', 'Bodyweight Pull-Up', 'Pronated Pull-Up'],
+    category: 'strength',
+    primaryMuscle: 'lats',
+    bodyViews: ['back'],
+    equipment: 'bodyweight',
+    difficulty: 'intermediate',
+    mechanic: 'compound',
+    force: 'pull',
+    grip: 'Overhand (pronated), slightly wider than shoulder-width, thumbs wrapped',
+    starterPrescription: '3 × 5–8 strict reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
+    breathing: 'Exhale pulling elbows down toward ribs; inhale lowering cleanly to full hang.',
+    activations: [
+      { muscleId: 'lats', label: 'Lats', role: 'primary', percentEstimate: 42 },
+      { muscleId: 'teres-major', label: 'Teres Major', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'lower-traps', label: 'Lower Traps (Scapular Depression)', role: 'secondary', percentEstimate: 12 },
+      { muscleId: 'biceps-long-head', label: 'Biceps (Long Head)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'biceps-short-head', label: 'Biceps (Short Head)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 12 },
+    ],
+    vectorFrames: [
+      {
+        id: 'pullup-1',
+        phaseLabel: '1. Active Hang',
+        cueCaption: 'Full straight-arm hang overhand, thumbs wrapped, shoulder blades gently packed down.',
+        svgComponentKey: 'pullup-hang',
+      },
+      {
+        id: 'pullup-2',
+        phaseLabel: '2. Chin Over Bar',
+        cueCaption: 'Drive elbows straight down toward your ribs until chin clears bar; hold 1s cleanly.',
+        svgComponentKey: 'pullup-top',
+      },
+      {
+        id: 'pullup-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Lower steadily over 3 seconds back to full hang without swinging or dropping.',
+        svgComponentKey: 'pullup-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/bodyweight-pull-up.webp',
+      alt: 'Medical-textbook style anatomical illustration of a strict overhand pull-up from rear view highlighting primary lats in red, secondary teres major, lower traps, and biceps in orange, and stabilizing wrist flexors in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Rear-3/4 vertical view • peak pull above bar',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'The benchmark closed-chain vertical pull developing lat width, upper-back control, biceps strength, and grip endurance using only bodyweight and an overhead bar.',
+      steps: [
+        {
+          title: 'Set grip & settle into a full hang',
+          instruction:
+            'Step up to a sturdy pull-up bar (avoid jumping awkwardly) and take an overhand grip slightly wider than shoulder-width with thumbs wrapped fully around the bar. Hang with arms straight and legs quiet beneath your hips.',
+        },
+        {
+          title: 'Pack shoulder blades & brace trunk',
+          instruction:
+            'Before bending your elbows, draw your shoulder blades gently down away from your ears (active scapular depression) and lightly squeeze your abs and glutes so your lower back stays neutral without swinging.',
+        },
+        {
+          title: 'Drive elbows down to clear the bar',
+          instruction:
+            'Exhale and pull your upper chest toward the bar by driving both elbows straight down toward your side ribs. Continue until your chin clears the bar without jutting your neck upward, then pause 1 second.',
+        },
+        {
+          title: 'Lower steadily to full extension',
+          instruction:
+            'Inhale and lower smoothly over 3 seconds all the way down until elbows fully straighten again into a controlled hang before initiating the next repetition.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Grip', cue: 'Overhand ~1.2–1.4× shoulder width with full wrapped thumbs and neutral wrists.' },
+        { category: 'Alignment', cue: 'Chest lifts slightly toward the bar while chin stays neutral — never crane your neck over.' },
+        { category: 'Bracing', cue: 'Abs and glutes gently contracted so legs stay calm without kipping or kicking.' },
+        { category: 'Breathing', cue: 'Exhale smoothly through the pull up; inhale steadily during the 3-second descent.' },
+        { category: 'ROM', cue: 'Straight-arm dead/active hang at bottom; chin cleanly above bar height at top.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Cutting repetitions short (half reps)',
+          whyItMatters: 'Skips the stretched lat position at the bottom and weakens scapular control.',
+          fix: 'Straighten elbows completely and pause 1 beat at the bottom of every strict rep.',
+        },
+        {
+          mistake: 'Swinging legs or kipping upward',
+          whyItMatters: 'Uses hip momentum instead of strict back and arm pulling force.',
+          fix: 'Keep legs slightly in front in a quiet hollow position and use band assistance if needed.',
+        },
+        {
+          mistake: 'Shrugging shoulders into the ears at the top',
+          whyItMatters: 'Shifts load onto upper traps and reduces lat recruitment.',
+          fix: 'Cue dragging elbows down toward your back pockets and keeping the neck long.',
+        },
+      ],
+      safetyNotes: [
+        'Use a sturdy box or step to reach high bars cleanly and avoid harsh drops on cold shoulders.',
+        'If shoulder discomfort appears on wide overhand grips, narrow slightly or progress with neutral-grip pull-ups or lat pulldowns first.',
+      ],
+      easierVariant: 'Band-Assisted Pull-Up, Machine Assisted Pull-Up, or 5-second Negative Lower from a box',
+      harderVariant: 'Weighted Pull-Up (dip belt) or Chest-to-Bar Pull-Up with 2-second top pause',
+    },
+    relatedSlugs: ['lat-pulldown', 'dead-hang', 'one-arm-dumbbell-row'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Pull-Up Exercise Instructions',
+        url: 'https://weighttraining.guide/exercises/pull-up/',
+      },
+      {
+        title: 'Youdas et al. (PubMed) — Surface EMG Activation Patterns During a Pull-Up, Chin-Up, or Rotational Exercise',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/21068680/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'cable-external-rotation',
+    name: 'Cable External Rotation',
+    altNames: ['Standing Cable External Shoulder Rotation', 'Rotator Cuff External Rotation'],
+    category: 'strength',
+    primaryMuscle: 'infraspinatus',
+    bodyViews: ['back'],
+    equipment: 'cable',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'Neutral single D-handle grip, thumb up',
+    starterPrescription: '3 × 12–15 reps / side',
+    tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
+    breathing: 'Exhale rotating forearm smoothly outward; inhale returning across torso under control.',
+    activations: [
+      { muscleId: 'infraspinatus', label: 'Infraspinatus (External Rotator)', role: 'primary', percentEstimate: 56 },
+      { muscleId: 'posterior-deltoid', label: 'Rear Deltoid', role: 'secondary', percentEstimate: 22 },
+      { muscleId: 'mid-traps', label: 'Mid Traps (Scapular Set)', role: 'stabilizer', percentEstimate: 12 },
+      { muscleId: 'lower-traps', label: 'Lower Traps (Depression)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'extrot-1',
+        phaseLabel: '1. Setup (Top-Down)',
+        cueCaption: 'Elbow-height pulley on opposite side; working elbow pinned to ribs over a rolled towel at 90°.',
+        svgComponentKey: 'extrot-setup',
+      },
+      {
+        id: 'extrot-2',
+        phaseLabel: '2. Rotate Out',
+        cueCaption: 'Pivot forearm strictly outward ~45–60° without drifting elbow away or twisting torso.',
+        svgComponentKey: 'extrot-open',
+      },
+      {
+        id: 'extrot-3',
+        phaseLabel: '3. Slow Return',
+        cueCaption: 'Hold 1s cleanly, then resist the cable back across stomach over 3 steady seconds.',
+        svgComponentKey: 'extrot-return',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/cable-external-rotation.webp',
+      alt: 'Medical-textbook style anatomical illustration of standing cable external rotation from rear view highlighting primary infraspinatus rotator cuff in red, secondary posterior deltoid in orange, and stabilizing mid and lower traps in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Rear-3/4 standing view • external rotation peak',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A light, precise cable isolation drill strengthening the posterior rotator cuff (infraspinatus alongside teres minor) to balance pressing volume and stabilize the shoulder joint.',
+      steps: [
+        {
+          title: 'Set pulley to elbow height',
+          instruction:
+            'Attach a single D-handle to a cable pulley roughly aligned with your bent elbow height. Stand sideways with your working arm farthest from the machine so the cable crosses horizontally in front of your midsection.',
+        },
+        {
+          title: 'Pin the elbow with a towel cue',
+          instruction:
+            'Bend the working elbow strictly to 90° and tuck it lightly against your side ribs — placing a small rolled towel between elbow and ribcage gives instant feedback so your arm cannot drift outward. Pack the shoulder blade gently down and back.',
+        },
+        {
+          title: 'Pivot forearm outward under control',
+          instruction:
+            'Keeping your torso completely square and upper arm acting as a fixed axle, exhale and rotate your forearm outward away from your belly across a smooth ~45–60° arc.',
+        },
+        {
+          title: 'Pause & resist the return',
+          instruction:
+            'Hold the rotated end-range for 1 crisp second without leaning or twisting, then inhale and return the handle smoothly over 3 seconds back in front of your abdomen while keeping gentle cable tension. Match both sides.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Working elbow remains stacked vertically under shoulder and pinned firmly against ribs.' },
+        { category: 'Grip', cue: 'Light neutral grip with straight wrist — avoid flexing or bending wrist outward.' },
+        { category: 'Stance', cue: 'Feet shoulder-width sideways to stack with knees soft and hips completely square.' },
+        { category: 'Bracing', cue: 'Ribs stay quiet and facing straight forward — zero torso rotation to cheat range.' },
+        { category: 'ROM', cue: 'Rotate only as far outward as your shoulder stays packed and pain-free.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Flaring the elbow away from the ribs',
+          whyItMatters: 'Lets the side/rear deltoid and upper back take over from the rotator cuff.',
+          fix: 'Pin a folded hand towel between elbow and ribs and drop the weight stack pin.',
+        },
+        {
+          mistake: 'Twisting the chest open to pull further',
+          whyItMatters: 'Fakes extra rotation range while stealing tension from infraspinatus.',
+          fix: 'Freeze your belt buckle and sternum facing straight ahead throughout the set.',
+        },
+        {
+          mistake: 'Loading too heavy with jerky reps',
+          whyItMatters: 'Small cuff tendons fatigue rapidly and compensate with larger shoulder muscles.',
+          fix: 'Use the lightest 1–2 stack plates and aim for crisp 12–15 slow reps.',
+        },
+      ],
+      safetyNotes: [
+        'Use minimal resistance and prioritize pain-free precision — rotator cuff work should feel like steady muscular fatigue, never sharp pinching.',
+        'Start every set with your non-dominant or weaker shoulder and match that rep count on the stronger side.',
+      ],
+      easierVariant: 'Light Resistance-Band External Rotation or Side-Lying Light Dumbbell External Rotation',
+      harderVariant: 'Slow 4-second eccentric Cable External Rotation or 90/90 High-Cable External Rotation',
+    },
+    relatedSlugs: ['cable-face-pull', 'prone-y-raise', 'dumbbell-shrug'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Cable External Shoulder Rotation Guide',
+        url: 'https://weighttraining.guide/exercises/cable-external-shoulder-rotation/',
+      },
+      {
+        title: 'Reinold et al. (PubMed) — EMG Analysis of the Rotator Cuff and Deltoid During Common External Rotation Exercises',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/15296366/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
 ];

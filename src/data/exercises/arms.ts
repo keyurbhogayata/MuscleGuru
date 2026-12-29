@@ -684,4 +684,119 @@ export const ARMS_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-24',
   },
+  {
+    slug: 'dumbbell-reverse-wrist-curl',
+    name: 'Dumbbell Reverse Wrist Curl',
+    altNames: ['Overhand Wrist Extension Curl', 'Seated Reverse Wrist Curl'],
+    category: 'strength',
+    primaryMuscle: 'wrist-extensors',
+    bodyViews: ['back'],
+    equipment: 'dumbbells',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'Overhand (pronated, palms down), forearms resting flat on thighs or bench',
+    starterPrescription: '3 × 15–20 light reps',
+    tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
+    breathing: 'Exhale extending knuckles upward smoothly; inhale lowering steadily under control.',
+    activations: [
+      { muscleId: 'wrist-extensors', label: 'Wrist Extensors', role: 'primary', percentEstimate: 82 },
+      { muscleId: 'brachioradialis', label: 'Brachioradialis (Stabilize)', role: 'secondary', percentEstimate: 18 },
+    ],
+    vectorFrames: [
+      {
+        id: 'revwrist-1',
+        phaseLabel: '1. Pronated Rest',
+        cueCaption: 'Seated tall, forearms braced flat palm-down on thighs/bench, wrists hanging freely past knees.',
+        svgComponentKey: 'revwrist-stretch',
+      },
+      {
+        id: 'revwrist-2',
+        phaseLabel: '2. Extend Up',
+        cueCaption: 'Exhale and lift the backs of your hands straight up purely through wrists; hold 1–2s.',
+        svgComponentKey: 'revwrist-lift',
+      },
+      {
+        id: 'revwrist-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Lower gently over 3 seconds back down into wrist flexion without lifting elbows.',
+        svgComponentKey: 'revwrist-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/dumbbell-reverse-wrist-curl.webp',
+      alt: 'Medical-textbook style anatomical illustration of seated dumbbell reverse wrist curls highlighting primary outer forearm wrist extensors in red and secondary brachioradialis in orange.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 seated closeup view • palm-down extension',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A light, targeted forearm-extension drill strengthening the outer wrist extensors and supporting brachioradialis to balance heavy gripping and palm-up wrist curl work.',
+      steps: [
+        {
+          title: 'Rest forearms palm-down flat',
+          instruction:
+            'Sit upright on a flat bench holding light dumbbells with an overhand (palms-down) grip. Rest both forearms flat along your thighs (or across a flat bench edge while kneeling) so your wrists hang freely past the support edge.',
+        },
+        {
+          title: 'Start in gentle wrist flexion',
+          instruction:
+            'Keep elbows firmly pinned down and allow the backs of your hands to lower smoothly toward the floor into a comfortable starting stretch without letting the dumbbells slip from your fingers.',
+        },
+        {
+          title: 'Lift knuckles purely through the wrist',
+          instruction:
+            'Exhale and extend your wrists straight upward, pulling your knuckles toward the ceiling as high as comfortably possible while keeping your forearms completely glued down.',
+        },
+        {
+          title: 'Pause & lower steadily',
+          instruction:
+            'Hold the peak squeeze for 1–2 seconds, then inhale and lower smoothly over 3 seconds back to the bottom stretch before repeating.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Forearms and elbows remain pressed completely flat — zero arm bouncing.' },
+        { category: 'Grip', cue: 'Pronated (palms-down) grip using very light weights you control cleanly with thumbs wrapped.' },
+        { category: 'Stance', cue: 'Feet planted flat shoulder-width apart with chest tall and shoulders relaxed.' },
+        { category: 'Breathing', cue: 'Exhale extending wrists upward; inhale during the controlled 3-second lower.' },
+        { category: 'ROM', cue: 'Smooth controlled range without forcing painful wrist compression at either end.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Using heavy weights that bounce off the bottom',
+          whyItMatters: 'Wrist extensors are small endurance muscles and heavy jerks irritate outer-elbow tendons.',
+          fix: 'Start with 2–5 lb (1–2.5 kg) dumbbells and aim for strict 15–20 controlled reps.',
+        },
+        {
+          mistake: 'Lifting forearms or shoulders to yank the weight up',
+          whyItMatters: 'Shifts effort away from the forearm extensors into biceps and upper arms.',
+          fix: 'Rest your free hand lightly atop the working forearm (single-arm) or glue both forearms down.',
+        },
+        {
+          mistake: 'Doing wrist work before heavy rows or pulls',
+          whyItMatters: 'Fatigued forearms become the limiting bottleneck on compound back lifts.',
+          fix: 'Schedule wrist extensions cleanly at the end of your workout.',
+        },
+      ],
+      safetyNotes: [
+        'Start lighter than you think — extensor tendons adapt slower than palm-up wrist flexors.',
+        'Stop immediately if sharp discomfort appears at the outer bony knob of the elbow (lateral epicondyle).',
+      ],
+      easierVariant: 'Single-Arm Seated Reverse Wrist Curl with a 1–3 lb dumbbell or soup can',
+      harderVariant: 'EZ-Bar / Barbell Reverse Wrist Curl over a flat bench with 3-second eccentrics',
+    },
+    relatedSlugs: ['dumbbell-wrist-curl', 'hammer-curl', 'dead-hang'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Dumbbell Reverse Wrist Curl Over Bench',
+        url: 'https://weighttraining.guide/exercises/dumbbell-reverse-wrist-curl-over-bench/',
+      },
+      {
+        title: 'ACE Fitness Exercise Library — Wrist Curl (Extension)',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/29/wrist-curl-extension/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
 ];
