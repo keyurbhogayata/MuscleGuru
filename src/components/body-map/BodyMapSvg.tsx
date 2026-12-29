@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { MUSCLE_MAP } from '../../data/muscles';
 import { getMuscleExerciseMatches } from '../../data/exercises';
 import { STANDARD_BODY_MAP } from '../../data/body-map/standard';
@@ -35,13 +36,41 @@ interface ShapeRenderProps {
 function renderSvgShape(shape: SvgShapeSpec, key: string, extraProps?: ShapeRenderProps) {
   switch (shape.kind) {
     case 'path':
-      return <path key={key} d={shape.d} {...extraProps} />;
+      return (
+        <path
+          key={key}
+          d={shape.d}
+          className={extraProps?.className}
+          fill={shape.fill ?? extraProps?.fill}
+          stroke={shape.stroke ?? extraProps?.stroke}
+          strokeOpacity={shape.strokeOpacity ?? extraProps?.strokeOpacity}
+          strokeWidth={shape.strokeWidth ?? extraProps?.strokeWidth}
+          pointerEvents={extraProps?.pointerEvents}
+        />
+      );
     case 'line':
-      return <line key={key} x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} {...extraProps} />;
+      return (
+        <line
+          key={key}
+          x1={shape.x1}
+          y1={shape.y1}
+          x2={shape.x2}
+          y2={shape.y2}
+          className={extraProps?.className}
+          stroke={shape.stroke ?? extraProps?.stroke}
+          strokeOpacity={shape.strokeOpacity ?? extraProps?.strokeOpacity}
+          strokeWidth={shape.strokeWidth ?? extraProps?.strokeWidth}
+          pointerEvents={extraProps?.pointerEvents}
+        />
+      );
     case 'ellipse':
       return <ellipse key={key} cx={shape.cx} cy={shape.cy} rx={shape.rx} ry={shape.ry} {...extraProps} />;
     case 'rect':
       return <rect key={key} x={shape.x} y={shape.y} width={shape.width} height={shape.height} rx={shape.rx} {...extraProps} />;
+    default: {
+      const _exhaustive: never = shape;
+      return _exhaustive;
+    }
   }
 }
 
@@ -51,11 +80,12 @@ function formatRegionStatus(primaryCount: number, secondaryCount: number, equipm
     if (secondaryCount > 0) return `${secondaryCount} secondary/stabilizer match${secondaryCount === 1 ? '' : 'es'}`;
     return '0 guides yet';
   }
-  if (primaryCount > 0) return `${primaryCount} ${equipmentFilter} guide${primaryCount === 1 ? '' : 's'}`;
+  const eqLabel = equipmentFilter === 'dumbbells' ? 'dumbbell' : equipmentFilter;
+  if (primaryCount > 0) return `${primaryCount} ${eqLabel} guide${primaryCount === 1 ? '' : 's'}`;
   if (secondaryCount > 0) {
-    return `0 primary, ${secondaryCount} secondary/stabilizer ${equipmentFilter} match${secondaryCount === 1 ? '' : 'es'}`;
+    return `0 primary, ${secondaryCount} secondary/stabilizer ${eqLabel} match${secondaryCount === 1 ? '' : 'es'}`;
   }
-  return `0 ${equipmentFilter} guides`;
+  return `0 ${eqLabel} guides`;
 }
 
 export function BodyMapSvg({
@@ -71,9 +101,22 @@ export function BodyMapSvg({
 }: BodyMapSvgProps) {
   const viewSpec = layerSpec.views[view];
 
+  const matchCountsByMuscle = useMemo(() => {
+    const map = new Map<MuscleId, { primaryCount: number; secondaryCount: number }>();
+    if (roleMap) return map;
+    for (const region of viewSpec.regions) {
+      if (map.has(region.muscleId)) continue;
+      const matches = getMuscleExerciseMatches(region.muscleId, equipmentFilter);
+      map.set(region.muscleId, {
+        primaryCount: matches.primary.length,
+        secondaryCount: matches.secondary.length,
+      });
+    }
+    return map;
+  }, [viewSpec, equipmentFilter, roleMap]);
+
   const getRegionProps = (region: BodyMapRegionSpec) => {
     const { muscleId, regionId } = region;
-    const muscle = MUSCLE_MAP[muscleId];
     if (roleMap) {
       const role = roleMap[muscleId];
       return {
@@ -82,9 +125,10 @@ export function BodyMapSvg({
       };
     }
 
-    const matches = getMuscleExerciseMatches(muscleId, equipmentFilter);
-    const primaryCount = matches.primary.length;
-    const secondaryCount = matches.secondary.length;
+    const { primaryCount, secondaryCount } = matchCountsByMuscle.get(muscleId) ?? {
+      primaryCount: 0,
+      secondaryCount: 0,
+    };
     const dimmed = equipmentFilter !== 'all' && primaryCount === 0;
     const isHovered = hoveredMuscle === muscleId;
     const regionClass = `muscle-region${dimmed ? ' is-dimmed' : ''}${isHovered ? ' is-hovered' : ''}`;
@@ -96,6 +140,7 @@ export function BodyMapSvg({
       };
     }
 
+    const muscle = MUSCLE_MAP[muscleId];
     const statusLabel = formatRegionStatus(primaryCount, secondaryCount, equipmentFilter);
     return {
       className: regionClass,
@@ -123,7 +168,7 @@ export function BodyMapSvg({
     <svg
       className={className}
       viewBox={layerSpec.viewBox}
-      role="img"
+      role={interactive && !roleMap ? 'group' : 'img'}
       aria-label={viewSpec.ariaLabel}
     >
       {viewSpec.silhouette.map((item, idx) =>
@@ -138,9 +183,8 @@ export function BodyMapSvg({
           {region.detailLines?.map((line, idx) =>
             renderSvgShape(line, `${region.regionId}-detail-${idx}`, {
               fill: 'none',
-              stroke: line.kind === 'path' || line.kind === 'line' ? (line.stroke ?? 'currentColor') : 'currentColor',
-              strokeOpacity: line.kind === 'path' || line.kind === 'line' ? line.strokeOpacity : undefined,
-              strokeWidth: line.kind === 'path' || line.kind === 'line' ? (line.strokeWidth ?? 1) : 1,
+              stroke: 'currentColor',
+              strokeWidth: 1,
               pointerEvents: 'none',
             }),
           )}

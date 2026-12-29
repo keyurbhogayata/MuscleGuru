@@ -157,7 +157,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                       ? `${previewCount} live guide${previewCount === 1 ? '' : 's'}`
                       : equipment === 'all'
                         ? '0 guides yet'
-                        : `0 ${equipment} guides`}
+                        : `0 ${equipment === 'dumbbells' ? 'dumbbell' : equipment} guides`}
                   </span>
                 </div>
                 <p className="text-xs text-ink-subtle sm:truncate">
