@@ -118,7 +118,7 @@ export interface MuscleDefinition {
   mapLayer: MapLayer;
   layers?: readonly MuscleMapLayer[];
   parentMuscleId?: MuscleId;
-  plannedV1Count: number; // Always 2 in the 24-exercise v1 plan
+  plannedV1Count: number; // 2 for v1 Basic groups; 0 for sub-muscles added later
 }
 
 export interface MuscleActivation {
