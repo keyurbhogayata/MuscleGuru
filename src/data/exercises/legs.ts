@@ -17,7 +17,9 @@ export const LEGS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
     breathing: 'Deep belly breath & 360° core brace before descending; exhale after passing the sticking point.',
     activations: [
-      { muscleId: 'quads', label: 'Quads (Quadriceps)', role: 'primary', percentEstimate: 46 },
+      { muscleId: 'vastus-lateralis', label: 'Outer Quad (Vastus Lateralis)', role: 'primary', percentEstimate: 16 },
+      { muscleId: 'vastus-medialis', label: 'Inner Quad / VMO (Vastus Medialis)', role: 'primary', percentEstimate: 16 },
+      { muscleId: 'rectus-femoris', label: 'Rectus Femoris', role: 'primary', percentEstimate: 14 },
       { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 28 },
       { muscleId: 'lower-back', label: 'Lower Back (Brace)', role: 'stabilizer', percentEstimate: 14 },
       { muscleId: 'abs', label: 'Abs (360° Brace)', role: 'stabilizer', percentEstimate: 12 },
@@ -592,7 +594,9 @@ export const LEGS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 0 },
     breathing: 'Inhale stepping back and lowering; exhale driving tall through the front foot.',
     activations: [
-      { muscleId: 'quads', label: 'Quads (Lead Leg)', role: 'primary', percentEstimate: 48 },
+      { muscleId: 'vastus-lateralis', label: 'Outer Quad (Vastus Lateralis)', role: 'primary', percentEstimate: 17 },
+      { muscleId: 'vastus-medialis', label: 'Inner Quad / VMO (Vastus Medialis)', role: 'primary', percentEstimate: 17 },
+      { muscleId: 'rectus-femoris', label: 'Rectus Femoris', role: 'primary', percentEstimate: 14 },
       { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 26 },
       { muscleId: 'gluteus-medius', label: 'Gluteus Medius', role: 'secondary', percentEstimate: 8 },
       { muscleId: 'hamstrings', label: 'Hamstrings', role: 'secondary', percentEstimate: 10 },
@@ -709,7 +713,8 @@ export const LEGS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
     breathing: 'Deep breath & brace before hinging; exhale standing tall through hips.',
     activations: [
-      { muscleId: 'hamstrings', label: 'Hamstrings', role: 'primary', percentEstimate: 52 },
+      { muscleId: 'biceps-femoris', label: 'Outer Hamstring (Biceps Femoris)', role: 'primary', percentEstimate: 26 },
+      { muscleId: 'semitendinosus-semimembranosus', label: 'Inner Hamstrings (Semitendinosus & Semimembranosus)', role: 'primary', percentEstimate: 26 },
       { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 28 },
       { muscleId: 'lower-back', label: 'Lower Back (Isometric)', role: 'stabilizer', percentEstimate: 14 },
       { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 6 },
@@ -825,7 +830,8 @@ export const LEGS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
     breathing: 'Exhale curling pad smoothly toward glutes; inhale lowering over 3 seconds.',
     activations: [
-      { muscleId: 'hamstrings', label: 'Hamstrings', role: 'primary', percentEstimate: 86 },
+      { muscleId: 'biceps-femoris', label: 'Outer Hamstring (Biceps Femoris)', role: 'primary', percentEstimate: 43 },
+      { muscleId: 'semitendinosus-semimembranosus', label: 'Inner Hamstrings (Semitendinosus & Semimembranosus)', role: 'primary', percentEstimate: 43 },
       { muscleId: 'gastrocnemius', label: 'Gastrocnemius (Knee Assist)', role: 'secondary', percentEstimate: 14 },
     ],
     vectorFrames: [

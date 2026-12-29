@@ -17,7 +17,7 @@ export const CORE_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 2, topPause: 1 },
     breathing: 'Slow, full exhale while reaching opposite arm & leg away; inhale returning to center.',
     activations: [
-      { muscleId: 'abs', label: 'Abs', role: 'primary', percentEstimate: 76 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Abs)', role: 'primary', percentEstimate: 76 },
       { muscleId: 'hip-flexors', label: 'Hip Flexors', role: 'secondary', percentEstimate: 14 },
       { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Control)', role: 'stabilizer', percentEstimate: 10 },
     ],
@@ -131,7 +131,7 @@ export const CORE_EXERCISES: Exercise[] = [
     tempo: { eccentric: 1, bottomPause: 30, concentric: 1, topPause: 0 },
     breathing: 'Slow, steady continuous breathing — never hold your breath.',
     activations: [
-      { muscleId: 'abs', label: 'Abs', role: 'primary', percentEstimate: 46 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Abs)', role: 'primary', percentEstimate: 46 },
       { muscleId: 'obliques', label: 'Obliques', role: 'secondary', percentEstimate: 16 },
       { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Push Floor)', role: 'secondary', percentEstimate: 18 },
       { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus (Posterior Tilt)', role: 'stabilizer', percentEstimate: 12 },

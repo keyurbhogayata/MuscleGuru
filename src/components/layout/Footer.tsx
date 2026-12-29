@@ -10,7 +10,7 @@ export function Footer({ onOpenWelcome }: FooterProps) {
     <footer className="border-t border-line bg-white/85 px-4 py-3.5 font-mono text-[11px] text-ink-subtle no-print">
       <div className="max-w-[1160px] mx-auto flex items-center justify-between gap-2.5 flex-wrap">
         <span>
-          MuscleGuru • {EXERCISES.length} of {V1_TARGET_EXERCISE_COUNT} v1 guides live • Free forever • No login • No videos
+          MuscleGuru • {EXERCISES.length >= V1_TARGET_EXERCISE_COUNT ? `${EXERCISES.length} guides live` : `${EXERCISES.length} of ${V1_TARGET_EXERCISE_COUNT} v1 guides live`} • Free forever • No login • No videos
         </span>
         <span className="flex items-center gap-3">
           <button

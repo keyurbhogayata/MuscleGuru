@@ -17,7 +17,8 @@ export const ARMS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
     breathing: 'Exhale while curling up smoothly; inhale during the 3-second controlled lower.',
     activations: [
-      { muscleId: 'biceps', label: 'Biceps Brachii', role: 'primary', percentEstimate: 78 },
+      { muscleId: 'biceps-long-head', label: 'Biceps (Long Head)', role: 'primary', percentEstimate: 39 },
+      { muscleId: 'biceps-short-head', label: 'Biceps (Short Head)', role: 'primary', percentEstimate: 39 },
       { muscleId: 'wrist-flexors', label: 'Wrist Flexors', role: 'secondary', percentEstimate: 14 },
       { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Stabilize)', role: 'stabilizer', percentEstimate: 8 },
     ],
@@ -133,8 +134,10 @@ export const ARMS_EXERCISES: Exercise[] = [
     breathing: 'Exhale curling thumbs upward; inhale lowering slowly with straight wrists.',
     activations: [
       { muscleId: 'brachialis', label: 'Brachialis', role: 'primary', percentEstimate: 44 },
-      { muscleId: 'biceps', label: 'Biceps', role: 'secondary', percentEstimate: 20 },
-      { muscleId: 'wrist-extensors', label: 'Brachioradialis & Wrist Extensors', role: 'secondary', percentEstimate: 30 },
+      { muscleId: 'biceps-long-head', label: 'Biceps (Long Head)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'biceps-short-head', label: 'Biceps (Short Head)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'brachioradialis', label: 'Brachioradialis', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'wrist-extensors', label: 'Wrist Extensors', role: 'secondary', percentEstimate: 12 },
       { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Stabilize)', role: 'stabilizer', percentEstimate: 6 },
     ],
     vectorFrames: [
@@ -248,7 +251,9 @@ export const ARMS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 2, bottomPause: 1, concentric: 1, topPause: 1 },
     breathing: 'Exhale pressing down to straight arms; inhale returning elbows to ~90°.',
     activations: [
-      { muscleId: 'triceps', label: 'Triceps Brachii', role: 'primary', percentEstimate: 84 },
+      { muscleId: 'triceps-lateral-head', label: 'Triceps (Lateral Head)', role: 'primary', percentEstimate: 34 },
+      { muscleId: 'triceps-long-head', label: 'Triceps (Long Head)', role: 'primary', percentEstimate: 26 },
+      { muscleId: 'triceps-medial-head', label: 'Triceps (Medial Head)', role: 'primary', percentEstimate: 24 },
       { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 8 },
       { muscleId: 'abs', label: 'Abs (Posture)', role: 'stabilizer', percentEstimate: 8 },
     ],
@@ -363,7 +368,9 @@ export const ARMS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
     breathing: 'Inhale lowering dumbbell gently behind head; exhale extending tall overhead.',
     activations: [
-      { muscleId: 'triceps', label: 'Triceps (Long Head Focus)', role: 'primary', percentEstimate: 82 },
+      { muscleId: 'triceps-long-head', label: 'Triceps (Long Head)', role: 'primary', percentEstimate: 44 },
+      { muscleId: 'triceps-lateral-head', label: 'Triceps (Lateral Head)', role: 'primary', percentEstimate: 20 },
+      { muscleId: 'triceps-medial-head', label: 'Triceps (Medial Head)', role: 'primary', percentEstimate: 18 },
       { muscleId: 'abs', label: 'Abs (Anti-Arch)', role: 'stabilizer', percentEstimate: 12 },
       { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Stabilize)', role: 'stabilizer', percentEstimate: 6 },
     ],
@@ -480,7 +487,7 @@ export const ARMS_EXERCISES: Exercise[] = [
     activations: [
       { muscleId: 'wrist-flexors', label: 'Wrist Flexors', role: 'primary', percentEstimate: 62 },
       { muscleId: 'lats', label: 'Lats', role: 'secondary', percentEstimate: 24 },
-      { muscleId: 'traps', label: 'Traps (Scapular Control)', role: 'stabilizer', percentEstimate: 14 },
+      { muscleId: 'lower-traps', label: 'Lower Traps (Scapular Control)', role: 'stabilizer', percentEstimate: 14 },
     ],
     vectorFrames: [
       {

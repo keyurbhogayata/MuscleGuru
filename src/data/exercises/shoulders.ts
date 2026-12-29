@@ -134,7 +134,7 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
     breathing: 'Exhale raising smoothly to shoulder height; inhale controlling back down.',
     activations: [
       { muscleId: 'lateral-deltoid', label: 'Side Deltoid', role: 'primary', percentEstimate: 75 },
-      { muscleId: 'traps', label: 'Upper Traps (Assist)', role: 'secondary', percentEstimate: 15 },
+      { muscleId: 'upper-traps', label: 'Upper Traps (Assist)', role: 'secondary', percentEstimate: 15 },
       { muscleId: 'wrist-extensors', label: 'Wrist Extensors (Stabilize)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [

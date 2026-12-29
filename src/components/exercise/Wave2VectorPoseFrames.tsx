@@ -1121,7 +1121,9 @@ export function renderWave2VectorPose(
           <circle cx="146" cy="174" r="3.6" fill="#7c3aed" />
           <path d="M 164 174 A 20 20 0 0 0 160 162" fill="none" stroke="#7c3aed" strokeWidth="1.9" />
           <text x="176" y="138" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s squeeze</text>
-          <text x="180" y="152" fontFamily="monospace" fontSize="8.5" fill="#6d28d9">heels glued</text>
+          <text x="84" y="158" fontFamily="monospace" fontSize="8.5" fill="#6d28d9">heels</text>
+          <text x="84" y="168" fontFamily="monospace" fontSize="8.5" fill="#6d28d9">glued</text>
+          <line x1="112" y1="168" x2="139" y2="173" stroke="#6d28d9" strokeWidth="1" strokeDasharray="2 2" />
           <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">knees straight • pull toes high</text>
         </svg>
       );
