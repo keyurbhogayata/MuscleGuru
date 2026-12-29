@@ -117,18 +117,20 @@
 }
 
 .muscle-region.is-empty-layer {
-  fill: #f1f5f9;
-  stroke: #cbd5e1;
-  stroke-dasharray: 3 2;
-  opacity: 0.65;
+  fill: #f8fafc;
+  stroke: #94a3b8;
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+  opacity: 0.9;
 }
 
 .muscle-region.is-empty-layer:hover,
 .muscle-region.is-empty-layer:focus-visible,
 .muscle-region.is-empty-layer.is-hovered {
-  fill: rgba(148, 163, 184, 0.18);
-  stroke: #64748b;
-  opacity: 0.92;
+  fill: rgba(148, 163, 184, 0.22);
+  stroke: #475569;
+  stroke-width: 1.8;
+  opacity: 1;
 }
 
 .mini-region {
