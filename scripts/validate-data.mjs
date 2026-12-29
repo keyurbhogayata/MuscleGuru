@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { MUSCLES } from '../src/data/muscles.ts';
+import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
+import { validateBodyMapLayer, validateMuscleTree } from '../src/lib/muscleTree.ts';
 
 const root = process.cwd();
 const exercisesDir = path.join(root, 'src', 'data', 'exercises');
-const musclesPath = path.join(root, 'src', 'data', 'muscles.ts');
 
-const musclesSrc = fs.readFileSync(musclesPath, 'utf8');
 const exerciseFiles = fs
   .readdirSync(exercisesDir)
   .filter((f) => f.endsWith('.ts'))
@@ -17,28 +18,20 @@ const combinedExercisesSrc = exerciseFiles
 
 const failures = [];
 
-// 1. Verify all 12 muscle IDs exist in muscles.ts
-const expectedMuscles = [
-  'chest',
-  'upper-back-lats',
-  'lower-back',
-  'shoulders',
-  'biceps',
-  'triceps',
-  'forearms',
-  'core',
-  'glutes',
-  'quads',
-  'hamstrings',
-  'calves',
-];
-for (const id of expectedMuscles) {
-  if (!musclesSrc.includes(`id: '${id}'`)) {
-    failures.push(`Missing muscle definition: ${id}`);
-  }
+// 1. Validate muscle-tree integrity (unique IDs, valid parentMuscleId, no cycles, non-empty views)
+for (const err of validateMuscleTree(MUSCLES)) {
+  failures.push(`Muscle tree: ${err}`);
 }
 
-// 2. Verify exercise slugs are unique
+const muscleIds = new Set(MUSCLES.map((m) => m.id));
+const validRoles = new Set(['primary', 'secondary', 'stabilizer']);
+
+// 2. Validate declarative SVG body-map layer integrity (unique regionIds, view coverage, valid muscleIds)
+for (const err of validateBodyMapLayer(STANDARD_BODY_MAP, MUSCLES)) {
+  failures.push(`Body map layer: ${err}`);
+}
+
+// 3. Verify exercise slugs are unique
 const slugMatches = [...combinedExercisesSrc.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);
 const uniqueSlugs = new Set(slugMatches);
 if (slugMatches.length === 0) failures.push('No exercises found');
@@ -50,7 +43,18 @@ if (uniqueSlugs.size !== slugMatches.length) {
   }
 }
 
-// 3. Verify ready anatomy plates exist on disk; track queued pending plates transparently
+// 4. Verify every primaryMuscle references a real muscle definition
+const primaryMatches = [...combinedExercisesSrc.matchAll(/primaryMuscle:\s*'([^']+)'/g)].map((m) => m[1]);
+if (primaryMatches.length !== slugMatches.length) {
+  failures.push(`Expected ${slugMatches.length} primaryMuscle entries, found ${primaryMatches.length}`);
+}
+for (const id of primaryMatches) {
+  if (!muscleIds.has(id)) {
+    failures.push(`Invalid primaryMuscle reference: "${id}"`);
+  }
+}
+
+// 5. Verify ready anatomy plates exist on disk; track queued pending plates transparently
 const anatRegex = /anatomyImage:\s*\{([\s\S]*?)\}/g;
 let readyPlates = 0;
 let pendingPlates = 0;
@@ -80,18 +84,29 @@ for (const match of combinedExercisesSrc.matchAll(anatRegex)) {
   }
 }
 
-// 4. Verify each exercise's activations sum to 100
+// 6. Verify each exercise's activations sum to 100 and reference valid muscleIds + roles
 const blockRegex = /slug:\s*'([^']+)'[\s\S]*?activations:\s*\[([\s\S]*?)\]/g;
 for (const match of combinedExercisesSrc.matchAll(blockRegex)) {
   const slug = match[1];
-  const pcts = [...match[2].matchAll(/percentEstimate:\s*(\d+)/g)].map((m) => Number(m[1]));
+  const block = match[2];
+  const pcts = [...block.matchAll(/percentEstimate:\s*(\d+)/g)].map((m) => Number(m[1]));
   const sum = pcts.reduce((a, b) => a + b, 0);
   if (sum !== 100) {
     failures.push(`Exercise "${slug}" activation percentages sum to ${sum} (expected 100)`);
   }
+  for (const actIdMatch of block.matchAll(/muscleId:\s*'([^']+)'/g)) {
+    if (!muscleIds.has(actIdMatch[1])) {
+      failures.push(`Exercise "${slug}" has invalid activation muscleId: "${actIdMatch[1]}"`);
+    }
+  }
+  for (const roleMatch of block.matchAll(/role:\s*'([^']+)'/g)) {
+    if (!validRoles.has(roleMatch[1])) {
+      failures.push(`Exercise "${slug}" has invalid activation role: "${roleMatch[1]}"`);
+    }
+  }
 }
 
-// 5. Verify relatedSlugs resolve to real slugs
+// 7. Verify relatedSlugs resolve to real slugs
 for (const match of combinedExercisesSrc.matchAll(/relatedSlugs:\s*\[([^\]]*)\]/g)) {
   const refs = [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   for (const ref of refs) {
@@ -101,7 +116,7 @@ for (const match of combinedExercisesSrc.matchAll(/relatedSlugs:\s*\[([^\]]*)\]/
   }
 }
 
-// 6. Verify all vector pose keys exist in VectorPoseFrame.tsx
+// 8. Verify all vector pose keys exist in VectorPoseFrame.tsx
 const poseFrameSrc = fs.readFileSync(
   path.join(root, 'src', 'components', 'exercise', 'VectorPoseFrame.tsx'),
   'utf8',
@@ -113,7 +128,7 @@ for (const match of combinedExercisesSrc.matchAll(/svgComponentKey:\s*'([^']+)'/
   }
 }
 
-// 7. Verify all source URLs start with https://
+// 9. Verify all source URLs start with https://
 for (const match of combinedExercisesSrc.matchAll(/url:\s*'([^']+)'/g)) {
   if (!match[1].startsWith('https://')) {
     failures.push(`Non-HTTPS source URL: ${match[1]}`);
@@ -127,5 +142,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `Schema validation PASSED (${slugMatches.length} exercises across ${exerciseFiles.length} modules, ${expectedMuscles.length} muscles, ${readyPlates} ready plates = ${totalKb} KB, ${pendingPlates} queued pending).`,
+  `Schema validation PASSED (${slugMatches.length} exercises across ${exerciseFiles.length} modules, ${MUSCLES.length} muscles, ${STANDARD_BODY_MAP.views.front.regions.length} front / ${STANDARD_BODY_MAP.views.back.regions.length} back SVG regions, ${readyPlates} ready plates = ${totalKb} KB, ${pendingPlates} queued pending).`,
 );
