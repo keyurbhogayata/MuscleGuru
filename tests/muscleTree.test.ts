@@ -5,10 +5,12 @@ import {
   getDescendants,
   getExercisesForMuscle,
   getSubtreeIds,
+  muscleAppearsOnLayer,
+  resolveRoleMapForLayer,
   validateBodyMapLayer,
   validateMuscleTree,
 } from '../src/lib/muscleTree.ts';
-import { MUSCLES } from '../src/data/muscles.ts';
+import { MUSCLE_MAP, MUSCLES } from '../src/data/muscles.ts';
 import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
 
 const SAMPLE_TREE = [
@@ -263,12 +265,17 @@ describe('getExercisesForMuscle roll-up & classification', () => {
 });
 
 describe('validateMuscleTree', () => {
-  it('passes for the real 12-muscle v1 list and valid synthetic hierarchy', () => {
+  it('passes for all 33 MUSCLES entries (synced with MUSCLE_MAP) and valid synthetic hierarchy', () => {
+    assert.equal(MUSCLES.length, 33);
+    assert.equal(Object.keys(MUSCLE_MAP).length, MUSCLES.length);
+    for (const m of MUSCLES) {
+      assert.ok(m.id in MUSCLE_MAP, `MUSCLE_MAP missing "${m.id}"`);
+    }
     assert.deepEqual(validateMuscleTree(MUSCLES), []);
     assert.deepEqual(validateMuscleTree(SAMPLE_TREE), []);
   });
 
-  it('catches duplicate IDs, broken parents, self-parents, cycles, and empty views', () => {
+  it('catches duplicate IDs, broken parents, self-parents, cycles, empty views, and empty layers', () => {
     const broken = [
       { id: 'dup', views: ['front'] as const, mapLayer: 'standard' as const },
       { id: 'dup', views: ['front'] as const, mapLayer: 'standard' as const },
@@ -277,6 +284,7 @@ describe('validateMuscleTree', () => {
       { id: 'c1', parentMuscleId: 'c2', views: ['front'] as const, mapLayer: 'standard' as const },
       { id: 'c2', parentMuscleId: 'c1', views: ['front'] as const, mapLayer: 'standard' as const },
       { id: 'noview', views: [] as const, mapLayer: 'standard' as const },
+      { id: 'nolayer', views: ['front'] as const, mapLayer: 'standard' as const, layers: [] as const },
     ];
     const errors = validateMuscleTree(broken);
     assert.ok(errors.some((e) => e.includes('Duplicate muscle id: dup')));
@@ -284,11 +292,78 @@ describe('validateMuscleTree', () => {
     assert.ok(errors.some((e) => e.includes('cannot reference itself')));
     assert.ok(errors.some((e) => e.includes('Cycle detected')));
     assert.ok(errors.some((e) => e.includes('must declare at least one view')));
+    assert.ok(errors.some((e) => e.includes('Muscle "nolayer" must declare at least one layer when layers is provided')));
+  });
+});
+
+describe('muscleAppearsOnLayer', () => {
+  it('uses layers.includes(layer) when layers is defined and non-empty', () => {
+    const biceps = MUSCLE_MAP.biceps;
+    assert.equal(muscleAppearsOnLayer(biceps, 'standard'), true);
+    assert.equal(muscleAppearsOnLayer(biceps, 'intermediate'), true);
+    assert.equal(muscleAppearsOnLayer(biceps, 'detailed'), false);
+  });
+
+  it('falls back to mapLayer when layers is undefined', () => {
+    const legacy = { id: 'chest', views: ['front'] as const, mapLayer: 'standard' as const };
+    assert.equal(muscleAppearsOnLayer(legacy, 'standard'), true);
+    assert.equal(muscleAppearsOnLayer(legacy, 'intermediate'), false);
+  });
+});
+
+describe('resolveRoleMapForLayer', () => {
+  it('rolls leaf activations up to their nearest ancestor on the target layer', () => {
+    const result = resolveRoleMapForLayer(
+      [{ muscleId: 'mid-lower-chest', role: 'primary' }],
+      'standard',
+      MUSCLES,
+    );
+    assert.deepEqual(result, { chest: 'primary' });
+  });
+
+  it('applies primary > secondary > stabilizer precedence when sibling activations roll up', () => {
+    const secVsStab = resolveRoleMapForLayer(
+      [
+        { muscleId: 'gluteus-maximus', role: 'secondary' },
+        { muscleId: 'gluteus-medius', role: 'stabilizer' },
+      ],
+      'standard',
+      MUSCLES,
+    );
+    assert.deepEqual(secVsStab, { glutes: 'secondary' });
+
+    const priVsSec = resolveRoleMapForLayer(
+      [
+        { muscleId: 'gluteus-medius', role: 'secondary' },
+        { muscleId: 'gluteus-maximus', role: 'primary' },
+      ],
+      'standard',
+      MUSCLES,
+    );
+    assert.deepEqual(priVsSec, { glutes: 'primary' });
+  });
+
+  it('keeps exact match on the same layer', () => {
+    const result = resolveRoleMapForLayer(
+      [{ muscleId: 'mid-lower-chest', role: 'primary' }],
+      'intermediate',
+      MUSCLES,
+    );
+    assert.deepEqual(result, { 'mid-lower-chest': 'primary' });
+  });
+
+  it('does not fan parent-only activations downward onto a finer layer', () => {
+    const result = resolveRoleMapForLayer(
+      [{ muscleId: 'core', role: 'stabilizer' }],
+      'intermediate',
+      MUSCLES,
+    );
+    assert.deepEqual(result, {});
   });
 });
 
 describe('validateBodyMapLayer', () => {
-  it('catches duplicate regionId, unknown muscleId, empty shapes, and view mismatches', () => {
+  it('catches duplicate regionId, unknown muscleId, empty shapes, empty path d, and view mismatches', () => {
     const testMuscles = [
       { id: 'chest', views: ['front'] as const, mapLayer: 'standard' as const },
       { id: 'traps', views: ['front', 'back'] as const, mapLayer: 'standard' as const },
@@ -303,29 +378,58 @@ describe('validateBodyMapLayer', () => {
           regions: [
             { regionId: 'r1', muscleId: 'chest' as const, shapes: [{ kind: 'path' as const, d: 'M0 0' }] },
             { regionId: 'r1', muscleId: 'ghost' as 'chest', shapes: [] },
+            { regionId: 'shared-id', muscleId: 'traps' as const, shapes: [{ kind: 'path' as const, d: '   ' }] },
           ],
         },
         back: {
           ariaLabel: 'Back',
           silhouette: [],
           regions: [
-            { regionId: 'b1', muscleId: 'chest' as const, shapes: [{ kind: 'path' as const, d: 'M0 0' }] },
+            { regionId: 'shared-id', muscleId: 'chest' as const, shapes: [{ kind: 'path' as const, d: 'M0 0' }] },
           ],
         },
       },
     };
     const errors = validateBodyMapLayer(invalidSpec, testMuscles);
     assert.ok(errors.some((e) => e.includes('Duplicate regionId "r1"')));
+    assert.ok(errors.some((e) => e.includes('Duplicate regionId "shared-id"')));
     assert.ok(errors.some((e) => e.includes('unknown muscleId "ghost"')));
     assert.ok(errors.some((e) => e.includes('no shapes')));
+    assert.ok(errors.some((e) => e.includes('empty path')));
     assert.ok(errors.some((e) => e.includes('unexpectedly renders "chest"')));
     assert.ok(errors.some((e) => e.includes('missing expected region for "traps"')));
+  });
+
+  it('respects explicit layers membership when checking required regions', () => {
+    const testMuscles = [
+      {
+        id: 'biceps',
+        views: ['front'] as const,
+        mapLayer: 'standard' as const,
+        layers: ['standard', 'intermediate'] as const,
+      },
+    ];
+    const spec = {
+      layer: 'intermediate' as const,
+      viewBox: '0 0 340 600',
+      views: {
+        front: { ariaLabel: 'Front', silhouette: [], regions: [] },
+        back: { ariaLabel: 'Back', silhouette: [], regions: [] },
+      },
+    };
+    const errors = validateBodyMapLayer(spec, testMuscles);
+    assert.ok(errors.some((e) => e.includes('missing expected region for "biceps"')));
   });
 });
 
 describe('STANDARD_BODY_MAP spec', () => {
   it('covers all 12 standard muscles on their declared views using the unified viewBox', () => {
+    assert.equal(STANDARD_BODY_MAP.layer, 'standard');
     assert.equal(STANDARD_BODY_MAP.viewBox, '0 0 340 600');
+    for (const view of ['front', 'back'] as const) {
+      assert.ok(STANDARD_BODY_MAP.views[view].ariaLabel.trim().length > 0, `empty ariaLabel on ${view}`);
+      assert.ok(STANDARD_BODY_MAP.views[view].silhouette.length > 0, `empty silhouette on ${view}`);
+    }
     assert.deepEqual(validateBodyMapLayer(STANDARD_BODY_MAP, MUSCLES), []);
   });
 });

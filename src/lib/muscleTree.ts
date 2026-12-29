@@ -5,7 +5,14 @@ export interface MuscleNodeLike {
   parentMuscleId?: string;
   views?: readonly BodyView[];
   mapLayer?: MapLayer;
+  layers?: readonly MapLayer[];
 }
+
+const ROLE_PRIORITY: Record<MuscleRole, number> = {
+  primary: 3,
+  secondary: 2,
+  stabilizer: 1,
+};
 
 export interface MuscleExerciseLike {
   slug: string;
@@ -89,6 +96,48 @@ export function getSubtreeIds<T extends MuscleNodeLike>(muscleId: string, muscle
   return ids;
 }
 
+export function muscleAppearsOnLayer<T extends MuscleNodeLike>(muscle: T, layer: MapLayer): boolean {
+  if (muscle.layers && muscle.layers.length > 0) {
+    return muscle.layers.includes(layer);
+  }
+  return muscle.mapLayer === layer;
+}
+
+export function resolveRoleMapForLayer<T extends MuscleNodeLike>(
+  activations: readonly { muscleId: string; role: MuscleRole }[],
+  targetLayer: MapLayer,
+  muscles: readonly T[],
+): Partial<Record<string, MuscleRole>> {
+  const index = buildMuscleIndex(muscles);
+  const roles: Partial<Record<string, MuscleRole>> = {};
+
+  const assign = (muscleId: string, role: MuscleRole) => {
+    const existing = roles[muscleId];
+    if (!existing || ROLE_PRIORITY[role] > ROLE_PRIORITY[existing]) {
+      roles[muscleId] = role;
+    }
+  };
+
+  for (const act of activations) {
+    const node = index.get(act.muscleId);
+    if (!node) continue;
+
+    if (muscleAppearsOnLayer(node, targetLayer)) {
+      assign(node.id, act.role);
+      continue;
+    }
+
+    for (const ancestor of getAncestors(node.id, muscles)) {
+      if (muscleAppearsOnLayer(ancestor, targetLayer)) {
+        assign(ancestor.id, act.role);
+        break;
+      }
+    }
+  }
+
+  return roles;
+}
+
 export function getExercisesForMuscle<TExercise extends MuscleExerciseLike, TMuscle extends MuscleNodeLike>(
   muscleId: string,
   exercises: readonly TExercise[],
@@ -149,6 +198,10 @@ export function validateMuscleTree<T extends MuscleNodeLike>(muscles: readonly T
     if (muscle.views && muscle.views.length === 0) {
       errors.push(`Muscle "${muscle.id}" must declare at least one view`);
     }
+
+    if (muscle.layers && muscle.layers.length === 0) {
+      errors.push(`Muscle "${muscle.id}" must declare at least one layer when layers is provided`);
+    }
   }
 
   for (const muscle of index.values()) {
@@ -186,10 +239,10 @@ export function validateBodyMapLayer<T extends MuscleNodeLike>(
   const errors: string[] = [];
   const index = buildMuscleIndex(muscles);
   const views: BodyView[] = ['front', 'back'];
+  const seenRegionIds = new Set<string>();
 
   for (const view of views) {
     const viewSpec = spec.views[view];
-    const seenRegionIds = new Set<string>();
     const presentMuscleIds = new Set<string>();
 
     for (const region of viewSpec.regions) {
@@ -201,6 +254,12 @@ export function validateBodyMapLayer<T extends MuscleNodeLike>(
 
       if (region.shapes.length === 0) {
         errors.push(`Region "${region.regionId}" in ${spec.layer}/${view} has no shapes`);
+      }
+
+      for (const shape of region.shapes) {
+        if (shape.kind === 'path' && shape.d.trim().length === 0) {
+          errors.push(`Region "${region.regionId}" in ${spec.layer}/${view} has an empty path "d" attribute`);
+        }
       }
 
       const muscle = index.get(region.muscleId);
@@ -218,7 +277,7 @@ export function validateBodyMapLayer<T extends MuscleNodeLike>(
     }
 
     for (const muscle of muscles) {
-      if (muscle.mapLayer !== spec.layer) continue;
+      if (!muscleAppearsOnLayer(muscle, spec.layer)) continue;
       if (muscle.views?.includes(view) && !presentMuscleIds.has(muscle.id)) {
         errors.push(`Layer ${spec.layer}/${view} is missing expected region for "${muscle.id}"`);
       }
