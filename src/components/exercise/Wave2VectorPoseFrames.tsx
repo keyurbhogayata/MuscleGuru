@@ -6,7 +6,7 @@ export function renderWave2VectorPose(
   className: string,
   arrowDef: ReactNode,
   m: string,
-): ReactNode | null {
+): ReactNode {
   switch (poseKey) {
     /* =================== 25. INCLINE DUMBBELL PRESS =================== */
     case 'inclpress-setup':
@@ -96,7 +96,7 @@ export function renderWave2VectorPose(
           <line x1="184" y1="104" x2="188" y2="165" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
           <circle cx="208" cy="88" r="12" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
           <circle cx="184" cy="102" r="4.5" fill="#dc2626" />
-          <text x="30" y="72" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">locked elbows</text>
+          <text x="196" y="138" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">locked elbows</text>
           <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">high plank • ribs &amp; glutes braced</text>
         </svg>
       );
@@ -410,5 +410,9 @@ export function renderWave2VectorPose(
           <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">inhale • avoid swinging hips</text>
         </svg>
       );
+    default: {
+      const _exhaustive: never = poseKey;
+      return _exhaustive;
+    }
   }
 }

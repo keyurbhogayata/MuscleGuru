@@ -252,7 +252,8 @@ export const CHEST_EXERCISES: Exercise[] = [
       { muscleId: 'upper-chest', label: 'Upper Chest (Clavicular)', role: 'primary', percentEstimate: 50 },
       { muscleId: 'mid-lower-chest', label: 'Mid/Lower Chest', role: 'secondary', percentEstimate: 12 },
       { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'secondary', percentEstimate: 20 },
-      { muscleId: 'triceps-lateral-head', label: 'Triceps (Lateral Head)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'triceps-lateral-head', label: 'Triceps (Lateral Head)', role: 'secondary', percentEstimate: 6 },
+      { muscleId: 'triceps-medial-head', label: 'Triceps (Medial Head)', role: 'secondary', percentEstimate: 4 },
       { muscleId: 'serratus-anterior', label: 'Serratus Anterior (Stabilize)', role: 'stabilizer', percentEstimate: 8 },
     ],
     vectorFrames: [

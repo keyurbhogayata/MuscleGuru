@@ -565,7 +565,7 @@ export const BACK_EXERCISES: Exercise[] = [
         'Avoid craning your neck downward to touch shoulders — lift the shoulders up, keep the head still.',
       ],
       easierVariant: 'Lighter Dumbbell Shrug with 2-second top holds',
-      harderVariant: '3-Second Pause Overhead-Wait or Slightly Leaned-Forward Dumbbell Shrug',
+      harderVariant: '3-Second Top-Pause or Slightly Leaned-Forward Dumbbell Shrug',
     },
     relatedSlugs: ['cable-face-pull', 'one-arm-dumbbell-row', 'dead-hang'],
     sources: [
@@ -798,7 +798,7 @@ export const BACK_EXERCISES: Exercise[] = [
       ],
       safetyNotes: [
         'Start strictly with bodyweight — even 2–3 lb plates or dumbbells can quickly overload upper traps.',
-        'Stop immediately if sharp top-of-shoulder pinching appears; narrow or slightly bend elbows slightly and lower lift height.',
+        'Stop immediately if sharp top-of-shoulder pinching appears; narrow the Y, slightly bend elbows, and lower lift height.',
       ],
       easierVariant: 'Single-Arm Prone Y-Raise or Forehead-Supported Isometric Hover',
       harderVariant: 'Incline-Bench Prone Y-Raise holding 1–3 lb light plates',
