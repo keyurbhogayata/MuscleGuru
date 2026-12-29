@@ -233,4 +233,239 @@ export const CHEST_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-24',
   },
+  {
+    slug: 'incline-dumbbell-press',
+    name: 'Incline Dumbbell Press',
+    altNames: ['Incline DB Bench Press', 'Clavicular Chest Press'],
+    category: 'strength',
+    primaryMuscle: 'upper-chest',
+    bodyViews: ['front'],
+    equipment: 'dumbbells',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'push',
+    grip: 'Overhand/neutral-angled ~30–45°, thumbs wrapped securely',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Inhale steadily lowering dumbbells to upper chest; exhale driving them up.',
+    activations: [
+      { muscleId: 'upper-chest', label: 'Upper Chest (Clavicular)', role: 'primary', percentEstimate: 50 },
+      { muscleId: 'mid-lower-chest', label: 'Mid/Lower Chest', role: 'secondary', percentEstimate: 12 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'triceps-lateral-head', label: 'Triceps (Lateral Head)', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'serratus-anterior', label: 'Serratus Anterior (Stabilize)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'inclpress-1',
+        phaseLabel: '1. Setup',
+        cueCaption: 'Bench set 30–45°, shoulder blades pinched back, feet flat, dumbbells stacked over upper chest.',
+        svgComponentKey: 'inclpress-setup',
+      },
+      {
+        id: 'inclpress-2',
+        phaseLabel: '2. Lower & Stretch',
+        cueCaption: 'Lower over 3s to chest level with elbows tucked ~45° from ribs; pause 1s without bouncing.',
+        svgComponentKey: 'inclpress-bottom',
+      },
+      {
+        id: 'inclpress-3',
+        phaseLabel: '3. Press Up',
+        cueCaption: 'Press smoothly up and slightly inward over upper chest without clanking handles together.',
+        svgComponentKey: 'inclpress-press',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/incline-dumbbell-press.webp',
+      alt: 'Medical-textbook style anatomical illustration of the incline dumbbell press highlighting primary upper chest fibers in red, secondary front deltoids and triceps in orange, and stabilizing serratus anterior in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 incline side view • mid-press',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A dumbbell horizontal-incline press angled at 30–45° to emphasize the clavicular (upper) chest while allowing a natural, joint-friendly shoulder path.',
+      steps: [
+        {
+          title: 'Set bench to 30–45°',
+          instruction:
+            'Adjust the backrest to roughly 30° for stronger upper-chest emphasis (or up to 45° if comfortable). Going steeper shifts too much tension onto the front deltoids.',
+        },
+        {
+          title: 'Kick up & anchor shoulder blades',
+          instruction:
+            'Rest the dumbbells on your thighs, kick them smoothly up as you lean back, and plant both feet flat on the floor. Pinch your shoulder blades down and back against the pad with glutes grounded.',
+        },
+        {
+          title: 'Lower steadily along a ~45° tuck',
+          instruction:
+            'Start with arms extended over your upper chest and palms slightly angled. Inhale and lower over 3 seconds until the handles reach roughly collarbone/upper-chest depth, keeping elbows angled ~45° from your torso.',
+        },
+        {
+          title: 'Press smoothly over the shoulders',
+          instruction:
+            'Pause quietly for 1 second in the stretch, then exhale and press straight upward and slightly inward until arms straighten cleanly above your upper chest — stop just short of clanking the dumbbells.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Backrest stays between 30° and 45°; forearms remain vertical beneath handles.' },
+        { category: 'Grip', cue: 'Thumbs wrapped completely around handles with wrists stacked straight.' },
+        { category: 'Stance', cue: 'Feet planted solidly flat on the floor throughout every rep.' },
+        { category: 'Bracing', cue: 'Shoulder blades retracted down into the bench; glutes never lift off the seat.' },
+        { category: 'ROM', cue: 'Controlled chest-level stretch at bottom with a quiet 1-second pause.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Setting the bench too steep (60°+)',
+          whyItMatters: 'Turns the lift into an overhead-leaning shoulder press and reduces upper-chest recruitment.',
+          fix: 'Drop the bench back to 30° (usually 1–2 notches up from flat).',
+        },
+        {
+          mistake: 'Flaring elbows straight out at 90°',
+          whyItMatters: 'Increases stress on the front shoulder capsule.',
+          fix: 'Tuck elbows slightly forward (~45° from ribs) with palms angled mildly inward.',
+        },
+        {
+          mistake: 'Clanking dumbbells violently at the top',
+          whyItMatters: 'Drops muscular tension and jostles shoulder stability.',
+          fix: 'Stop pressing once arms are stacked straight above shoulders, keeping a ~2–3 in gap.',
+        },
+      ],
+      safetyNotes: [
+        'Return weights to your knees first before sitting up — avoid dropping heavy dumbbells sideways onto the floor.',
+        'Stop descending immediately if sharp pinching appears in the front of the shoulder; test a slightly narrower neutral grip.',
+      ],
+      easierVariant: 'Lighter Neutral-Grip Incline Dumbbell Press',
+      harderVariant: '2-Second Bottom Pause or Alternating Single-Arm Incline Press',
+    },
+    relatedSlugs: ['barbell-bench-press', 'push-up', 'dumbbell-overhead-press'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Incline Chest Press',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/25/incline-chest-press/',
+      },
+      {
+        title: 'WeightTraining.Guide — Incline Dumbbell Bench Press Instructions',
+        url: 'https://weighttraining.guide/exercises/incline-dumbbell-bench-press/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'scapular-push-up',
+    name: 'Scapular Push-Up',
+    altNames: ['Scapula Push-Up', 'Push-Up Plus (Scapular Isolation)', 'Serratus Push-Up'],
+    category: 'strength',
+    primaryMuscle: 'serratus-anterior',
+    bodyViews: ['front'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'push',
+    grip: 'Palms flat under shoulders, fingers splayed, elbows locked straight',
+    starterPrescription: '3 × 10–15 slow reps',
+    tempo: { eccentric: 2, bottomPause: 1, concentric: 2, topPause: 2 },
+    breathing: 'Inhale as shoulder blades glide together; exhale pushing the upper back tall.',
+    activations: [
+      { muscleId: 'serratus-anterior', label: 'Serratus Anterior', role: 'primary', percentEstimate: 62 },
+      { muscleId: 'mid-lower-chest', label: 'Mid/Lower Chest (Support)', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Plank Brace)', role: 'stabilizer', percentEstimate: 12 },
+    ],
+    vectorFrames: [
+      {
+        id: 'scappush-1',
+        phaseLabel: '1. Plank Setup',
+        cueCaption: 'High plank with hands under shoulders, elbows locked straight, neutral head-to-heel line.',
+        svgComponentKey: 'scappush-setup',
+      },
+      {
+        id: 'scappush-2',
+        phaseLabel: '2. Retract',
+        cueCaption: 'Keep elbows straight and let chest sink slightly as shoulder blades glide together.',
+        svgComponentKey: 'scappush-retract',
+      },
+      {
+        id: 'scappush-3',
+        phaseLabel: '3. Protract ("Plus")',
+        cueCaption: 'Push palms firmly away, spreading shoulder blades wide around ribs; hold 1–2s.',
+        svgComponentKey: 'scappush-protract',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/scapular-push-up.webp',
+      alt: 'Medical-textbook style anatomical illustration of a scapular push-up protraction phase highlighting primary serratus anterior along the ribs in red, secondary chest support in orange, and stabilizing core and front delts in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 elevated plank view • peak protraction',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A straight-arm scapular control drill isolating protraction and retraction to strengthen the serratus anterior, stabilize the shoulder blades, and upgrade pressing mechanics.',
+      steps: [
+        {
+          title: 'Set a rigid high-plank position',
+          instruction:
+            'Place palms directly beneath your shoulders with fingers spread wide and step feet back hip-width apart. Brace your abs and glutes so your body forms a straight line from ears to heels.',
+        },
+        {
+          title: 'Lock elbows straight (do not bend)',
+          instruction:
+            'Keep your arms completely straight throughout every rep — imagine rigid pillars connecting your hands to your shoulders. All motion comes strictly from the shoulder blades gliding on the rib cage.',
+        },
+        {
+          title: 'Retract smoothly into the sink',
+          instruction:
+            'Inhale and let your chest drop 1–2 inches toward the floor by allowing your shoulder blades to pinch gently together toward your spine. Keep your lower back and hips still.',
+        },
+        {
+          title: 'Protract tall & hold',
+          instruction:
+            'Exhale and actively push the floor away through your palms, spreading your shoulder blades wide around your ribs so your upper back domes slightly. Hold 2 seconds cleanly before repeating.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Ear–shoulder–hip–heel line stays locked; neck stays neutral looking down.' },
+        { category: 'Grip', cue: 'Spread fingers evenly and keep wrists stacked directly beneath shoulders.' },
+        { category: 'Bracing', cue: 'Abs and glutes stay engaged so the lower back never sags during retraction.' },
+        { category: 'Breathing', cue: 'Inhale gently lowering into retraction; exhale pushing up into protraction.' },
+        { category: 'ROM', cue: 'Small, crisp 2–3 inch glide purely at the shoulder blades with zero elbow bend.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Bending the elbows into a mini push-up',
+          whyItMatters: 'Shifts work to the triceps and chest instead of isolating the serratus anterior.',
+          fix: 'Keep arms completely straight; perform against a wall first to feel pure blade motion.',
+        },
+        {
+          mistake: 'Sagging the hips or arching the lower back',
+          whyItMatters: 'Simulates chest drop using the lumbar spine instead of scapular retraction.',
+          fix: 'Freeze pelvis and ribs solid before moving only between the shoulder blades.',
+        },
+        {
+          mistake: 'Shrugging shoulders up toward the ears',
+          whyItMatters: 'Lets upper traps hijack the movement and builds neck tension.',
+          fix: 'Slide shoulder blades wide and slightly down around the ribs — keep neck long.',
+        },
+      ],
+      safetyNotes: [
+        'Use push-up handles or an elevated bench if flat wrist extension causes discomfort.',
+        'Great as a warm-up before bench presses, push-ups, or overhead work.',
+      ],
+      easierVariant: 'Wall or Incline-Bench Scapular Push-Up (or Kneeling Scapular Push-Up)',
+      harderVariant: 'Full Push-Up Plus (standard push-up finished with a 2s scapular protraction)',
+    },
+    relatedSlugs: ['push-up', 'prone-y-raise', 'plank'],
+    sources: [
+      {
+        title: 'Decker et al. (PubMed) — Serratus Anterior Muscle Activity During Selected Rehabilitation Exercises',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/10569366/',
+      },
+      {
+        title: 'Ekstrom et al. (PubMed) — Surface Electromyographic Analysis of Exercises for the Trapezius and Serratus Anterior Muscles',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/12774999/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
 ];

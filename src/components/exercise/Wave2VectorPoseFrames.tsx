@@ -1,0 +1,414 @@
+import type { ReactNode } from 'react';
+import type { Wave2VectorPoseKey } from '../../types/exercise';
+
+export function renderWave2VectorPose(
+  poseKey: Wave2VectorPoseKey,
+  className: string,
+  arrowDef: ReactNode,
+  m: string,
+): ReactNode | null {
+  switch (poseKey) {
+    /* =================== 25. INCLINE DUMBBELL PRESS =================== */
+    case 'inclpress-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          {/* 30–45° incline bench */}
+          <line x1="72" y1="108" x2="140" y2="152" stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+          <line x1="72" y1="108" x2="140" y2="152" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
+          <line x1="140" y1="152" x2="174" y2="148" stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+          <line x1="140" y1="152" x2="174" y2="148" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
+          <line x1="94" y1="124" x2="94" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="158" y1="152" x2="158" y2="176" stroke="#475569" strokeWidth="3" />
+          {/* Body */}
+          <polyline points="146,140 194,132 208,174" fill="none" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="144" y1="140" x2="90" y2="100" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          <circle cx="78" cy="83" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Vertical dashed guide & extended arm */}
+          <line x1="104" y1="30" x2="104" y2="176" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <line x1="104" y1="106" x2="104" y2="52" stroke="#0f172a" strokeWidth="4.8" strokeLinecap="round" />
+          <rect x="92" y="46" width="24" height="9" rx="2.5" fill="#0f172a" />
+          <line x1="134" y1="54" x2="134" y2="96" stroke="#0d9488" strokeWidth="2.3" markerEnd={m} />
+          <text x="142" y="76" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">lower slow</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">30°–45° bench • feet planted flat</text>
+        </svg>
+      );
+    case 'inclpress-bottom':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="72" y1="108" x2="140" y2="152" stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+          <line x1="72" y1="108" x2="140" y2="152" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
+          <line x1="140" y1="152" x2="174" y2="148" stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+          <line x1="140" y1="152" x2="174" y2="148" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
+          <line x1="94" y1="124" x2="94" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="158" y1="152" x2="158" y2="176" stroke="#475569" strokeWidth="3" />
+          {/* Angle guide for incline bench */}
+          <line x1="68" y1="152" x2="140" y2="152" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <path d="M 110 152 A 30 30 0 0 1 116 136" fill="none" stroke="#7c3aed" strokeWidth="2" />
+          <text x="26" y="146" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">30–45°</text>
+          {/* Body */}
+          <polyline points="146,140 194,132 208,174" fill="none" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="144" y1="140" x2="90" y2="100" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          <circle cx="78" cy="83" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Bent arm at chest depth */}
+          <polyline points="104,106 122,126 124,90" fill="none" stroke="#0f172a" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="112" y="84" width="24" height="9" rx="2.5" fill="#0f172a" />
+          <circle cx="122" cy="126" r="3.5" fill="#7c3aed" />
+          <text x="142" y="88" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">~45° tuck</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">upper chest stretch • pause 1s</text>
+        </svg>
+      );
+    case 'inclpress-press':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="72" y1="108" x2="140" y2="152" stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+          <line x1="72" y1="108" x2="140" y2="152" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
+          <line x1="140" y1="152" x2="174" y2="148" stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+          <line x1="140" y1="152" x2="174" y2="148" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
+          <line x1="94" y1="124" x2="94" y2="176" stroke="#475569" strokeWidth="3" />
+          <line x1="158" y1="152" x2="158" y2="176" stroke="#475569" strokeWidth="3" />
+          <polyline points="146,140 194,132 208,174" fill="none" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="144" y1="140" x2="90" y2="100" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          <circle cx="78" cy="83" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="104" y1="106" x2="106" y2="50" stroke="#0f172a" strokeWidth="4.8" strokeLinecap="round" />
+          <rect x="94" y="44" width="24" height="9" rx="2.5" fill="#0f172a" />
+          <line x1="136" y1="98" x2="136" y2="54" stroke="#0d9488" strokeWidth="2.4" markerEnd={m} />
+          <text x="144" y="76" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">press up</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">exhale • don’t clang weights</text>
+        </svg>
+      );
+
+    /* =================== 26. SCAPULAR PUSH-UP =================== */
+    case 'scappush-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="48" y1="154" x2="218" y2="82" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 4" />
+          <line x1="54" y1="162" x2="118" y2="134" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
+          <line x1="118" y1="134" x2="188" y2="100" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          <line x1="158" y1="114" x2="188" y2="100" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          <line x1="184" y1="104" x2="188" y2="165" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="208" cy="88" r="12" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <circle cx="184" cy="102" r="4.5" fill="#dc2626" />
+          <text x="30" y="72" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">locked elbows</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">high plank • ribs &amp; glutes braced</text>
+        </svg>
+      );
+    case 'scappush-retract':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
+          {/* Neutral shoulder baseline */}
+          <line x1="120" y1="102" x2="200" y2="102" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <line x1="54" y1="162" x2="118" y2="136" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
+          <line x1="118" y1="136" x2="186" y2="114" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          <line x1="158" y1="124" x2="186" y2="114" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          {/* Straight arm remains locked */}
+          <line x1="184" y1="114" x2="188" y2="165" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="208" cy="100" r="12" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="164" y1="62" x2="164" y2="98" stroke="#0d9488" strokeWidth="2.4" markerEnd={m} />
+          <text x="58" y="76" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">sink chest</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">blades pinch • elbows stay locked</text>
+        </svg>
+      );
+    case 'scappush-protract':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="120" y1="102" x2="200" y2="102" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <line x1="54" y1="162" x2="118" y2="134" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
+          <line x1="118" y1="134" x2="156" y2="110" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          {/* Slightly dome/rounded upper back pushing away */}
+          <path d="M 152 112 Q 174 86 190 92" fill="none" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          <line x1="184" y1="94" x2="188" y2="165" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="212" cy="88" r="12" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="164" y1="88" x2="164" y2="50" stroke="#0d9488" strokeWidth="2.4" markerEnd={m} />
+          <text x="64" y="68" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">push away</text>
+          <text x="24" y="192" fontFamily="monospace" fontSize="9" fill="#64748b">blades spread • hold 1–2s</text>
+        </svg>
+      );
+
+    /* =================== 27. DUMBBELL SHRUG =================== */
+    case 'shrug-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="88" y1="82" x2="192" y2="82" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="152" y1="174" x2="148" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="140" y1="122" x2="140" y2="78" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          {/* Upper traps */}
+          <line x1="133" y1="68" x2="112" y2="82" stroke="#dc2626" strokeWidth="6.5" strokeLinecap="round" />
+          <line x1="147" y1="68" x2="168" y2="82" stroke="#dc2626" strokeWidth="6.5" strokeLinecap="round" />
+          <circle cx="140" cy="52" r="11.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Straight arms + dumbbells */}
+          <line x1="112" y1="82" x2="110" y2="132" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <line x1="168" y1="82" x2="170" y2="132" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <rect x="100" y="130" width="20" height="9" rx="2.5" fill="#0f172a" />
+          <rect x="160" y="130" width="20" height="9" rx="2.5" fill="#0f172a" />
+          <line x1="84" y1="100" x2="84" y2="62" stroke="#0d9488" strokeWidth="2.3" markerEnd={m} />
+          <line x1="196" y1="100" x2="196" y2="62" stroke="#0d9488" strokeWidth="2.3" markerEnd={m} />
+          <text x="206" y="84" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">up only</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">tall posture • arms hang straight</text>
+        </svg>
+      );
+    case 'shrug-top':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="88" y1="82" x2="192" y2="82" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="152" y1="174" x2="148" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="140" y1="122" x2="140" y2="74" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          {/* Elevated upper traps */}
+          <line x1="133" y1="60" x2="112" y2="64" stroke="#dc2626" strokeWidth="7.5" strokeLinecap="round" />
+          <line x1="147" y1="60" x2="168" y2="64" stroke="#dc2626" strokeWidth="7.5" strokeLinecap="round" />
+          <circle cx="140" cy="52" r="11.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="112" y1="64" x2="110" y2="114" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <line x1="168" y1="64" x2="170" y2="114" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <rect x="100" y="112" width="20" height="9" rx="2.5" fill="#0f172a" />
+          <rect x="160" y="112" width="20" height="9" rx="2.5" fill="#0f172a" />
+          <circle cx="112" cy="64" r="3.5" fill="#7c3aed" />
+          <circle cx="168" cy="64" r="3.5" fill="#7c3aed" />
+          <text x="182" y="54" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1–2s squeeze</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">shrug straight up • zero rolling</text>
+        </svg>
+      );
+    case 'shrug-lower':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="88" y1="82" x2="192" y2="82" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="152" y1="174" x2="148" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="140" y1="122" x2="140" y2="78" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <line x1="133" y1="68" x2="112" y2="82" stroke="#dc2626" strokeWidth="6.5" strokeLinecap="round" />
+          <line x1="147" y1="68" x2="168" y2="82" stroke="#dc2626" strokeWidth="6.5" strokeLinecap="round" />
+          <circle cx="140" cy="52" r="11.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="112" y1="82" x2="110" y2="132" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <line x1="168" y1="82" x2="170" y2="132" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <rect x="100" y="130" width="20" height="9" rx="2.5" fill="#0f172a" />
+          <rect x="160" y="130" width="20" height="9" rx="2.5" fill="#0f172a" />
+          <line x1="84" y1="62" x2="84" y2="100" stroke="#0d9488" strokeWidth="2.3" strokeDasharray="3 3" markerEnd={m} />
+          <line x1="196" y1="62" x2="196" y2="100" stroke="#0d9488" strokeWidth="2.3" strokeDasharray="3 3" markerEnd={m} />
+          <text x="206" y="84" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">3s lower</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">full trap stretch • no bounce</text>
+        </svg>
+      );
+
+    /* =================== 28. CABLE FACE PULL =================== */
+    case 'facepull-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          {/* Cable stack upright + eye-level pulley */}
+          <line x1="36" y1="28" x2="36" y2="176" stroke="#475569" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="43" cy="68" r="6" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
+          <line x1="49" y1="68" x2="210" y2="68" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* Cable + rope */}
+          <line x1="49" y1="68" x2="118" y2="74" stroke="#64748b" strokeWidth="1.8" />
+          <polyline points="118,66 112,74 118,82" fill="none" stroke="#0f172a" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Standing body staggered stance */}
+          <line x1="158" y1="174" x2="174" y2="118" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="196" y1="174" x2="174" y2="118" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
+          <line x1="174" y1="118" x2="176" y2="74" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          <line x1="175" y1="92" x2="176" y2="74" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          <circle cx="172" cy="54" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Straight extended arm */}
+          <line x1="176" y1="76" x2="118" y2="74" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <line x1="110" y1="42" x2="152" y2="42" stroke="#0d9488" strokeWidth="2.3" markerEnd={m} />
+          <text x="86" y="34" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">to forehead</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">eye-level pulley • arms extended</text>
+        </svg>
+      );
+    case 'facepull-pull':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="36" y1="28" x2="36" y2="176" stroke="#475569" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="43" cy="68" r="6" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
+          <line x1="49" y1="68" x2="152" y2="66" stroke="#64748b" strokeWidth="1.8" />
+          <polyline points="186,52 152,66 184,70" fill="none" stroke="#0f172a" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="158" y1="174" x2="174" y2="118" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="196" y1="174" x2="174" y2="118" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
+          <line x1="174" y1="118" x2="176" y2="74" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          <line x1="175" y1="92" x2="176" y2="74" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          <circle cx="172" cy="54" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* High elbow & external rotation finish */}
+          <polyline points="176,76 212,72 188,50" fill="none" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="212" cy="72" r="4" fill="#7c3aed" />
+          <text x="192" y="42" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">high elbow</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">spread rope • squeeze blades 1s</text>
+        </svg>
+      );
+    case 'facepull-return':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="36" y1="28" x2="36" y2="176" stroke="#475569" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="43" cy="68" r="6" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
+          <line x1="49" y1="68" x2="118" y2="74" stroke="#64748b" strokeWidth="1.8" />
+          <polyline points="118,66 112,74 118,82" fill="none" stroke="#0f172a" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="158" y1="174" x2="174" y2="118" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="196" y1="174" x2="174" y2="118" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
+          <line x1="174" y1="118" x2="176" y2="74" stroke="#0f172a" strokeWidth="8.5" strokeLinecap="round" />
+          <line x1="175" y1="92" x2="176" y2="74" stroke="#dc2626" strokeWidth="9.5" strokeLinecap="round" />
+          <circle cx="172" cy="54" r="11" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="176" y1="76" x2="118" y2="74" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <line x1="154" y1="42" x2="112" y2="42" stroke="#0d9488" strokeWidth="2.3" strokeDasharray="3 3" markerEnd={m} />
+          <text x="90" y="34" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">3s return</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">control stack • torso upright</text>
+        </svg>
+      );
+
+    /* =================== 29. PRONE Y-RAISE (TOP-DOWN VIEW) =================== */
+    case 'yraise-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          {/* Floor mat top-down */}
+          <rect x="36" y="18" width="208" height="156" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
+          {/* Dashed Y guide rays */}
+          <line x1="126" y1="78" x2="72" y2="24" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          <line x1="154" y1="78" x2="208" y2="24" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* Legs */}
+          <line x1="130" y1="126" x2="126" y2="166" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="150" y1="126" x2="154" y2="166" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          {/* Torso + inverted lower-trap triangle */}
+          <rect x="122" y="74" width="36" height="54" rx="10" fill="#0f172a" />
+          <polygon points="126,80 154,80 140,114" fill="#dc2626" />
+          {/* Head face-down */}
+          <circle cx="140" cy="54" r="11.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Y-shape arms */}
+          <line x1="125" y1="78" x2="84" y2="38" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <line x1="155" y1="78" x2="196" y2="38" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <circle cx="82" cy="36" r="3.5" fill="#0f172a" />
+          <circle cx="198" cy="36" r="3.5" fill="#0f172a" />
+          <text x="174" y="88" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">45° Y</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">face down • thumbs pointed up</text>
+        </svg>
+      );
+    case 'yraise-lift':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <rect x="36" y="18" width="208" height="156" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
+          {/* Arm floor shadow lines showing lift */}
+          <line x1="125" y1="84" x2="84" y2="44" stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" />
+          <line x1="155" y1="84" x2="196" y2="44" stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" />
+          <line x1="130" y1="126" x2="126" y2="166" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="150" y1="126" x2="154" y2="166" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <rect x="122" y="74" width="36" height="54" rx="10" fill="#0f172a" />
+          <polygon points="126,80 154,80 140,114" fill="#dc2626" />
+          <circle cx="140" cy="54" r="11.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="125" y1="78" x2="84" y2="36" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <line x1="155" y1="78" x2="196" y2="36" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <circle cx="82" cy="34" r="4" fill="#7c3aed" />
+          <circle cx="198" cy="34" r="4" fill="#7c3aed" />
+          <line x1="66" y1="62" x2="66" y2="34" stroke="#0d9488" strokeWidth="2.2" markerEnd={m} />
+          <line x1="214" y1="62" x2="214" y2="34" stroke="#0d9488" strokeWidth="2.2" markerEnd={m} />
+          <text x="172" y="102" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">2s hold</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">blades down &amp; back • lift arms</text>
+        </svg>
+      );
+    case 'yraise-lower':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <rect x="36" y="18" width="208" height="156" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
+          <line x1="130" y1="126" x2="126" y2="166" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="150" y1="126" x2="154" y2="166" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
+          <rect x="122" y="74" width="36" height="54" rx="10" fill="#0f172a" />
+          <polygon points="126,80 154,80 140,114" fill="#dc2626" />
+          <circle cx="140" cy="54" r="11.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <line x1="125" y1="78" x2="84" y2="38" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <line x1="155" y1="78" x2="196" y2="38" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <circle cx="82" cy="36" r="3.5" fill="#0f172a" />
+          <circle cx="198" cy="36" r="3.5" fill="#0f172a" />
+          <line x1="66" y1="36" x2="66" y2="66" stroke="#0d9488" strokeWidth="2.2" strokeDasharray="3 3" markerEnd={m} />
+          <line x1="214" y1="36" x2="214" y2="66" stroke="#0d9488" strokeWidth="2.2" strokeDasharray="3 3" markerEnd={m} />
+          <text x="172" y="102" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">3s down</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">neck neutral • avoid arching</text>
+        </svg>
+      );
+
+    /* =================== 30. DUMBBELL REAR DELT FLY =================== */
+    case 'reardelt-setup':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          {/* Dashed flat spine guide */}
+          <line x1="116" y1="112" x2="206" y2="60" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* Far hanging arm */}
+          <line x1="184" y1="88" x2="180" y2="144" stroke="#94a3b8" strokeWidth="4.2" strokeLinecap="round" />
+          <rect x="170" y="142" width="18" height="8" rx="2" fill="#94a3b8" />
+          {/* Staggered legs & hinged torso */}
+          <polyline points="126,120 132,148 124,174" fill="none" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="126" y1="120" x2="188" y2="86" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="206" cy="74" r="10.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          {/* Rear delt highlight */}
+          <circle cx="186" cy="86" r="7" fill="#dc2626" />
+          {/* Near hanging arm */}
+          <line x1="188" y1="88" x2="192" y2="148" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <rect x="182" y="146" width="20" height="8" rx="2.5" fill="#0f172a" />
+          <path d="M 168 144 Q 146 122 142 86" fill="none" stroke="#0d9488" strokeWidth="2.2" markerEnd={m} />
+          <text x="58" y="96" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">sweep wide</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">hinged flat back • soft elbows</text>
+        </svg>
+      );
+    case 'reardelt-open':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          {/* Far arm raised wide (drawn behind head) */}
+          <line x1="184" y1="86" x2="238" y2="70" stroke="#94a3b8" strokeWidth="4.2" strokeLinecap="round" />
+          <rect x="230" y="65" width="18" height="8" rx="2" fill="#94a3b8" />
+          {/* Legs & hinged torso */}
+          <polyline points="126,120 132,148 124,174" fill="none" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="126" y1="120" x2="188" y2="86" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="206" cy="74" r="10.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <circle cx="186" cy="86" r="7.5" fill="#dc2626" />
+          {/* Near arm raised wide out to side */}
+          <line x1="186" y1="86" x2="118" y2="72" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+          <rect x="104" y="67" width="20" height="8" rx="2.5" fill="#0f172a" />
+          <circle cx="152" cy="79" r="3.5" fill="#7c3aed" />
+          <text x="104" y="54" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s squeeze</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">lead with elbows • torso still</text>
+        </svg>
+      );
+    case 'reardelt-lower':
+      return (
+        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+          {arrowDef}
+          <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
+          <line x1="184" y1="88" x2="180" y2="144" stroke="#94a3b8" strokeWidth="4.2" strokeLinecap="round" />
+          <rect x="170" y="142" width="18" height="8" rx="2" fill="#94a3b8" />
+          <polyline points="126,120 132,148 124,174" fill="none" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="126" y1="120" x2="188" y2="86" stroke="#0f172a" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="206" cy="74" r="10.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <circle cx="186" cy="86" r="7" fill="#dc2626" />
+          <line x1="188" y1="88" x2="192" y2="148" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+          <rect x="182" y="146" width="20" height="8" rx="2.5" fill="#0f172a" />
+          <path d="M 142 86 Q 146 122 168 144" fill="none" stroke="#0d9488" strokeWidth="2.2" strokeDasharray="3 3" markerEnd={m} />
+          <text x="64" y="96" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">3s lower</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">inhale • avoid swinging hips</text>
+        </svg>
+      );
+  }
+}

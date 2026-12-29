@@ -232,4 +232,122 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-24',
   },
+  {
+    slug: 'dumbbell-rear-delt-fly',
+    name: 'Dumbbell Rear Delt Fly',
+    altNames: ['Bent-Over Reverse Fly', 'Bent-Over Rear Lateral Raise'],
+    category: 'strength',
+    primaryMuscle: 'posterior-deltoid',
+    bodyViews: ['back'],
+    equipment: 'dumbbells',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'Neutral (palms facing each other)',
+    starterPrescription: '3 × 12–15 reps',
+    tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
+    breathing: 'Exhale sweeping dumbbells wide outward; inhale lowering steadily back beneath shoulders.',
+    activations: [
+      { muscleId: 'posterior-deltoid', label: 'Rear Deltoid', role: 'primary', percentEstimate: 54 },
+      { muscleId: 'mid-traps', label: 'Mid Traps', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'rhomboids-mid-back', label: 'Rhomboids & Mid Back', role: 'secondary', percentEstimate: 12 },
+      { muscleId: 'infraspinatus', label: 'Infraspinatus', role: 'secondary', percentEstimate: 8 },
+      { muscleId: 'lower-back', label: 'Lower Back (Hinge Brace)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'reardelt-1',
+        phaseLabel: '1. Hinge Setup',
+        cueCaption: 'Hip-hinge flat back ~45–60°, knees soft, dumbbells hanging beneath shoulders with soft elbows.',
+        svgComponentKey: 'reardelt-setup',
+      },
+      {
+        id: 'reardelt-2',
+        phaseLabel: '2. Sweep Wide',
+        cueCaption: 'Sweep both arms wide out to the sides leading with elbows until level with torso; pause 1s.',
+        svgComponentKey: 'reardelt-open',
+      },
+      {
+        id: 'reardelt-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Lower over 3 seconds under control without bobbing hips or swinging torso upward.',
+        svgComponentKey: 'reardelt-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/dumbbell-rear-delt-fly.webp',
+      alt: 'Medical-textbook style anatomical illustration of the bent-over dumbbell rear delt fly highlighting primary posterior deltoids in red, secondary mid traps, rhomboids, and infraspinatus in orange, and stabilizing lower back in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Rear-3/4 bent-over view • peak horizontal abduction',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A hip-hinged single-joint horizontal abduction lift isolating the posterior (rear) deltoids to balance pressing volume and stabilize the back of the shoulder.',
+      steps: [
+        {
+          title: 'Set a stable hip-hinge base',
+          instruction:
+            'Stand feet hip-to-shoulder width apart holding light dumbbells. Push your hips backward with soft knees and a flat braced spine until your torso rests roughly 45–60° forward (or closer to parallel if comfortable).',
+        },
+        {
+          title: 'Hang arms cleanly with soft elbows',
+          instruction:
+            'Allow the dumbbells to hang straight beneath your shoulders with palms facing each other (neutral grip) and a fixed ~15–20° bend at the elbows. Gaze down slightly to keep your neck neutral.',
+        },
+        {
+          title: 'Sweep wide leading with elbows',
+          instruction:
+            'Exhale and open both arms out to the sides in a wide arc until your upper arms reach roughly shoulder height — imagine pushing the dumbbells far out toward the walls rather than rowing them close.',
+        },
+        {
+          title: 'Pause & lower quietly',
+          instruction:
+            'Pause for 1 second feeling the backs of the shoulders contract without jerking your chest upright. Inhale and lower over 3 seconds back underneath your shoulders.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Torso angle and flat neutral spine stay frozen from first rep to last.' },
+        { category: 'Grip', cue: 'Neutral grip with thumbs neutral/slightly out; wrists stay straight.' },
+        { category: 'Bracing', cue: 'Abs braced and glutes loaded back through midfoot to protect the lower back.' },
+        { category: 'Breathing', cue: 'Exhale sweeping outward; inhale slowly on the 3-second return.' },
+        { category: 'ROM', cue: 'Stop upper arms level with torso/shoulders — avoid swinging high behind the back.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Using too much weight and heaving the torso',
+          whyItMatters: 'Lower back and traps absorb the rep instead of the small rear delts.',
+          fix: 'Grab light dumbbells you can pause quietly at the top with zero hip bounce.',
+        },
+        {
+          mistake: 'Bending elbows deeply into a bent-over row',
+          whyItMatters: 'Shortens the lever and shifts work heavily onto mid-back and lats.',
+          fix: 'Lock a gentle ~15–20° elbow bend and sweep the hands far out wide.',
+        },
+        {
+          mistake: 'Rounding the lower back while hinging',
+          whyItMatters: 'Loads the lumbar spine passively during the entire set.',
+          fix: 'Re-hinge with chest proud — or switch to a chest-supported incline bench variation.',
+        },
+      ],
+      safetyNotes: [
+        'Use very light weights (often 5–15 lb is plenty) — rear deltoids respond best to strict tempo and higher reps.',
+        'Switch to seated or chest-supported on a 30–45° incline bench if standing hinges fatigue your lower back early.',
+      ],
+      easierVariant: 'Chest-Supported Incline-Bench Reverse Fly or Seated Reverse Fly',
+      harderVariant: '2-Second Peak Hold or 3-Second Eccentric Tempo Reverse Fly',
+    },
+    relatedSlugs: ['cable-face-pull', 'dumbbell-lateral-raise', 'one-arm-dumbbell-row'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Reverse Dumbbell Fly (Bent-Over Lateral Raise)',
+        url: 'https://weighttraining.guide/exercises/bent-over-lateral-raise/',
+      },
+      {
+        title: 'Healthline — 6 of the Best Rear Delt Exercises (Standing Bent-Over Lateral Raise)',
+        url: 'https://www.healthline.com/health/fitness-exercise/rear-delt-exercises',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
 ];

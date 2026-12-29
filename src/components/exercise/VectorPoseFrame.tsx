@@ -1,4 +1,5 @@
 import type { VectorPoseKey } from '../../types/exercise';
+import { renderWave2VectorPose } from './Wave2VectorPoseFrames';
 
 interface VectorPoseFrameProps {
   poseKey: VectorPoseKey;
@@ -1244,5 +1245,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
           <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">don’t slam stack at bottom</text>
         </svg>
       );
+    default:
+      return renderWave2VectorPose(poseKey, className, arrowDef, m);
   }
 }

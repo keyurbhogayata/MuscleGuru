@@ -71,10 +71,13 @@ for (const { file, ex } of exerciseRecords) {
   uniqueSlugs.add(ex.slug);
 }
 
-const poseFrameSrc = fs.readFileSync(
-  path.join(root, 'src', 'components', 'exercise', 'VectorPoseFrame.tsx'),
-  'utf8',
-);
+const poseFrameSrc = [
+  fs.readFileSync(path.join(root, 'src', 'components', 'exercise', 'VectorPoseFrame.tsx'), 'utf8'),
+  fs.readFileSync(
+    path.join(root, 'src', 'components', 'exercise', 'Wave2VectorPoseFrames.tsx'),
+    'utf8',
+  ),
+].join('\n');
 
 let readyPlates = 0;
 let pendingPlates = 0;

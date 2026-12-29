@@ -463,4 +463,357 @@ export const BACK_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-24',
   },
+  {
+    slug: 'dumbbell-shrug',
+    name: 'Dumbbell Shrug',
+    altNames: ['Standing Dumbbell Shrug', 'Trap Shrug'],
+    category: 'strength',
+    primaryMuscle: 'upper-traps',
+    bodyViews: ['front', 'back'],
+    equipment: 'dumbbells',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'Neutral (palms facing thighs), arms straight',
+    starterPrescription: '3 × 10–15 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 2 },
+    breathing: 'Exhale elevating shoulders straight up; inhale lowering into a full bottom stretch.',
+    activations: [
+      { muscleId: 'upper-traps', label: 'Upper Traps', role: 'primary', percentEstimate: 68 },
+      { muscleId: 'mid-traps', label: 'Mid Traps', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'brachioradialis', label: 'Brachioradialis (Hold)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'shrug-1',
+        phaseLabel: '1. Setup',
+        cueCaption: 'Tall stance, eyes forward, dumbbells hanging straight at sides with full bottom trap stretch.',
+        svgComponentKey: 'shrug-setup',
+      },
+      {
+        id: 'shrug-2',
+        phaseLabel: '2. Straight Elevation',
+        cueCaption: 'Shrug shoulders strictly straight up toward ears and hold 1–2s — never roll in circles.',
+        svgComponentKey: 'shrug-top',
+      },
+      {
+        id: 'shrug-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Lower steadily over 3 seconds back to a relaxed bottom stretch without bouncing.',
+        svgComponentKey: 'shrug-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/dumbbell-shrug.webp',
+      alt: 'Medical-textbook style anatomical illustration of standing dumbbell shrugs highlighting primary upper trapezius in red, secondary mid traps in orange, and stabilizing forearm flexors in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 standing view • peak elevation',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A straightforward vertical scapular-elevation lift isolating the upper trapezius with free dumbbells hanging cleanly along the body line.',
+      steps: [
+        {
+          title: 'Stand tall with dumbbells at sides',
+          instruction:
+            'Hold a dumbbell in each hand using a neutral grip (palms facing your thighs). Stand feet hip-to-shoulder width apart with knees softly unlocked, chest tall, and gaze straight ahead.',
+        },
+        {
+          title: 'Keep arms completely straight',
+          instruction:
+            'Treat your arms as passive hooks hanging beneath your shoulders. Let the dumbbells pull your shoulder blades gently downward into a quiet bottom stretch before initiating the lift.',
+        },
+        {
+          title: 'Elevate straight up toward ears',
+          instruction:
+            'Exhale and draw both shoulders directly upward along a vertical line toward your ears (avoid rolling them forward or backward). Pause cleanly at peak elevation for 1–2 seconds.',
+        },
+        {
+          title: 'Lower slowly under tension',
+          instruction:
+            'Inhale and lower the shoulders back down steadily over 3 seconds until fully stretched at the bottom, avoiding any hip heave or bounce into the next repetition.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Head stays tall and neutral looking forward — avoid jutting the chin forward.' },
+        { category: 'Grip', cue: 'Neutral grip centered on handles; wrists remain straight without curling.' },
+        { category: 'Stance', cue: 'Feet flat hip-width apart with glutes and abs lightly braced.' },
+        { category: 'Breathing', cue: 'Exhale rising cleanly; inhale during the controlled 3-second descent.' },
+        { category: 'ROM', cue: 'Purely vertical up-and-down path with a 1–2s top hold and full bottom stretch.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Rolling shoulders in large forward/backward circles',
+          whyItMatters: 'Adds grinding shear to the shoulder joint without extra useful trap tension.',
+          fix: 'Move strictly straight up toward the ears and straight back down.',
+        },
+        {
+          mistake: 'Bending the elbows to yank heavy weights',
+          whyItMatters: 'Shifts work onto the biceps/forearms and shortens upper-trap travel.',
+          fix: 'Drop the weight slightly and keep elbows softly locked straight.',
+        },
+        {
+          mistake: 'Using knee bounce and rapid short reps',
+          whyItMatters: 'Momentum replaces slow eccentric trap loading.',
+          fix: 'Pause 1 full second dead-still at the bottom and 2 seconds at the top.',
+        },
+      ],
+      safetyNotes: [
+        'Use lifting straps only if your grip tires significantly earlier than your upper traps on heavier sets.',
+        'Avoid craning your neck downward to touch shoulders — lift the shoulders up, keep the head still.',
+      ],
+      easierVariant: 'Lighter Dumbbell Shrug with 2-second top holds',
+      harderVariant: '3-Second Pause Overhead-Wait or Slightly Leaned-Forward Dumbbell Shrug',
+    },
+    relatedSlugs: ['cable-face-pull', 'one-arm-dumbbell-row', 'dead-hang'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Standing Shrug',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/75/standing-shrug/',
+      },
+      {
+        title: 'WeightTraining.Guide — Dumbbell Shrug Instructions',
+        url: 'https://weighttraining.guide/exercises/dumbbell-shrug/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'cable-face-pull',
+    name: 'Cable Face Pull',
+    altNames: ['Rope Face Pull', 'Cable High Pull with Rope'],
+    category: 'strength',
+    primaryMuscle: 'mid-traps',
+    bodyViews: ['back'],
+    equipment: 'cable',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'Neutral/thumbs-back grip on rope attachment',
+    starterPrescription: '3 × 12–20 reps',
+    tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
+    breathing: 'Exhale pulling the rope apart toward forehead; inhale controlling straight back out.',
+    activations: [
+      { muscleId: 'mid-traps', label: 'Mid Traps', role: 'primary', percentEstimate: 38 },
+      { muscleId: 'posterior-deltoid', label: 'Rear Deltoid', role: 'secondary', percentEstimate: 28 },
+      { muscleId: 'infraspinatus', label: 'Infraspinatus (External Rotator)', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'rhomboids-mid-back', label: 'Rhomboids & Mid Back', role: 'secondary', percentEstimate: 10 },
+      { muscleId: 'lower-traps', label: 'Lower Traps (Stabilize)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'facepull-1',
+        phaseLabel: '1. Setup',
+        cueCaption: 'Rope pulley at eye height, staggered stance, arms extended straight forward holding tension.',
+        svgComponentKey: 'facepull-setup',
+      },
+      {
+        id: 'facepull-2',
+        phaseLabel: '2. Pull & Rotate',
+        cueCaption: 'Pull rope apart toward forehead with high elbows and thumbs rotating back beside ears.',
+        svgComponentKey: 'facepull-pull',
+      },
+      {
+        id: 'facepull-3',
+        phaseLabel: '3. Control Return',
+        cueCaption: 'Hold squeeze 1s, then extend arms smoothly over 3s without swinging the torso forward.',
+        svgComponentKey: 'facepull-return',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/cable-face-pull.webp',
+      alt: 'Medical-textbook style anatomical illustration of the cable rope face pull showing primary mid traps in red, secondary rear deltoids, infraspinatus, and rhomboids in orange, and stabilizing lower traps in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Rear-3/4 standing view • peak external rotation',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A shoulder-health and postural pulling staple using a cable rope at eye height to train mid-traps, rear deltoids, and external rotators simultaneously.',
+      steps: [
+        {
+          title: 'Set rope pulley near eye level',
+          instruction:
+            'Attach a double-ended rope to a cable pulley roughly aligned with your eyes or upper chest. Grasp the ends with thumbs pointing back toward yourself (or neutral overhand) and step back until the cable pulls taut.',
+        },
+        {
+          title: 'Anchor an upright staggered stance',
+          instruction:
+            'Place one foot slightly ahead of the other with knees softly unlocked and ribs stacked down over hips. Avoid leaning way backward to counterbalance heavy weight.',
+        },
+        {
+          title: 'Pull apart toward forehead with high elbows',
+          instruction:
+            'Exhale and draw the rope directly toward your forehead or eyes while spreading both handles apart. Lead smoothly with your elbows near shoulder height and rotate your forearms backward so thumbs finish behind your ears.',
+        },
+        {
+          title: 'Pause & extend cleanly',
+          instruction:
+            'Squeeze between your shoulder blades for 1 full second without jutting your chin forward. Inhale and return the rope steadily over 3 seconds until arms straighten again with continuous cable tension.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Head stays neutral — bring the rope to your face, never your chin forward to the rope.' },
+        { category: 'Grip', cue: 'Thumbs oriented back/neutral so external rotation feels natural at the finish.' },
+        { category: 'Stance', cue: 'Split stance resists forward pull without leaning way back.' },
+        { category: 'Bracing', cue: 'Ribcage stays quiet and down — avoid arching the lower back on peak pull.' },
+        { category: 'ROM', cue: 'Full straight-arm reach forward; hands finish beside ears in a double-biceps pose.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Loading too heavy and rocking backward',
+          whyItMatters: 'Recruits lower back and bodyweight instead of mid traps and rotator cuff.',
+          fix: 'Select a light pin weight you can pause cleanly for 1 full second beside your ears.',
+        },
+        {
+          mistake: 'Dropping elbows below ribs',
+          whyItMatters: 'Turns the face pull into a low row and skips shoulder external rotation.',
+          fix: 'Keep upper arms near parallel with the floor and pull thumbs back.',
+        },
+        {
+          mistake: 'Poking the head forward to meet the rope',
+          whyItMatters: 'Reinforces forward-head posture and strains the neck.',
+          fix: 'Keep ears stacked directly over shoulders throughout the entire pull.',
+        },
+      ],
+      safetyNotes: [
+        'Use light weight and higher controlled reps (12–20) — face pulls reward precision over ego load.',
+        'If wrists feel awkward twisting inward, try using two individual cable D-handles or a longer double rope.',
+      ],
+      easierVariant: 'Light Resistance-Band Face Pull at eye height',
+      harderVariant: 'Tall-Kneeling Cable Face Pull (removes leg brace, increases core demand)',
+    },
+    relatedSlugs: ['dumbbell-rear-delt-fly', 'prone-y-raise', 'one-arm-dumbbell-row'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Cable Face Pull Guide',
+        url: 'https://weighttraining.guide/exercises/cable-face-pull/',
+      },
+      {
+        title: 'Healthline — 6 of the Best Rear Delt Exercises (Cable High Pull with Ropes)',
+        url: 'https://www.healthline.com/health/fitness-exercise/rear-delt-exercises',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
+  {
+    slug: 'prone-y-raise',
+    name: 'Prone Y-Raise',
+    altNames: ['Floor Y-Raise', 'Prone Scapular Y', 'I-Y-T Y-Raise'],
+    category: 'strength',
+    primaryMuscle: 'lower-traps',
+    bodyViews: ['back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'No weight, thumbs pointed up toward ceiling',
+    starterPrescription: '3 × 10–12 slow holds',
+    tempo: { eccentric: 3, bottomPause: 0, concentric: 2, topPause: 2 },
+    breathing: 'Exhale gently lifting arms into the Y; inhale lowering smoothly to the mat.',
+    activations: [
+      { muscleId: 'lower-traps', label: 'Lower Traps', role: 'primary', percentEstimate: 48 },
+      { muscleId: 'mid-traps', label: 'Mid Traps', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'posterior-deltoid', label: 'Rear Deltoid', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'infraspinatus', label: 'Infraspinatus (Stabilize)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'lower-back', label: 'Lower Back (Erectors)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'yraise-1',
+        phaseLabel: '1. Setup (Top-Down)',
+        cueCaption: 'Lie face down, forehead neutral on towel, arms extended at ~45° overhead forming a Y, thumbs up.',
+        svgComponentKey: 'yraise-setup',
+      },
+      {
+        id: 'yraise-2',
+        phaseLabel: '2. Lift & Hold',
+        cueCaption: 'Slide shoulder blades down & back, lift arms off mat with thumbs up; hold 2s quietly.',
+        svgComponentKey: 'yraise-lift',
+      },
+      {
+        id: 'yraise-3',
+        phaseLabel: '3. Slow Lower',
+        cueCaption: 'Lower steadily over 3s to floor without arching the lower back or shrugging neck.',
+        svgComponentKey: 'yraise-lower',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/prone-y-raise.webp',
+      alt: 'Medical-textbook style anatomical illustration of the prone Y-raise highlighting primary lower trapezius in red, secondary mid traps and rear deltoid in orange, and stabilizing infraspinatus and erectors in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Elevated rear top-down view • 2s lift hold',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A precise, zero-equipment floor drill isolating the ascending (lower) trapezius fibers to improve overhead scapular mechanics and desk-posture balance.',
+      steps: [
+        {
+          title: 'Lie face down in a neutral line',
+          instruction:
+            'Lie prone on a mat with legs straight and forehead resting gently on a folded towel (or hovering 1 inch above the mat) so your neck stays long and aligned with your spine.',
+        },
+        {
+          title: 'Set the ~45° Y-angle with thumbs up',
+          instruction:
+            'Extend both arms overhead at roughly 45° from your torso midline so your body forms a clear "Y" shape. Rotate hands so thumbs point straight upward toward the ceiling.',
+        },
+        {
+          title: 'Depress blades & lift arms softly',
+          instruction:
+            'Gently brace your abs and squeeze glutes lightly to keep your pelvis anchored. Exhale, draw shoulder blades down away from your ears, and lift straight arms a few inches off the floor strictly from the upper back.',
+        },
+        {
+          title: 'Hold 2 seconds & lower quietly',
+          instruction:
+            'Hold cleanly at peak height for 2 seconds feeling the lower-mid back work — never heave your chest upward. Inhale and lower over 3 seconds back to the mat.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Arms hold a true 45° Y angle (not straight overhead "I" or wide "T").' },
+        { category: 'Grip', cue: 'Thumbs point toward the ceiling to promote healthy external shoulder rotation.' },
+        { category: 'Bracing', cue: 'Core gently braced against the floor so the lower back never hyperextends.' },
+        { category: 'Breathing', cue: 'Exhale calmly lifting off the floor; breathe steady during the 2-second hold.' },
+        { category: 'ROM', cue: 'Even 2–6 inches of clean scapular lift is plenty — quality beats height.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Shrugging shoulders up toward the ears',
+          whyItMatters: 'Lets overactive upper traps hijack the lower-trap activation drill.',
+          fix: 'Cue sliding shoulder blades down toward your back pockets before lifting hands.',
+        },
+        {
+          mistake: 'Arching the lower back to heave arms higher',
+          whyItMatters: 'Turns the Y-raise into a lumbar extension instead of scapular isolation.',
+          fix: 'Keep ribs pressed gently into the mat and prioritize a 2s squeeze at low height.',
+        },
+        {
+          mistake: 'Drifting hands wide into a T shape',
+          whyItMatters: 'Shifts primary load away from the ascending lower-trap fibers.',
+          fix: 'Keep arms angled diagonally forward at ~10 o’clock and 2 o’clock.',
+        },
+      ],
+      safetyNotes: [
+        'Start strictly with bodyweight — even 2–3 lb plates or dumbbells can quickly overload upper traps.',
+        'Stop immediately if sharp top-of-shoulder pinching appears; narrow or slightly bend elbows slightly and lower lift height.',
+      ],
+      easierVariant: 'Single-Arm Prone Y-Raise or Forehead-Supported Isometric Hover',
+      harderVariant: 'Incline-Bench Prone Y-Raise holding 1–3 lb light plates',
+    },
+    relatedSlugs: ['cable-face-pull', 'scapular-push-up', 'bird-dog'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Prone Scapular Stabilization Series (I-Y-T-W-O)',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/249/prone-scapular-shoulder-stabilization-series-i-y-t-w-o-formation/',
+      },
+      {
+        title: 'Ekstrom et al. (PubMed) — Surface Electromyographic Analysis of Exercises for the Trapezius and Serratus Anterior Muscles',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/12774999/',
+      },
+    ],
+    reviewedAt: '2026-12-29',
+  },
 ];

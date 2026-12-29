@@ -149,6 +149,26 @@ export interface MuscleActivation {
   percentEstimate: number; // Illustrative learning guide; sums to 100
 }
 
+export type Wave2VectorPoseKey =
+  | 'inclpress-setup'
+  | 'inclpress-bottom'
+  | 'inclpress-press'
+  | 'scappush-setup'
+  | 'scappush-retract'
+  | 'scappush-protract'
+  | 'shrug-setup'
+  | 'shrug-top'
+  | 'shrug-lower'
+  | 'facepull-setup'
+  | 'facepull-pull'
+  | 'facepull-return'
+  | 'yraise-setup'
+  | 'yraise-lift'
+  | 'yraise-lower'
+  | 'reardelt-setup'
+  | 'reardelt-open'
+  | 'reardelt-lower';
+
 export type VectorPoseKey =
   | 'pushup-setup'
   | 'pushup-bottom'
@@ -221,7 +241,8 @@ export type VectorPoseKey =
   | 'rdl-stand'
   | 'legcurl-setup'
   | 'legcurl-curl'
-  | 'legcurl-lower';
+  | 'legcurl-lower'
+  | Wave2VectorPoseKey;
 
 export interface VectorFrameSpec {
   id: string;
