@@ -9,6 +9,7 @@ import {
   validateMuscleTree,
 } from '../src/lib/muscleTree.ts';
 import { MUSCLES } from '../src/data/muscles.ts';
+import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
 
 const SAMPLE_TREE = [
   { id: 'upper-back-lats', views: ['back'] as const, mapLayer: 'standard' as const },
@@ -319,5 +320,12 @@ describe('validateBodyMapLayer', () => {
     assert.ok(errors.some((e) => e.includes('no shapes')));
     assert.ok(errors.some((e) => e.includes('unexpectedly renders "chest"')));
     assert.ok(errors.some((e) => e.includes('missing expected region for "traps"')));
+  });
+});
+
+describe('STANDARD_BODY_MAP spec', () => {
+  it('covers all 12 standard muscles on their declared views using the unified viewBox', () => {
+    assert.equal(STANDARD_BODY_MAP.viewBox, '0 0 340 600');
+    assert.deepEqual(validateBodyMapLayer(STANDARD_BODY_MAP, MUSCLES), []);
   });
 });
