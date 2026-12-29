@@ -10,28 +10,54 @@ import type { Difficulty, Equipment, MuscleId, MuscleRole } from '../types/exerc
 
 export function MuscleDetailPage() {
   const { muscleId } = useParams<{ muscleId: string }>();
-  const [searchParams] = useSearchParams();
-  const initialEq = (searchParams.get('eq') as Equipment | null) ?? 'all';
-  const [equipmentFilter, setEquipmentFilter] = useState<'all' | Equipment>(
-    EQUIPMENT_OPTIONS.some((o) => o.id === initialEq) ? initialEq : 'all',
-  );
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawEq = searchParams.get('eq');
+  const equipmentFilter: 'all' | Equipment = EQUIPMENT_OPTIONS.some((o) => o.id === rawEq)
+    ? (rawEq as 'all' | Equipment)
+    : 'all';
   const [difficultyFilter, setDifficultyFilter] = useState<'all' | Difficulty>('all');
+  const [prevMuscleId, setPrevMuscleId] = useState(muscleId);
+
+  if (prevMuscleId !== muscleId) {
+    setPrevMuscleId(muscleId);
+    if (difficultyFilter !== 'all') {
+      setDifficultyFilter('all');
+    }
+  }
+
+  const setEquipmentFilter = (next: 'all' | Equipment) => {
+    setSearchParams(
+      (prev) => {
+        const nextParams = new URLSearchParams(prev);
+        if (next === 'all') {
+          nextParams.delete('eq');
+        } else {
+          nextParams.set('eq', next);
+        }
+        return nextParams;
+      },
+      { replace: true },
+    );
+  };
+
+  const backToMapTo =
+    searchParams.get('layer') === 'intermediate' ? '/?layer=intermediate' : '/';
 
   const muscle = muscleId ? MUSCLE_MAP[muscleId as MuscleId] : undefined;
   const miniLayer =
     !muscle || muscleAppearsOnLayer(muscle, 'standard') ? 'standard' : 'intermediate';
-  const { spec: miniLayerSpec } = useBodyMapLayer(miniLayer);
+  const { spec: miniLayerSpec, isLoading: miniLoading } = useBodyMapLayer(miniLayer);
 
   const miniRoleMap = useMemo(
     () =>
       muscle
         ? (resolveRoleMapForLayer(
             [{ muscleId: muscle.id, role: 'primary' }],
-            miniLayer,
+            miniLayerSpec.layer,
             MUSCLES,
           ) as Partial<Record<MuscleId, MuscleRole>>)
         : {},
-    [muscle, miniLayer],
+    [muscle, miniLayerSpec.layer],
   );
 
   const allMatches = useMemo(
@@ -55,7 +81,7 @@ export function MuscleDetailPage() {
           <p className="text-sm text-ink-muted mb-4">
             Head back to the muscle map to pick a muscle group.
           </p>
-          <Link to="/" className="inline-block px-4 py-2 rounded-md bg-ink text-white text-sm font-semibold">
+          <Link to={backToMapTo} className="inline-block px-4 py-2 rounded-md bg-ink text-white text-sm font-semibold">
             ← Back to Muscle Map
           </Link>
         </div>
@@ -69,7 +95,7 @@ export function MuscleDetailPage() {
   return (
     <div className="max-w-[1160px] mx-auto px-3 sm:px-5 pt-5 pb-14">
       <div className="flex items-center gap-2 font-mono text-xs text-ink-subtle mb-3.5 flex-wrap">
-        <Link to="/" className="hover:text-ink hover:underline">
+        <Link to={backToMapTo} className="hover:text-ink hover:underline">
           ← Muscle Map
         </Link>
         {ancestors.map((anc) => (
@@ -91,6 +117,7 @@ export function MuscleDetailPage() {
               key={view}
               view={view}
               layerSpec={miniLayerSpec}
+              isTransitioning={miniLoading}
               roleMap={miniRoleMap}
               className="h-full w-auto"
             />
@@ -206,7 +233,9 @@ export function MuscleDetailPage() {
                   ? `Check Also Trains below for ${matches.secondary.length} exercise${matches.secondary.length === 1 ? '' : 's'} that work ${muscle.name} as a secondary mover or stabilizer.`
                   : `Try clearing filters to see ${allMatches.secondary.length} Also Trains match${allMatches.secondary.length === 1 ? '' : 'es'} for ${muscle.name}.`
                 : `No exercises in the ${EXERCISES.length}-guide library target ${muscle.name} yet.`
-              : 'Try clearing filters to view the live primary exercise guides for this muscle group.'}
+              : matches.secondary.length > 0
+                ? `Try clearing filters to view the live primary exercise guides for this muscle group, or check Also Trains below (${matches.secondary.length} match${matches.secondary.length === 1 ? '' : 'es'}).`
+                : 'Try clearing filters to view the live primary exercise guides for this muscle group.'}
           </p>
           <div className="flex items-center justify-center gap-2.5 flex-wrap">
             {(equipmentFilter !== 'all' || difficultyFilter !== 'all') && (

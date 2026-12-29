@@ -32,17 +32,31 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   const { muscleItems, exerciseItems, allItems } = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const muscles: SearchItem[] = MUSCLES.filter((m) => {
-      if (!q) return true;
-      const parent = m.parentMuscleId ? MUSCLE_MAP[m.parentMuscleId] : undefined;
-      return (
-        m.name.toLowerCase().includes(q) ||
-        m.latinName.toLowerCase().includes(q) ||
-        (parent?.name.toLowerCase().includes(q) ?? false)
-      );
-    })
-      .slice(0, q ? 6 : 4)
-      .map((m) => {
+    const matchedMuscles = q
+      ? MUSCLES.flatMap((m) => {
+          const nameLower = m.name.toLowerCase();
+          const latinLower = m.latinName.toLowerCase();
+          const parent = m.parentMuscleId ? MUSCLE_MAP[m.parentMuscleId] : undefined;
+          const parentLower = parent?.name.toLowerCase() ?? '';
+          let score = -1;
+          if (nameLower === q) score = 0;
+          else if (nameLower.startsWith(q)) score = 1;
+          else if (nameLower.includes(q)) score = 2;
+          else if (parentLower.includes(q)) score = 3;
+          else if (latinLower.includes(q)) score = 4;
+          return score >= 0 ? [{ muscle: m, score }] : [];
+        }).sort((a, b) => {
+          if (a.score !== b.score) return a.score - b.score;
+          const layerRankA = a.muscle.mapLayer === 'standard' ? 0 : 1;
+          const layerRankB = b.muscle.mapLayer === 'standard' ? 0 : 1;
+          if (layerRankA !== layerRankB) return layerRankA - layerRankB;
+          return a.muscle.name.localeCompare(b.muscle.name);
+        })
+      : MUSCLES.map((m) => ({ muscle: m, score: 0 }));
+
+    const muscles: SearchItem[] = matchedMuscles
+      .slice(0, q ? 8 : 4)
+      .map(({ muscle: m }) => {
         const matches = getMuscleExerciseMatches(m.id, 'all');
         const primaryCount = matches.primary.length;
         const secondaryCount = matches.secondary.length;

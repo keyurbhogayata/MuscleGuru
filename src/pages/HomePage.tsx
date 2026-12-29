@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BodyMapSvg } from '../components/body-map/BodyMapSvg';
 import { EQUIPMENT_OPTIONS, MAP_LAYER_OPTIONS, MUSCLE_MAP, MUSCLES } from '../data/muscles';
@@ -27,7 +27,10 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
   const navigate = useNavigate();
 
   const totalShown = countExercisesForMuscle('all', equipment);
-  const visibleMuscles = MUSCLES.filter((m) => muscleAppearsOnLayer(m, mapLayer));
+  const visibleMuscles = useMemo(
+    () => MUSCLES.filter((m) => muscleAppearsOnLayer(m, mapLayer)),
+    [mapLayer],
+  );
   const previewMuscle = hoveredMuscle ? MUSCLE_MAP[hoveredMuscle] : null;
   const previewMatches = previewMuscle
     ? getMuscleExerciseMatches(previewMuscle.id, equipment)
@@ -50,8 +53,11 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
 
   const openMuscle = (muscleId: MuscleId) => {
     setTooltipPos(null);
-    const params = equipment !== 'all' ? `?eq=${equipment}` : '';
-    navigate(`/muscles/${muscleId}${params}`);
+    const params = new URLSearchParams();
+    if (equipment !== 'all') params.set('eq', equipment);
+    if (mapLayer !== 'standard') params.set('layer', mapLayer);
+    const qs = params.toString();
+    navigate(`/muscles/${muscleId}${qs ? `?${qs}` : ''}`);
   };
 
   return (
@@ -90,7 +96,6 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           className="inline-flex p-[3px] bg-surface-muted border border-line-strong rounded-full gap-0.5 shrink-0"
           role="tablist"
           aria-label="Map detail level"
-          title="Map detail level"
         >
           {MAP_LAYER_OPTIONS.map((opt) => {
             const active = mapLayer === opt.id;
@@ -264,7 +269,8 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             role="status"
             className="self-center font-mono text-[10px] text-amber-800 bg-amber-50/80 border border-dashed border-amber-400/70 rounded px-2.5 py-0.5"
           >
-            Could not load requested map layer — showing Basic map.
+            Could not load requested map layer — showing{' '}
+            {layerSpec.layer === 'standard' ? 'Basic' : 'Intermediate'} map.
           </p>
         )}
 
