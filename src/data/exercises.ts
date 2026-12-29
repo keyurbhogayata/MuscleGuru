@@ -1,4 +1,6 @@
-import type { Equipment, Exercise, MuscleId } from '../types/exercise';
+import type { Difficulty, Equipment, Exercise, MuscleId } from '../types/exercise';
+import { getExercisesForMuscle, type MuscleExerciseMatches } from '../lib/muscleTree';
+import { MUSCLES } from './muscles';
 import { CHEST_EXERCISES } from './exercises/chest';
 import { BACK_EXERCISES } from './exercises/back';
 import { SHOULDERS_EXERCISES } from './exercises/shoulders';
@@ -21,10 +23,24 @@ export function getExerciseBySlug(slug: string): Exercise | undefined {
   return EXERCISES.find((ex) => ex.slug === slug);
 }
 
+export function getMuscleExerciseMatches(
+  muscleId: MuscleId,
+  equipment: 'all' | Equipment = 'all',
+  difficulty: 'all' | Difficulty = 'all',
+): MuscleExerciseMatches<Exercise> {
+  return getExercisesForMuscle(muscleId, EXERCISES, MUSCLES, { equipment, difficulty });
+}
+
 export function countExercisesForMuscle(muscleId: MuscleId | 'all', equipment: 'all' | Equipment): number {
-  return EXERCISES.filter(
-    (ex) =>
-      (muscleId === 'all' || ex.primaryMuscle === muscleId) &&
-      (equipment === 'all' || ex.equipment === equipment),
-  ).length;
+  if (muscleId === 'all') {
+    return EXERCISES.filter((ex) => equipment === 'all' || ex.equipment === equipment).length;
+  }
+  return getMuscleExerciseMatches(muscleId, equipment).primary.length;
+}
+
+export function countSecondaryExercisesForMuscle(
+  muscleId: MuscleId,
+  equipment: 'all' | Equipment = 'all',
+): number {
+  return getMuscleExerciseMatches(muscleId, equipment).secondary.length;
 }
