@@ -22,7 +22,7 @@ export function ActivationBarChart({ activations }: ActivationBarChartProps) {
 
       <div className="flex flex-col gap-2.5">
         {activations.map((item) => (
-          <div key={item.label}>
+          <div key={item.muscleId}>
             <div className="flex items-baseline justify-between gap-2 text-[13px] mb-1">
               <span>
                 <strong className="text-ink">{item.label}</strong>{' '}

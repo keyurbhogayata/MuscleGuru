@@ -9,11 +9,12 @@ interface ExerciseCardProps {
 
 export function ExerciseCard({ exercise }: ExerciseCardProps) {
   const primary = MUSCLE_MAP[exercise.primaryMuscle];
-  const secondary = exercise.activations
+  const allSecondary = exercise.activations
     .filter((a) => a.role !== 'primary')
-    .map((a) => a.label.replace(/\s*\([^)]*\)/g, '').trim())
-    .slice(0, 3)
-    .join(', ');
+    .map((a) => a.label.replace(/\s*\([^)]*\)/g, '').trim());
+  const extraCount = Math.max(0, allSecondary.length - 3);
+  const secondary =
+    allSecondary.slice(0, 3).join(', ') + (extraCount > 0 ? ` (+${extraCount} more)` : '');
 
   const thumbFrame = exercise.vectorFrames[1] ?? exercise.vectorFrames[0];
 

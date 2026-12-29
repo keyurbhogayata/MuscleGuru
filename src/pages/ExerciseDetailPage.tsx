@@ -5,8 +5,9 @@ import { DrawingViewer } from '../components/exercise/DrawingViewer';
 import { ActivationBarChart } from '../components/exercise/ActivationBarChart';
 import { TempoTimeline } from '../components/exercise/TempoTimeline';
 import { FormGuideSections } from '../components/exercise/FormGuideSections';
-import { MUSCLE_MAP } from '../data/muscles';
+import { MUSCLES, MUSCLE_MAP } from '../data/muscles';
 import { EXERCISES, getExerciseBySlug } from '../data/exercises';
+import { getAncestors, resolveRoleMapForLayer } from '../lib/muscleTree';
 import { useDrawingMode } from '../hooks/useDrawingMode';
 import type { MuscleId, MuscleRole } from '../types/exercise';
 
@@ -41,10 +42,12 @@ export function ExerciseDetailPage() {
   }
 
   const primaryMuscle = MUSCLE_MAP[exercise.primaryMuscle];
-  const roleMap: Partial<Record<MuscleId, MuscleRole>> = {};
-  for (const act of exercise.activations) {
-    roleMap[act.muscleId] = act.role;
-  }
+  const ancestors = getAncestors(primaryMuscle.id, MUSCLES).reverse();
+  const roleMap = resolveRoleMapForLayer(
+    exercise.activations,
+    'standard',
+    MUSCLES,
+  ) as Partial<Record<MuscleId, MuscleRole>>;
 
   const related = exercise.relatedSlugs
     .map((s) => EXERCISES.find((e) => e.slug === s))
@@ -68,6 +71,14 @@ export function ExerciseDetailPage() {
         <Link to="/" className="hover:text-ink hover:underline">
           Home
         </Link>
+        {ancestors.map((anc) => (
+          <span key={anc.id} className="inline-flex items-center gap-2">
+            <span>/</span>
+            <Link to={`/muscles/${anc.id}`} className="hover:text-ink hover:underline">
+              {anc.name}
+            </Link>
+          </span>
+        ))}
         <span>/</span>
         <Link to={`/muscles/${primaryMuscle.id}`} className="hover:text-ink hover:underline">
           {primaryMuscle.name}
@@ -156,7 +167,7 @@ export function ExerciseDetailPage() {
             <div className="flex flex-col gap-1.5">
               {exercise.activations.map((act) => (
                 <Link
-                  key={act.label}
+                  key={act.muscleId}
                   to={`/muscles/${act.muscleId}`}
                   className="flex items-center justify-between gap-2 px-2.5 py-1.5 border border-line rounded-md text-[13px] bg-surface hover:border-ink transition"
                 >

@@ -1,8 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BodyMapSvg } from '../components/body-map/BodyMapSvg';
-import { EQUIPMENT_OPTIONS, MUSCLE_MAP, MUSCLES } from '../data/muscles';
-import { EXERCISES, V1_TARGET_EXERCISE_COUNT, countExercisesForMuscle } from '../data/exercises';
+import { EQUIPMENT_OPTIONS, MAP_LAYER_OPTIONS, MUSCLE_MAP, MUSCLES } from '../data/muscles';
+import {
+  EXERCISES,
+  V1_TARGET_EXERCISE_COUNT,
+  countExercisesForMuscle,
+  getMuscleExerciseMatches,
+} from '../data/exercises';
+import { muscleAppearsOnLayer } from '../lib/muscleTree';
+import { useBodyMapLayer, useMapLayer } from '../hooks/useMapLayer';
 import type { BodyView, Equipment, MuscleId } from '../types/exercise';
 
 interface HomePageProps {
@@ -11,6 +18,8 @@ interface HomePageProps {
 
 export function HomePage({ onOpenWelcome }: HomePageProps) {
   const [mapView, setMapView] = useState<BodyView>('front');
+  const [mapLayer, setMapLayer] = useMapLayer();
+  const { spec: layerSpec, isLoading, error: layerError } = useBodyMapLayer(mapLayer);
   const [equipment, setEquipment] = useState<'all' | Equipment>('all');
   const [hoveredMuscle, setHoveredMuscle] = useState<MuscleId | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
@@ -18,8 +27,17 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
   const navigate = useNavigate();
 
   const totalShown = countExercisesForMuscle('all', equipment);
+  const visibleMuscles = MUSCLES.filter((m) => muscleAppearsOnLayer(m, mapLayer));
   const previewMuscle = hoveredMuscle ? MUSCLE_MAP[hoveredMuscle] : null;
-  const previewCount = previewMuscle ? countExercisesForMuscle(previewMuscle.id, equipment) : 0;
+  const previewMatches = previewMuscle
+    ? getMuscleExerciseMatches(previewMuscle.id, equipment)
+    : null;
+  const previewPrimary = previewMatches?.primary.length ?? 0;
+  const previewSecondary = previewMatches?.secondary.length ?? 0;
+  const previewIsSecondaryOnly =
+    equipment === 'all' && previewPrimary === 0 && previewSecondary > 0;
+  const previewIsEmptyAll =
+    equipment === 'all' && previewPrimary === 0 && previewSecondary === 0;
 
   const handleHover = (muscleId: MuscleId | null, clientX?: number, clientY?: number) => {
     setHoveredMuscle(muscleId);
@@ -42,9 +60,9 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
       className="min-h-[calc(100vh-58px)] flex flex-col items-center px-2.5 sm:px-4 pt-2 sm:pt-2.5 pb-3.5 max-w-[1360px] mx-auto"
     >
       {/* Compact single-row controls right above the max-screen diagram */}
-      <div className="w-full flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap pb-1.5">
+      <div className="w-full flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap pb-1.5">
         <div
-          className="inline-flex p-[3px] bg-surface-muted border border-line-strong rounded-full gap-0.5"
+          className="inline-flex p-[3px] bg-surface-muted border border-line-strong rounded-full gap-0.5 shrink-0"
           role="tablist"
           aria-label="Body map orientation"
         >
@@ -59,13 +77,50 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                 setHoveredMuscle(null);
                 setTooltipPos(null);
               }}
-              className={`px-3.5 py-1 rounded-full text-xs font-bold capitalize cursor-pointer transition ${
+              className={`px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold capitalize cursor-pointer transition ${
                 mapView === side ? 'bg-ink text-white shadow-xs' : 'text-ink-muted hover:text-ink'
               }`}
             >
               {side}
             </button>
           ))}
+        </div>
+
+        <div
+          className="inline-flex p-[3px] bg-surface-muted border border-line-strong rounded-full gap-0.5 shrink-0"
+          role="tablist"
+          aria-label="Map detail level"
+          title="Map detail level"
+        >
+          {MAP_LAYER_OPTIONS.map((opt) => {
+            const active = mapLayer === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                disabled={!opt.available}
+                aria-disabled={!opt.available}
+                title={opt.hint}
+                onClick={() => {
+                  if (!opt.available) return;
+                  setMapLayer(opt.id);
+                  setHoveredMuscle(null);
+                  setTooltipPos(null);
+                }}
+                className={`px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap transition ${
+                  !opt.available
+                    ? 'border border-dashed border-line-strong text-ink-subtle opacity-55 cursor-not-allowed'
+                    : active
+                      ? 'bg-ink text-white shadow-xs cursor-pointer'
+                      : 'text-ink-muted hover:text-ink cursor-pointer'
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
         </div>
 
         <div
@@ -138,6 +193,8 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             interactive
             equipmentFilter={equipment}
             hoveredMuscle={hoveredMuscle}
+            layerSpec={layerSpec}
+            isTransitioning={isLoading}
             onHover={handleHover}
             onSelect={openMuscle}
           />
@@ -152,12 +209,22 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
               <>
                 <div className="flex items-center gap-2 flex-wrap text-sm font-bold text-ink">
                   <span>{previewMuscle.name}</span>
-                  <span className="font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded border border-line-strong bg-surface-muted text-ink">
-                    {previewCount > 0
-                      ? `${previewCount} live guide${previewCount === 1 ? '' : 's'}`
-                      : equipment === 'all'
-                        ? '0 guides yet'
-                        : `0 ${equipment === 'dumbbells' ? 'dumbbell' : equipment} guides`}
+                  <span
+                    className={`font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded border ${
+                      previewIsSecondaryOnly
+                        ? 'border-amber-500/70 bg-amber-50 text-amber-900'
+                        : previewIsEmptyAll
+                          ? 'border-dashed border-line-strong bg-surface-muted text-ink-subtle'
+                          : 'border-line-strong bg-surface-muted text-ink'
+                    }`}
+                  >
+                    {previewPrimary > 0
+                      ? `${previewPrimary} live guide${previewPrimary === 1 ? '' : 's'}`
+                      : equipment === 'all' && previewSecondary > 0
+                        ? `${previewSecondary} secondary/stabilizer match${previewSecondary === 1 ? '' : 'es'}`
+                        : equipment === 'all'
+                          ? '0 guides yet — planned next'
+                          : `0 ${equipment === 'dumbbells' ? 'dumbbell' : equipment} guides`}
                   </span>
                 </div>
                 <p className="text-xs text-ink-subtle sm:truncate">
@@ -192,31 +259,49 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           )}
         </div>
 
+        {layerError && (
+          <p
+            role="status"
+            className="self-center font-mono text-[10px] text-amber-800 bg-amber-50/80 border border-dashed border-amber-400/70 rounded px-2.5 py-0.5"
+          >
+            Could not load requested map layer — showing Basic map.
+          </p>
+        )}
+
         <button
           type="button"
           aria-expanded={quickJumpOpen}
           onClick={() => setQuickJumpOpen((v) => !v)}
           className="self-center px-2.5 py-1 rounded text-[11px] font-mono text-ink-muted hover:text-ink hover:bg-slate-900/5 cursor-pointer"
         >
-          {quickJumpOpen ? 'Hide' : 'Quick jump:'} 12 muscle list {quickJumpOpen ? '▴' : '▾'}
+          {quickJumpOpen ? 'Hide' : 'Quick jump:'} {visibleMuscles.length} muscle list{' '}
+          {quickJumpOpen ? '▴' : '▾'}
         </button>
 
         {quickJumpOpen && (
           <div className="flex flex-wrap justify-center gap-1.5 px-3 py-2.5 bg-surface border border-dashed border-line-strong rounded-[10px]">
-            {MUSCLES.map((m) => {
-              const count = countExercisesForMuscle(m.id, equipment);
+            {visibleMuscles.map((m) => {
+              const matches = getMuscleExerciseMatches(m.id, equipment);
+              const p = matches.primary.length;
+              const s = matches.secondary.length;
+              const isSecondaryOnly = equipment === 'all' && p === 0 && s > 0;
               return (
                 <button
                   key={m.id}
                   type="button"
                   onClick={() => openMuscle(m.id)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer transition ${
-                    count === 0
-                      ? 'bg-surface border-dashed border-line-strong text-ink-muted opacity-55 hover:opacity-90'
-                      : 'bg-surface border-line-strong text-ink hover:border-ink'
+                    p > 0
+                      ? 'bg-surface border-line-strong text-ink hover:border-ink'
+                      : isSecondaryOnly
+                        ? 'bg-amber-50/60 border-amber-500/60 text-amber-900 hover:border-amber-600'
+                        : 'bg-surface border-dashed border-line-strong text-ink-muted opacity-55 hover:opacity-90'
                   }`}
                 >
-                  {m.name} <span className="font-mono text-[10px] opacity-75">({count})</span>
+                  {m.name}{' '}
+                  <span className="font-mono text-[10px] opacity-75">
+                    {p > 0 ? `(${p})` : isSecondaryOnly ? `(${s} sec)` : '(0)'}
+                  </span>
                 </button>
               );
             })}
@@ -238,11 +323,13 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           <div className="text-[13px] font-bold leading-tight">{previewMuscle.name}</div>
           <div className="font-mono text-[10px] text-slate-300">
             {previewMuscle.latinName} •{' '}
-            {previewCount > 0
-              ? `${previewCount} guide${previewCount === 1 ? '' : 's'}`
-              : equipment === 'all'
-                ? '0 guides yet'
-                : `0 ${equipment}`}
+            {previewPrimary > 0
+              ? `${previewPrimary} guide${previewPrimary === 1 ? '' : 's'}`
+              : equipment === 'all' && previewSecondary > 0
+                ? `${previewSecondary} secondary`
+                : equipment === 'all'
+                  ? '0 guides yet'
+                  : `0 ${equipment}`}
           </div>
         </div>
       )}

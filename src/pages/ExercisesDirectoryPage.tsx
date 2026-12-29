@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExerciseCard } from '../components/exercise/ExerciseCard';
-import { EQUIPMENT_OPTIONS, MUSCLES } from '../data/muscles';
-import { EXERCISES } from '../data/exercises';
+import { EQUIPMENT_OPTIONS, STANDARD_MUSCLES } from '../data/muscles';
+import { EXERCISES, getMuscleExerciseMatches } from '../data/exercises';
 import type { Difficulty, Equipment, MuscleId } from '../types/exercise';
 
 export function ExercisesDirectoryPage() {
@@ -10,16 +10,16 @@ export function ExercisesDirectoryPage() {
   const [equipmentFilter, setEquipmentFilter] = useState<'all' | Equipment>('all');
   const [difficultyFilter, setDifficultyFilter] = useState<'all' | Difficulty>('all');
 
-  const filtered = useMemo(
-    () =>
-      EXERCISES.filter(
-        (ex) =>
-          (muscleFilter === 'all' || ex.primaryMuscle === muscleFilter) &&
-          (equipmentFilter === 'all' || ex.equipment === equipmentFilter) &&
-          (difficultyFilter === 'all' || ex.difficulty === difficultyFilter),
-      ),
-    [muscleFilter, equipmentFilter, difficultyFilter],
-  );
+  const filtered = useMemo(() => {
+    if (muscleFilter !== 'all') {
+      return [...getMuscleExerciseMatches(muscleFilter, equipmentFilter, difficultyFilter).primary];
+    }
+    return EXERCISES.filter(
+      (ex) =>
+        (equipmentFilter === 'all' || ex.equipment === equipmentFilter) &&
+        (difficultyFilter === 'all' || ex.difficulty === difficultyFilter),
+    );
+  }, [muscleFilter, equipmentFilter, difficultyFilter]);
 
   const hasFilters = muscleFilter !== 'all' || equipmentFilter !== 'all' || difficultyFilter !== 'all';
   const clearAll = () => {
@@ -64,7 +64,7 @@ export function ExercisesDirectoryPage() {
           >
             All
           </button>
-          {MUSCLES.filter((m) => EXERCISES.some((e) => e.primaryMuscle === m.id)).map((m) => (
+          {STANDARD_MUSCLES.map((m) => (
             <button
               key={m.id}
               type="button"

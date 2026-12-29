@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MUSCLE_MAP, MUSCLES } from '../../data/muscles';
-import { EXERCISES, countExercisesForMuscle } from '../../data/exercises';
+import { EXERCISES, getMuscleExerciseMatches } from '../../data/exercises';
+import { getAncestors } from '../../lib/muscleTree';
 
 interface SearchModalProps {
   open: boolean;
@@ -31,16 +32,31 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   const { muscleItems, exerciseItems, allItems } = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const muscles: SearchItem[] = MUSCLES.filter(
-      (m) => !q || m.name.toLowerCase().includes(q) || m.latinName.toLowerCase().includes(q),
-    )
+    const muscles: SearchItem[] = MUSCLES.filter((m) => {
+      if (!q) return true;
+      const parent = m.parentMuscleId ? MUSCLE_MAP[m.parentMuscleId] : undefined;
+      return (
+        m.name.toLowerCase().includes(q) ||
+        m.latinName.toLowerCase().includes(q) ||
+        (parent?.name.toLowerCase().includes(q) ?? false)
+      );
+    })
       .slice(0, q ? 6 : 4)
       .map((m) => {
-        const count = countExercisesForMuscle(m.id, 'all');
+        const matches = getMuscleExerciseMatches(m.id, 'all');
+        const primaryCount = matches.primary.length;
+        const secondaryCount = matches.secondary.length;
+        const countLabel =
+          primaryCount > 0
+            ? `${primaryCount} guide${primaryCount === 1 ? '' : 's'}`
+            : secondaryCount > 0
+              ? `${secondaryCount} secondary`
+              : '0 guides yet';
+        const parent = m.parentMuscleId ? MUSCLE_MAP[m.parentMuscleId] : undefined;
         return {
           type: 'muscle',
           label: m.name,
-          meta: count > 0 ? `${count} guide${count === 1 ? '' : 's'}` : 'Next batch',
+          meta: parent ? `${parent.name} • ${countLabel}` : countLabel,
           to: `/muscles/${m.id}`,
         };
       });
@@ -53,7 +69,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         ex.altNames.some((a) => a.toLowerCase().includes(q)) ||
         ex.equipment.includes(q) ||
         ex.difficulty.includes(q) ||
-        primary.name.toLowerCase().includes(q)
+        primary.name.toLowerCase().includes(q) ||
+        getAncestors(ex.primaryMuscle, MUSCLES).some((a) => a.name.toLowerCase().includes(q))
       );
     }).map((ex) => ({
       type: 'exercise',
