@@ -282,7 +282,7 @@ export const CORE_EXERCISES: Exercise[] = [
     },
     formGuide: {
       summary:
-        'A spine-sparing anti-lateral-flexion core hold strengthening the obliques, gluteus medius, and shoulder stabilizers without side-bending stress.',
+        'A spine-sparing anti-lateral-flexion core hold strengthening the obliques, deep quadratus lumborum (QL), gluteus medius, and shoulder stabilizers without side-bending stress.',
       steps: [
         {
           title: 'Set elbow directly under shoulder',

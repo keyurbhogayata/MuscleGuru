@@ -832,12 +832,14 @@ export const BACK_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 1 },
     breathing: 'Exhale pulling elbows down toward ribs; inhale lowering cleanly to full hang.',
     activations: [
-      { muscleId: 'lats', label: 'Lats', role: 'primary', percentEstimate: 42 },
+      { muscleId: 'lats', label: 'Lats', role: 'primary', percentEstimate: 40 },
       { muscleId: 'teres-major', label: 'Teres Major', role: 'secondary', percentEstimate: 14 },
-      { muscleId: 'lower-traps', label: 'Lower Traps (Scapular Depression)', role: 'secondary', percentEstimate: 12 },
-      { muscleId: 'biceps-long-head', label: 'Biceps (Long Head)', role: 'secondary', percentEstimate: 10 },
-      { muscleId: 'biceps-short-head', label: 'Biceps (Short Head)', role: 'secondary', percentEstimate: 10 },
-      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 12 },
+      { muscleId: 'lower-traps', label: 'Lower Traps (Scapular Depression)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'infraspinatus', label: 'Infraspinatus (Shoulder Stability)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'brachioradialis', label: 'Brachioradialis (Pronated Pull)', role: 'secondary', percentEstimate: 8 },
+      { muscleId: 'biceps-long-head', label: 'Biceps (Long Head)', role: 'secondary', percentEstimate: 5 },
+      { muscleId: 'biceps-short-head', label: 'Biceps (Short Head)', role: 'secondary', percentEstimate: 5 },
+      { muscleId: 'wrist-flexors', label: 'Wrist Flexors (Grip)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [
       {
@@ -861,7 +863,7 @@ export const BACK_EXERCISES: Exercise[] = [
     ],
     anatomyImage: {
       src: '/illustrations/bodyweight-pull-up.webp',
-      alt: 'Medical-textbook style anatomical illustration of a strict overhand pull-up from rear view highlighting primary lats in red, secondary teres major, lower traps, and biceps in orange, and stabilizing wrist flexors in blue.',
+      alt: 'Medical-textbook style anatomical illustration of a strict overhand pull-up from rear view highlighting primary lats in red, secondary teres major, brachioradialis, and biceps in orange, and stabilizing lower traps, infraspinatus, and wrist flexors in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Rear-3/4 vertical view • peak pull above bar',
       status: 'pending',

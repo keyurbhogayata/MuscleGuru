@@ -458,7 +458,7 @@ export function renderWave2VectorPose(
           <polyline points="120,48 102,74 98,34" fill="none" stroke="#0f172a" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
           <polyline points="160,48 178,74 182,34" fill="none" stroke="#0f172a" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
           {/* Head clears bar */}
-          <circle cx="140" cy="20" r="9.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
+          <circle cx="140" cy="18" r="9.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
           {/* Top-hold cue */}
           <circle cx="102" cy="74" r="3.5" fill="#7c3aed" />
           <circle cx="178" cy="74" r="3.5" fill="#7c3aed" />
@@ -631,7 +631,7 @@ export function renderWave2VectorPose(
           <line x1="168" y1="114" x2="196" y2="92" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
           <circle cx="201" cy="87" r="8" fill="#0f172a" />
           <path d="M 188 114 A 20 20 0 0 0 183 102" fill="none" stroke="#7c3aed" strokeWidth="2" />
-          <text x="158" y="68" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1–2s squeeze</text>
+          <text x="166" y="68" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s squeeze</text>
           <text x="98" y="100" fontFamily="monospace" fontSize="8.5" fill="#64748b" fontWeight="700">palm down</text>
           <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">elbows glued • extend wrist only</text>
         </svg>
@@ -753,8 +753,8 @@ export function renderWave2VectorPose(
           <polyline points="190,98 190,136 202,136" fill="none" stroke="#0f172a" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="148" cy="60" r="10.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
           <circle cx="148" cy="116" r="4" fill="#7c3aed" />
-          <text x="190" y="76" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">tuck pelvis</text>
-          <text x="190" y="89" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s pause</text>
+          <text x="190" y="72" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">tuck pelvis</text>
+          <text x="190" y="85" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">1s pause</text>
           <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">exhale &amp; curl hips • stop swing</text>
         </svg>
       );

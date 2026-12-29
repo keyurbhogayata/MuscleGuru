@@ -700,8 +700,8 @@ export const ARMS_EXERCISES: Exercise[] = [
     tempo: { eccentric: 3, bottomPause: 0, concentric: 1, topPause: 1 },
     breathing: 'Exhale extending knuckles upward smoothly; inhale lowering steadily under control.',
     activations: [
-      { muscleId: 'wrist-extensors', label: 'Wrist Extensors', role: 'primary', percentEstimate: 82 },
-      { muscleId: 'brachioradialis', label: 'Brachioradialis (Stabilize)', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'wrist-extensors', label: 'Wrist Extensors', role: 'primary', percentEstimate: 90 },
+      { muscleId: 'brachioradialis', label: 'Brachioradialis (Stabilize)', role: 'stabilizer', percentEstimate: 10 },
     ],
     vectorFrames: [
       {
@@ -713,7 +713,7 @@ export const ARMS_EXERCISES: Exercise[] = [
       {
         id: 'revwrist-2',
         phaseLabel: '2. Extend Up',
-        cueCaption: 'Exhale and lift the backs of your hands straight up purely through wrists; hold 1–2s.',
+        cueCaption: 'Exhale and lift the backs of your hands straight up purely through wrists; hold 1s.',
         svgComponentKey: 'revwrist-lift',
       },
       {
@@ -725,14 +725,14 @@ export const ARMS_EXERCISES: Exercise[] = [
     ],
     anatomyImage: {
       src: '/illustrations/dumbbell-reverse-wrist-curl.webp',
-      alt: 'Medical-textbook style anatomical illustration of seated dumbbell reverse wrist curls highlighting primary outer forearm wrist extensors in red and secondary brachioradialis in orange.',
+      alt: 'Medical-textbook style anatomical illustration of seated dumbbell reverse wrist curls highlighting primary outer forearm wrist extensors in red and stabilizing brachioradialis in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 seated closeup view • palm-down extension',
       status: 'pending',
     },
     formGuide: {
       summary:
-        'A light, targeted forearm-extension drill strengthening the outer wrist extensors and supporting brachioradialis to balance heavy gripping and palm-up wrist curl work.',
+        'A light, targeted forearm-extension drill strengthening the outer wrist extensors with stabilizing brachioradialis support to balance heavy gripping and palm-up wrist curl work.',
       steps: [
         {
           title: 'Rest forearms palm-down flat',
@@ -752,7 +752,7 @@ export const ARMS_EXERCISES: Exercise[] = [
         {
           title: 'Pause & lower steadily',
           instruction:
-            'Hold the peak squeeze for 1–2 seconds, then inhale and lower smoothly over 3 seconds back to the bottom stretch before repeating.',
+            'Hold the peak squeeze for 1 second, then inhale and lower smoothly over 3 seconds back to the bottom stretch before repeating.',
         },
       ],
       properFormChecklist: [
