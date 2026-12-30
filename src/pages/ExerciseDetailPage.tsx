@@ -95,7 +95,7 @@ export function ExerciseDetailPage() {
           <div className="flex flex-wrap gap-1.5">
             <Link
               to={`/exercises?cat=${exercise.category}`}
-              className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border border-primary-mover text-primary-mover bg-red-50 hover:opacity-85 transition dark:bg-red-950/60 dark:text-red-300 dark:border-red-500/70"
+              className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border border-primary-mover text-red-700 bg-red-50 hover:bg-red-100 hover:border-red-700 transition dark:bg-red-950/60 dark:text-red-300 dark:border-red-500/70 dark:hover:bg-red-950/85 dark:hover:border-red-400"
             >
               {getCategoryLabel(exercise.category)}
             </Link>

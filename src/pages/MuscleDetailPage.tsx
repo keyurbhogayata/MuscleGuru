@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BodyMapSvg } from '../components/body-map/BodyMapSvg';
 import { CategoryFilterBar } from '../components/exercise/CategoryFilterBar';
@@ -39,6 +39,7 @@ export function MuscleDetailPage() {
   const { muscleId } = useParams<{ muscleId: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const resultsStatusRef = useRef<HTMLSpanElement>(null);
+  const pendingStatusFocusRef = useRef(false);
 
   const rawCat = searchParams.get('cat');
   const categoryFilter: 'all' | ExerciseCategory = ALL_CATEGORY_OPTIONS.some((o) => o.id === rawCat)
@@ -76,7 +77,15 @@ export function MuscleDetailPage() {
   const setEquipmentFilter = (next: 'all' | Equipment) => updateFilterParam('eq', next);
   const setDifficultyFilter = (next: 'all' | Difficulty) => updateFilterParam('diff', next);
 
+  useEffect(() => {
+    if (pendingStatusFocusRef.current) {
+      pendingStatusFocusRef.current = false;
+      resultsStatusRef.current?.focus();
+    }
+  }, [categoryFilter, equipmentFilter, difficultyFilter]);
+
   const clearFilters = () => {
+    pendingStatusFocusRef.current = true;
     setSearchParams(
       (prev) => {
         const nextParams = new URLSearchParams(prev);
@@ -87,7 +96,6 @@ export function MuscleDetailPage() {
       },
       { replace: true },
     );
-    resultsStatusRef.current?.focus();
   };
 
   const hasFilters =
@@ -263,7 +271,7 @@ export function MuscleDetailPage() {
           />
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Equipment filter">
           <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Equipment</span>
           {EQUIPMENT_OPTIONS.map((opt) => {
             const count = equipmentCounts.get(opt.id) ?? 0;
@@ -295,12 +303,13 @@ export function MuscleDetailPage() {
           })}
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Difficulty filter">
           <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Difficulty</span>
           {DIFFICULTY_OPTIONS.map((diff) => (
             <button
               key={diff}
               type="button"
+              aria-pressed={difficultyFilter === diff}
               onClick={() => setDifficultyFilter(diff)}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium capitalize cursor-pointer transition ${
                 difficultyFilter === diff
@@ -315,7 +324,14 @@ export function MuscleDetailPage() {
       </div>
 
       <div className="flex items-center justify-between font-mono text-xs text-ink-muted mb-3 flex-wrap gap-2">
-        <span ref={resultsStatusRef} tabIndex={-1} className="focus:outline-none">
+        <span
+          ref={resultsStatusRef}
+          tabIndex={-1}
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="focus:outline-none"
+        >
           Primary: {matches.primary.length} of {allMatches.primary.length}
           {matches.secondary.length > 0 ? ` • Also trains: ${matches.secondary.length}` : ''}
         </span>

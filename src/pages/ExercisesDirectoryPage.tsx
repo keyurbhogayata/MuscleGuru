@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CategoryFilterBar } from '../components/exercise/CategoryFilterBar';
 import { ExerciseCard } from '../components/exercise/ExerciseCard';
@@ -10,7 +10,6 @@ import {
 } from '../data/muscles';
 import {
   EXERCISES,
-  countExercisesForCategory,
   countExercisesForEquipment,
   getMuscleExerciseMatches,
 } from '../data/exercises';
@@ -28,6 +27,7 @@ export function ExercisesDirectoryPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [muscleFilter, setMuscleFilter] = useState<'all' | MuscleId>('all');
   const resultsStatusRef = useRef<HTMLSpanElement>(null);
+  const pendingStatusFocusRef = useRef(false);
 
   const rawCat = searchParams.get('cat');
   const categoryFilter: 'all' | ExerciseCategory = ALL_CATEGORY_OPTIONS.some((o) => o.id === rawCat)
@@ -65,13 +65,61 @@ export function ExercisesDirectoryPage() {
   const setEquipmentFilter = (next: 'all' | Equipment) => updateFilterParam('eq', next);
   const setDifficultyFilter = (next: 'all' | Difficulty) => updateFilterParam('diff', next);
 
-  const equipmentCounts = useMemo(() => {
-    const counts = new Map<'all' | Equipment, number>();
-    for (const opt of EQUIPMENT_OPTIONS) {
-      counts.set(opt.id, countExercisesForEquipment(opt.id, categoryFilter));
+  const { categoryCounts, equipmentCounts } = useMemo(() => {
+    const nextCategoryCounts = new Map<'all' | ExerciseCategory, number>();
+    const nextEquipmentCounts = new Map<'all' | Equipment, number>();
+
+    if (muscleFilter !== 'all') {
+      for (const opt of ALL_CATEGORY_OPTIONS) {
+        nextCategoryCounts.set(
+          opt.id,
+          getMuscleExerciseMatches(muscleFilter, equipmentFilter, difficultyFilter, opt.id).primary
+            .length,
+        );
+      }
+      for (const opt of EQUIPMENT_OPTIONS) {
+        nextEquipmentCounts.set(
+          opt.id,
+          getMuscleExerciseMatches(muscleFilter, opt.id, difficultyFilter, categoryFilter).primary
+            .length,
+        );
+      }
+      return {
+        categoryCounts: nextCategoryCounts,
+        equipmentCounts: nextEquipmentCounts,
+      };
     }
-    return counts;
-  }, [categoryFilter]);
+
+    const difficultyFiltered =
+      difficultyFilter === 'all'
+        ? EXERCISES
+        : EXERCISES.filter((ex) => ex.difficulty === difficultyFilter);
+
+    for (const opt of ALL_CATEGORY_OPTIONS) {
+      nextCategoryCounts.set(
+        opt.id,
+        difficultyFiltered.filter(
+          (ex) =>
+            matchesCategory(ex, opt.id) &&
+            (equipmentFilter === 'all' || ex.equipment === equipmentFilter),
+        ).length,
+      );
+    }
+    for (const opt of EQUIPMENT_OPTIONS) {
+      nextEquipmentCounts.set(
+        opt.id,
+        difficultyFiltered.filter(
+          (ex) =>
+            matchesCategory(ex, categoryFilter) &&
+            (opt.id === 'all' || ex.equipment === opt.id),
+        ).length,
+      );
+    }
+    return {
+      categoryCounts: nextCategoryCounts,
+      equipmentCounts: nextEquipmentCounts,
+    };
+  }, [categoryFilter, muscleFilter, equipmentFilter, difficultyFilter]);
 
   const filtered = useMemo(() => {
     if (muscleFilter !== 'all') {
@@ -103,7 +151,7 @@ export function ExercisesDirectoryPage() {
     const zeroLabels: string[] = [];
     for (const opt of EQUIPMENT_OPTIONS) {
       if (opt.id === 'all') continue;
-      const count = EXERCISES.filter((ex) => ex.equipment === opt.id).length;
+      const count = countExercisesForEquipment(opt.id);
       const label = getEquipmentLabel(opt.id);
       if (count > 0) {
         activeParts.push(`${label} (${count})`);
@@ -117,7 +165,15 @@ export function ExercisesDirectoryPage() {
     return base ? `${base} • ${queued} queued next` : `${queued} queued next`;
   }, []);
 
+  useEffect(() => {
+    if (pendingStatusFocusRef.current) {
+      pendingStatusFocusRef.current = false;
+      resultsStatusRef.current?.focus();
+    }
+  }, [categoryFilter, muscleFilter, equipmentFilter, difficultyFilter]);
+
   const clearAll = () => {
+    pendingStatusFocusRef.current = true;
     setMuscleFilter('all');
     setSearchParams(
       (prev) => {
@@ -129,7 +185,6 @@ export function ExercisesDirectoryPage() {
       },
       { replace: true },
     );
-    resultsStatusRef.current?.focus();
   };
 
   return (
@@ -160,14 +215,15 @@ export function ExercisesDirectoryPage() {
           <CategoryFilterBar
             value={categoryFilter}
             onChange={setCategoryFilter}
-            getCount={(c) => countExercisesForCategory(c, equipmentFilter)}
+            getCount={(c) => categoryCounts.get(c) ?? 0}
           />
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Muscle filter">
           <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Muscle</span>
           <button
             type="button"
+            aria-pressed={muscleFilter === 'all'}
             onClick={() => setMuscleFilter('all')}
             className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer ${
               muscleFilter === 'all'
@@ -181,6 +237,7 @@ export function ExercisesDirectoryPage() {
             <button
               key={m.id}
               type="button"
+              aria-pressed={muscleFilter === m.id}
               onClick={() => setMuscleFilter(m.id)}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer ${
                 muscleFilter === m.id
@@ -193,7 +250,7 @@ export function ExercisesDirectoryPage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Equipment filter">
           <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Equipment</span>
           {EQUIPMENT_OPTIONS.map((opt) => {
             const count = equipmentCounts.get(opt.id) ?? 0;
@@ -225,12 +282,13 @@ export function ExercisesDirectoryPage() {
           })}
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Difficulty filter">
           <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Difficulty</span>
           {DIFFICULTY_OPTIONS.map((diff) => (
             <button
               key={diff}
               type="button"
+              aria-pressed={difficultyFilter === diff}
               onClick={() => setDifficultyFilter(diff)}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium capitalize cursor-pointer ${
                 difficultyFilter === diff
@@ -245,7 +303,14 @@ export function ExercisesDirectoryPage() {
       </div>
 
       <div className="flex items-center justify-between font-mono text-xs text-ink-muted mb-3">
-        <span ref={resultsStatusRef} tabIndex={-1} className="focus:outline-none">
+        <span
+          ref={resultsStatusRef}
+          tabIndex={-1}
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="focus:outline-none"
+        >
           Showing {filtered.length} of {EXERCISES.length} live guides
         </span>
         {hasFilters && (
