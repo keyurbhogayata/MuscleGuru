@@ -1,5 +1,5 @@
-import type { Difficulty, Equipment, Exercise, MuscleId } from '../types/exercise';
-import { getExercisesForMuscle, type MuscleExerciseMatches } from '../lib/muscleTree';
+import type { Difficulty, Equipment, Exercise, ExerciseCategory, MuscleId } from '../types/exercise';
+import { getExercisesForMuscle, matchesCategory, type MuscleExerciseMatches } from '../lib/muscleTree';
 import { MUSCLES } from './muscles';
 import { CHEST_EXERCISES } from './exercises/chest';
 import { BACK_EXERCISES } from './exercises/back';
@@ -27,18 +27,23 @@ const MATCHES_CACHE = new Map<string, MuscleExerciseMatches<Exercise>>();
 
 /**
  * Returns subtree-aware primary, secondary (including stabilizers), and combined
- * exercise matches for a muscle ID, memoized by muscle, equipment, and difficulty.
+ * exercise matches for a muscle ID, memoized by muscle, equipment, difficulty, and category.
  */
 export function getMuscleExerciseMatches(
   muscleId: MuscleId,
   equipment: 'all' | Equipment = 'all',
   difficulty: 'all' | Difficulty = 'all',
+  category: 'all' | ExerciseCategory = 'all',
 ): MuscleExerciseMatches<Exercise> {
-  const key = `${muscleId}|${equipment}|${difficulty}`;
+  const key = `${muscleId}|${equipment}|${difficulty}|${category}`;
   const cached = MATCHES_CACHE.get(key);
   if (cached) return cached;
 
-  const raw = getExercisesForMuscle(muscleId, EXERCISES, MUSCLES, { equipment, difficulty });
+  const raw = getExercisesForMuscle(muscleId, EXERCISES, MUSCLES, {
+    equipment,
+    difficulty,
+    category,
+  });
   const matches: MuscleExerciseMatches<Exercise> = Object.freeze({
     primary: Object.freeze(raw.primary),
     secondary: Object.freeze(raw.secondary),
@@ -52,11 +57,17 @@ export function getMuscleExerciseMatches(
  * Counts exercises matching a muscle (primary-only for v1 parity), or all
  * exercises when `muscleId` is `'all'`.
  */
-export function countExercisesForMuscle(muscleId: MuscleId | 'all', equipment: 'all' | Equipment): number {
+export function countExercisesForMuscle(
+  muscleId: MuscleId | 'all',
+  equipment: 'all' | Equipment,
+  category: 'all' | ExerciseCategory = 'all',
+): number {
   if (muscleId === 'all') {
-    return EXERCISES.filter((ex) => equipment === 'all' || ex.equipment === equipment).length;
+    return EXERCISES.filter(
+      (ex) => (equipment === 'all' || ex.equipment === equipment) && matchesCategory(ex, category),
+    ).length;
   }
-  return getMuscleExerciseMatches(muscleId, equipment).primary.length;
+  return getMuscleExerciseMatches(muscleId, equipment, 'all', category).primary.length;
 }
 
 /**
@@ -66,6 +77,31 @@ export function countExercisesForMuscle(muscleId: MuscleId | 'all', equipment: '
 export function countSecondaryExercisesForMuscle(
   muscleId: MuscleId,
   equipment: 'all' | Equipment = 'all',
+  category: 'all' | ExerciseCategory = 'all',
 ): number {
-  return getMuscleExerciseMatches(muscleId, equipment).secondary.length;
+  return getMuscleExerciseMatches(muscleId, equipment, 'all', category).secondary.length;
+}
+
+/**
+ * Counts exercises matching a category (primary or secondaryCategories) and optional equipment filter.
+ */
+export function countExercisesForCategory(
+  category: 'all' | ExerciseCategory,
+  equipment: 'all' | Equipment = 'all',
+): number {
+  return EXERCISES.filter(
+    (ex) => matchesCategory(ex, category) && (equipment === 'all' || ex.equipment === equipment),
+  ).length;
+}
+
+/**
+ * Counts exercises matching an equipment filter and optional category filter.
+ */
+export function countExercisesForEquipment(
+  equipment: 'all' | Equipment,
+  category: 'all' | ExerciseCategory = 'all',
+): number {
+  return EXERCISES.filter(
+    (ex) => (equipment === 'all' || ex.equipment === equipment) && matchesCategory(ex, category),
+  ).length;
 }
