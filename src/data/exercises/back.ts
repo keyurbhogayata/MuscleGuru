@@ -1051,4 +1051,245 @@ export const BACK_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-29',
   },
+  {
+    slug: 'cat-cow',
+    name: 'Cat-Cow',
+    altNames: ['Cat-Camel', 'Marjaryasana-Bitilasana', 'Quadruped Spinal Wave'],
+    category: 'warm-up',
+    secondaryCategories: ['stretch', 'yoga'],
+    timingMode: 'reps',
+    primaryMuscle: 'lower-back',
+    bodyViews: ['front', 'back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'isometric',
+    grip: 'No equipment — palms flat on mat with fingers spread wide',
+    starterPrescription: '1–2 × 8–10 slow cycles',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 3, topPause: 1 },
+    breathing: 'Exhale smoothly rounding into Cat; inhale lengthening and dipping into Cow.',
+    activations: [
+      { muscleId: 'lower-back', label: 'Lower Back (Spinal Erectors)', role: 'primary', percentEstimate: 45 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Flexion)', role: 'secondary', percentEstimate: 25 },
+      { muscleId: 'mid-traps', label: 'Mid Traps (Scapular Glide)', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus (Pelvic Control)', role: 'stabilizer', percentEstimate: 12 },
+    ],
+    vectorFrames: [
+      {
+        id: 'catcow-1',
+        phaseLabel: '1. Tabletop Neutral',
+        cueCaption: 'Wrists directly under shoulders, knees under hips, long flat spine with neutral gaze.',
+        svgComponentKey: 'catcow-neutral',
+      },
+      {
+        id: 'catcow-2',
+        phaseLabel: '2. Cat (Exhale)',
+        cueCaption: 'Exhale, push the mat away, tuck tailbone and chin, and arch spine smoothly upward.',
+        svgComponentKey: 'catcow-cat',
+      },
+      {
+        id: 'catcow-3',
+        phaseLabel: '3. Cow (Inhale)',
+        cueCaption: 'Inhale, gently drop belly toward the mat, and lift chest and tailbone without cranking neck.',
+        svgComponentKey: 'catcow-cow',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/cat-cow.webp',
+      alt: 'Medical-textbook style anatomical illustration of the cat-cow spinal mobility exercise highlighting spinal erectors in red, abdominals and mid-traps in orange, and glutes in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side view on mat • Cat spinal flexion arc',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A gentle breath-linked spinal mobility flow alternating between rounding (Cat) and arching (Cow) on all fours to warm up the back, neck, hips, and shoulder blades.',
+      steps: [
+        {
+          title: 'Set a square tabletop base',
+          instruction:
+            'Start on hands and knees with wrists directly beneath shoulders, fingers spread comfortably, and knees hip-width directly beneath hips. Find a long, neutral spine with eyes aimed between your thumbs.',
+        },
+        {
+          title: 'Exhale into Cat pose',
+          instruction:
+            'Initiate from your pelvis: exhale slowly as you tuck your tailbone under, gently draw your navel toward your spine, push the floor away through your palms, and round your entire back toward the ceiling while letting your head relax.',
+        },
+        {
+          title: 'Inhale into Cow pose',
+          instruction:
+            'Reverse smoothly on an inhale: tip your tailbone upward, let your belly soften toward the mat, draw shoulder blades softly back, and lift your sternum forward with a long, comfortable neck (avoid aggressively craning straight up).',
+        },
+        {
+          title: 'Flow calmly one breath per phase',
+          instruction:
+            'Move slowly through 8–10 continuous cycles, prioritizing smooth motion across your whole spine rather than forcing deep end-range arches.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Stack shoulders over wrists and hips over knees in tabletop before moving.' },
+        { category: 'Breathing', cue: 'Match one unhurried exhale to Cat and one smooth inhale to Cow.' },
+        { category: 'Bracing', cue: 'Keep motion gentle and actively controlled — never collapse passively into joints.' },
+        { category: 'ROM', cue: 'Articulate through pelvis, lower back, mid-back, and neck sequentially within comfort.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Rushing rapid floppy reps',
+          whyItMatters: 'Skips thoracic articulation and turns a gentle warm-up into mindless bouncing.',
+          fix: 'Spend a calm 3 full seconds on each exhale and inhale phase.',
+        },
+        {
+          mistake: 'Jamming the chin straight up during Cow',
+          whyItMatters: 'Compresses the back of the neck without improving mid-back mobility.',
+          fix: 'Lead Cow with your collarbone and gaze only slightly forward along the floor.',
+        },
+        {
+          mistake: 'Hinging only in the lower back',
+          whyItMatters: 'Over-moves a flexible lumbar area while stiff upper-back segments stay frozen.',
+          fix: 'Press palms gently into the mat to spread shoulder blades wide during Cat.',
+        },
+      ],
+      safetyNotes: [
+        'Use fists or padded push-up handles if flat wrist extension feels uncomfortable.',
+        'Place a folded towel or thicker mat under your knees on hard flooring, and avoid forcing deep flexion if you have acute disc sensitivity.',
+      ],
+      easierVariant: 'Seated Chair Cat-Cow (hands resting lightly on thighs)',
+      harderVariant: 'Segmental Cat-Cow (pause and roll deliberately one vertebra at a time)',
+    },
+    relatedSlugs: ['childs-pose', 'bird-dog', 'downward-facing-dog'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Cat-Cow',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/15/cat-cow/',
+      },
+      {
+        title: 'Cleveland Clinic — Cat-Cow Stretch: How To Do It and Benefits',
+        url: 'https://health.clevelandclinic.org/cat-cow-stretch',
+      },
+      {
+        title: 'Healthline — How to Do Cat-Cow Pose and Stretch the Muscles in Your Back',
+        url: 'https://www.healthline.com/health/fitness-nutrition/cat-cow-how-to',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'childs-pose',
+    name: "Child's Pose",
+    altNames: ['Balasana', 'Extended Child Pose', 'Resting Pose'],
+    category: 'yoga',
+    secondaryCategories: ['stretch', 'recovery'],
+    timingMode: 'hold',
+    holdProfile: { holdSeconds: 45, restSeconds: 15, roundsLabel: '2 rounds' },
+    primaryMuscle: 'lats',
+    bodyViews: ['back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'isometric',
+    grip: 'No equipment — palms resting comfortably forward on mat',
+    starterPrescription: '2 × 45 sec hold',
+    tempo: { eccentric: 3, bottomPause: 45, concentric: 3, topPause: 0 },
+    breathing: 'Slow nasal breaths expanding gently into the lower back and side ribs.',
+    activations: [
+      { muscleId: 'lats', label: 'Lats (Overhead Lengthen)', role: 'primary', percentEstimate: 38 },
+      { muscleId: 'lower-back', label: 'Lower Back (Gentle Decompression)', role: 'secondary', percentEstimate: 28 },
+      { muscleId: 'posterior-deltoid', label: 'Rear Deltoid & Outer Shoulder', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus (Hip Fold)', role: 'stabilizer', percentEstimate: 16 },
+    ],
+    vectorFrames: [
+      {
+        id: 'childpose-1',
+        phaseLabel: '1. Kneeling Base',
+        cueCaption: 'Kneel tall on mat with big toes touching and knees spaced comfortably for your hips.',
+        svgComponentKey: 'childpose-kneel',
+      },
+      {
+        id: 'childpose-2',
+        phaseLabel: '2. Reach Long Forward',
+        cueCaption: 'Sink hips heavy toward heels and walk hands forward smoothly to lengthen lats and spine.',
+        svgComponentKey: 'childpose-reach',
+      },
+      {
+        id: 'childpose-3',
+        phaseLabel: '3. Rest & Expand Back',
+        cueCaption: 'Rest forehead gently on mat (or block) and take slow nasal breaths expanding the back ribs.',
+        svgComponentKey: 'childpose-breathe',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/childs-pose.webp',
+      alt: "Medical-textbook style anatomical illustration of extended child's pose highlighting primary lats in red, lower back and rear shoulders in orange, and glutes in blue.",
+      aspectRatio: '16/10',
+      cameraAngle: 'Rear-3/4 side view on mat • resting hold',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A restorative kneeling forward fold that gently lengthens the lats, shoulders, lower back, and hips while encouraging calm, slow recovery breathing between intense work.',
+      steps: [
+        {
+          title: 'Set a comfortable kneeling base',
+          instruction:
+            'Kneel on a mat with your big toes touching softly behind you. Choose either knees together (deeper lower-back round) or knees wider toward the mat edges (more space for hips, torso, and breathing).',
+        },
+        {
+          title: 'Fold hips back toward heels',
+          instruction:
+            'Exhale and sink your hips smoothly backward toward your heels. Stop at whatever depth feels calm and pain-free — a folded blanket tucked behind the knees removes excess joint bend.',
+        },
+        {
+          title: 'Walk hands long overhead',
+          instruction:
+            'Extend your arms comfortably forward across the mat with palms flat and elbows soft to invite a gentle stretch through the lats and side ribs. Rest your forehead lightly on the mat, a block, or stacked forearms.',
+        },
+        {
+          title: 'Breathe into the back body',
+          instruction:
+            'Stay relaxed for 30–60 seconds, directing slow nasal inhales into your lower ribs and back while letting your jaw, neck, and shoulders melt softly on every exhale.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Stance', cue: 'Big toes touch lightly while knees widen enough to eliminate hip pinching.' },
+        { category: 'Alignment', cue: 'Forehead rests supported on the mat, a yoga block, or stacked hands.' },
+        { category: 'Breathing', cue: 'Expand your lower back and side ribs 360° on each slow nasal inhale.' },
+        { category: 'ROM', cue: 'Keep the pose restful and pain-free — never force hips onto heels.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Forcing hips down onto painful knees or ankles',
+          whyItMatters: 'Turns a restorative recovery posture into joint compression.',
+          fix: 'Slide a rolled blanket behind the knees or support your seat with a pillow/bolster.',
+        },
+        {
+          mistake: 'Hanging the head floating mid-air',
+          whyItMatters: 'Keeps neck muscles tense instead of allowing full down-regulation.',
+          fix: 'Stack two fists or a yoga block beneath your forehead so the neck can fully relax.',
+        },
+        {
+          mistake: 'Holding shallow chest breaths',
+          whyItMatters: 'Misses the calm rib-expansion and parasympathetic recovery benefit.',
+          fix: 'Slow your exhale slightly longer than your inhale (e.g., 4s in / 6s out).',
+        },
+      ],
+      safetyNotes: [
+        'Use padding beneath knees, shins, or ankles whenever deep flexion feels tender.',
+        'If overhead shoulder extension feels pinched, rest arms relaxed alongside your legs with palms facing up.',
+      ],
+      easierVariant: "Supported Child's Pose (bolster/pillow beneath torso or forehead on stacked hands)",
+      harderVariant: "Side-Walking Child's Pose (walk hands gently left/right for 20s per side to stretch one lat deeper)",
+    },
+    relatedSlugs: ['cat-cow', 'downward-facing-dog', 'dead-hang'],
+    sources: [
+      {
+        title: "Cleveland Clinic — Child's Pose in Yoga: Benefits and Variations",
+        url: 'https://health.clevelandclinic.org/childs-pose',
+      },
+      {
+        title: "Yoga Journal — Child's Pose: How to Practice Balasana",
+        url: 'https://www.yogajournal.com/poses/child-s-pose/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
 ];

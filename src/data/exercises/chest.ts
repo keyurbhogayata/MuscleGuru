@@ -467,4 +467,123 @@ export const CHEST_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-29',
   },
+  {
+    slug: 'doorway-chest-stretch',
+    name: 'Doorway Chest Stretch',
+    altNames: ['Doorframe Pec Stretch', '90/90 Doorway Stretch', 'Pectoral Doorway Stretch'],
+    category: 'stretch',
+    timingMode: 'hold',
+    holdProfile: { holdSeconds: 30, sidesLabel: 'per side', restSeconds: 15, roundsLabel: '2–3 rounds' },
+    primaryMuscle: 'chest',
+    bodyViews: ['front'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'isometric',
+    grip: 'No equipment — forearm and palm resting flat against doorframe',
+    starterPrescription: '2–3 × 30 sec hold / side',
+    tempo: { eccentric: 2, bottomPause: 30, concentric: 2, topPause: 0 },
+    breathing: 'Slow, relaxed nasal breaths — ease slightly deeper only on a calm exhale.',
+    activations: [
+      { muscleId: 'mid-lower-chest', label: 'Mid & Lower Chest', role: 'primary', percentEstimate: 44 },
+      { muscleId: 'upper-chest', label: 'Upper Chest', role: 'primary', percentEstimate: 26 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'biceps', label: 'Biceps (Long Head Tension)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'doorchest-1',
+        phaseLabel: '1. 90° Doorframe Setup',
+        cueCaption: 'Bend working elbow to 90° at shoulder height with forearm flat on jamb and tall spine.',
+        svgComponentKey: 'doorchest-setup',
+      },
+      {
+        id: 'doorchest-2',
+        phaseLabel: '2. Step & Lean Forward',
+        cueCaption: 'Step forward into a gentle split stance and lean smoothly until the chest opens; hold 30s.',
+        svgComponentKey: 'doorchest-lean',
+      },
+      {
+        id: 'doorchest-3',
+        phaseLabel: '3. Rib & Shoulder Check',
+        cueCaption: 'Keep ribs stacked down, shoulder blade relaxed away from ear, and exhale slowly without pinching.',
+        svgComponentKey: 'doorchest-cue',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/doorway-chest-stretch.webp',
+      alt: 'Medical-textbook style anatomical illustration of a doorway chest stretch highlighting the pectoralis major in red, anterior deltoid in orange, and biceps in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 standing doorway view • 30-second static hold',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A simple static chest-opening stretch that lengthens tight pectoral and front-shoulder tissues to counter rounded desk posture and improve comfortable overhead range.',
+      steps: [
+        {
+          title: 'Brace your arm in a 90° goalpost',
+          instruction:
+            'Stand beside an open doorframe and raise one arm so your elbow aligns roughly at shoulder height with a 90° bend. Plant your palm and forearm comfortably flat against the vertical frame.',
+        },
+        {
+          title: 'Set a tall split stance',
+          instruction:
+            'Step your inside foot (or opposite foot) smoothly forward into a balanced split stance. Keep your head tall, shoulders relaxed down away from your ears, and lower ribs lightly knitted toward your pelvis.',
+        },
+        {
+          title: 'Lean forward until mild chest tension',
+          instruction:
+            'Shift your body weight slowly forward through the doorway as a single unit until you feel a broad, pleasant stretch across the front of your chest — never a sharp pinch in the front shoulder capsule.',
+        },
+        {
+          title: 'Hold, breathe & switch sides',
+          instruction:
+            'Hold calmly for 30 seconds while taking slow, steady exhales, then step back smoothly to release tension before matching the same hold on the opposite side.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Ear, shoulder, and pelvis move forward together as one tall column.' },
+        { category: 'Stance', cue: 'Use a staggered split stance so you can dial stretch intensity gradually with your legs.' },
+        { category: 'Bracing', cue: 'Keep lower ribs down — avoid arching the lower back to fake extra forward lean.' },
+        { category: 'Breathing', cue: 'Continuous slow nasal or pursed-lip exhales calm protective muscle tension.' },
+        { category: 'ROM', cue: 'Aim for a mild 5/10 muscular stretch across the pec belly, zero front-joint pinching.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Flaring the ribs and arching the lower back',
+          whyItMatters: 'Moves motion into the lumbar spine instead of actually lengthening the chest.',
+          fix: 'Lightly brace your abs and shift hips forward softly while keeping ribs tucked.',
+        },
+        {
+          mistake: 'Shrugging the shoulder up toward the ear',
+          whyItMatters: 'Compresses upper-shoulder space and increases neck tension.',
+          fix: 'Lower the elbow 1–2 inches below shoulder height and draw the shoulder blade softly down.',
+        },
+        {
+          mistake: 'Leaning too aggressively into sharp joint pain',
+          whyItMatters: 'Can irritate anterior shoulder capsule structures instead of stretching muscle.',
+          fix: 'Back off slightly until the sensation stays broad across the chest muscle belly.',
+        },
+      ],
+      safetyNotes: [
+        'Skip aggressive end-range holds if you have a history of anterior shoulder instability or recent dislocation.',
+        'Adjust elbow height slightly higher or lower to emphasize different pectoral fiber angles comfortably.',
+      ],
+      easierVariant: 'Lower-elbow Doorway Stretch (hand lower than shoulder) or Gentle Corner Chest Stretch',
+      harderVariant: 'Bilateral Two-Arm Doorway Chest Stretch held for 45 seconds (ribs stacked)',
+    },
+    relatedSlugs: ['band-shoulder-pass-through', 'band-pull-apart', 'scapular-push-up'],
+    sources: [
+      {
+        title: 'ACE Fitness — 5 Chest Stretch Variations to Improve Flexibility',
+        url: 'https://www.acefitness.org/resources/everyone/blog/5657/5-chest-stretch-variations/',
+      },
+      {
+        title: 'Higuchi et al. (PubMed, PMID 34766072) — Acute Effects of Doorway Stretch on Glenohumeral Rotational ROM and Scapular Position (2021)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/34766072/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
 ];

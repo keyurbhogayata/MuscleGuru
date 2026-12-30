@@ -465,4 +465,124 @@ export const CORE_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-29',
   },
+  {
+    slug: 'mountain-climbers',
+    name: 'Mountain Climbers',
+    altNames: ['Running Plank', 'Alternating Knee-Drive Plank'],
+    category: 'cardio',
+    timingMode: 'interval',
+    intervalProfile: { workSeconds: 30, restSeconds: 15, roundsLabel: '3–4 rounds' },
+    primaryMuscle: 'core',
+    bodyViews: ['front'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'isometric',
+    grip: 'Palms flat on floor, wrists stacked under shoulders, fingers spread',
+    starterPrescription: '3–4 × 30 sec work / 15 sec rest',
+    tempo: { eccentric: 1, bottomPause: 0, concentric: 1, topPause: 0 },
+    breathing: 'Rhythmic steady breaths matching alternating knee drives — never hold your breath.',
+    activations: [
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Core Brace)', role: 'primary', percentEstimate: 34 },
+      { muscleId: 'obliques', label: 'Obliques (Anti-Rotation)', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'hip-flexors', label: 'Hip Flexors (Knee Drive)', role: 'secondary', percentEstimate: 22 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Plank Support)', role: 'stabilizer', percentEstimate: 16 },
+      { muscleId: 'quads', label: 'Quads (Return Extension)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'mclimber-1',
+        phaseLabel: '1. High Plank Base',
+        cueCaption: 'Wrists stacked under shoulders, abs and glutes braced, straight level plank line.',
+        svgComponentKey: 'mclimber-plank',
+      },
+      {
+        id: 'mclimber-2',
+        phaseLabel: '2. Drive Knee Forward',
+        cueCaption: 'Pull one knee briskly toward chest while keeping hips level and upper spine quiet.',
+        svgComponentKey: 'mclimber-drive',
+      },
+      {
+        id: 'mclimber-3',
+        phaseLabel: '3. Alternating Switch',
+        cueCaption: 'Glide legs smoothly in an alternating rhythm with steady breathing and no hip bounce.',
+        svgComponentKey: 'mclimber-switch',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/mountain-climbers.webp',
+      alt: 'Medical-textbook style anatomical illustration of mountain climbers in a high plank highlighting primary abs in red, obliques and hip flexors in orange, and shoulders and quads in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 low side view • mid-knee drive',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A dynamic bodyweight conditioning drill that spikes heart rate while challenging your abs, obliques, hip flexors, and shoulders to hold a rock-steady high plank.',
+      steps: [
+        {
+          title: 'Build a stacked high-plank base',
+          instruction:
+            'Place palms flat slightly wider than shoulder-width directly beneath your shoulders with fingers spread wide. Step feet back hip-width onto the balls of your feet and lock a straight head-to-heel line.',
+        },
+        {
+          title: 'Brace hips level',
+          instruction:
+            'Press gently into the floor to broaden your upper back, knit lower ribs down, and brace your midsection so your hips stay level without sagging low or piking toward the ceiling.',
+        },
+        {
+          title: 'Drive one knee toward the chest',
+          instruction:
+            'Lift one foot cleanly off the mat and pull that knee forward straight beneath your torso toward your chest, keeping the toes hovering quietly rather than stomping heavily forward.',
+        },
+        {
+          title: 'Switch smoothly with rhythmic breath',
+          instruction:
+            'Send the driven leg straight back to the plank while pulling the opposite knee forward at a controlled pace you can hold cleanly for the entire 30-second interval.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Shoulders stay directly over wrists — avoid drifting backward into downward dog.' },
+        { category: 'Grip', cue: 'Spread fingers and press through knuckle bases to distribute wrist load evenly.' },
+        { category: 'Bracing', cue: 'Keep pelvis quiet and level so energy powers the legs instead of bouncing up and down.' },
+        { category: 'Breathing', cue: 'Quick, steady rhythmic exhales keep oxygen flowing through fast intervals.' },
+        { category: 'ROM', cue: 'Drive knee smoothly under hips/chest without rounding the lower back aggressively.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Piking hips high into a triangle',
+          whyItMatters: 'Unloads the core and pushes shoulders backward off the wrists.',
+          fix: 'Drop hips down to match shoulder-to-heel height and slow your pace slightly.',
+        },
+        {
+          mistake: 'Bouncing wildly for maximum speed',
+          whyItMatters: 'Trades plank stability for sloppy momentum and noisy landings.',
+          fix: 'Master smooth silent foot switches first before picking up cardio tempo.',
+        },
+        {
+          mistake: 'Hands sliding forward ahead of shoulders',
+          whyItMatters: 'Reduces leverage and irritates shoulders and wrists.',
+          fix: 'Check gaze just ahead of fingertips and keep chest stacked directly above thumbs.',
+        },
+      ],
+      safetyNotes: [
+        'Use push-up handles or an elevated bench if flat wrist extension causes discomfort.',
+        'Slow the tempo into deliberate march steps anytime form begins to sag inside an interval.',
+      ],
+      easierVariant: 'Incline Mountain Climbers (hands on sturdy bench) or Slow-March Mountain Climbers',
+      harderVariant: 'Cross-Body Mountain Climbers (knee toward opposite elbow) or 45-second intervals',
+    },
+    relatedSlugs: ['plank', 'jumping-jacks', 'push-up'],
+    sources: [
+      {
+        title: 'ACE Fitness Exercise Library — Mountain Climbers',
+        url: 'https://www.acefitness.org/resources/everyone/exercise-library/258/mountain-climbers/',
+      },
+      {
+        title: 'Healthline — What Do Mountain Climbers Work?',
+        url: 'https://www.healthline.com/health/fitness/what-do-mountain-climbers-work',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
 ];
