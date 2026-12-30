@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MUSCLE_MAP } from '../../data/muscles';
+import { getCategoryLabel, getEquipmentLabel, MUSCLE_MAP } from '../../data/muscles';
 import type { Exercise } from '../../types/exercise';
 import { VectorPoseFrame } from './VectorPoseFrame';
 
@@ -25,7 +25,10 @@ export function ExerciseCard({ exercise }: ExerciseCardProps) {
     >
       <div className="drafting-grid relative h-[156px] border-b border-line flex items-center justify-center p-2">
         <span className="absolute top-2 left-2 font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border border-emerald-700 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-500/70 uppercase">
-          {exercise.category}
+          {getCategoryLabel(exercise.category)}
+          {exercise.secondaryCategories?.length
+            ? ` +${exercise.secondaryCategories.length}`
+            : ''}
         </span>
         <span className="absolute top-2 right-2 font-mono text-[10px] px-1.5 py-0.5 rounded border border-line-strong bg-surface/95 text-ink-subtle">
           {exercise.vectorFrames.length} frames
@@ -50,7 +53,7 @@ export function ExerciseCard({ exercise }: ExerciseCardProps) {
             {exercise.difficulty}
           </span>
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded border border-line-strong bg-surface-muted text-ink">
-            {exercise.equipment}
+            {getEquipmentLabel(exercise.equipment)}
           </span>
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded border border-line-strong bg-surface-muted text-ink">
             {exercise.force}
