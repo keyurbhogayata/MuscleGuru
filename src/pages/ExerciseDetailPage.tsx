@@ -5,7 +5,7 @@ import { DrawingViewer } from '../components/exercise/DrawingViewer';
 import { ActivationBarChart } from '../components/exercise/ActivationBarChart';
 import { TempoTimeline } from '../components/exercise/TempoTimeline';
 import { FormGuideSections } from '../components/exercise/FormGuideSections';
-import { MUSCLES, MUSCLE_MAP } from '../data/muscles';
+import { MUSCLES, MUSCLE_MAP, getCategoryLabel, getEquipmentLabel } from '../data/muscles';
 import { EXERCISES, getExerciseBySlug } from '../data/exercises';
 import { getAncestors, resolveRoleMapForLayer } from '../lib/muscleTree';
 import { useDrawingMode } from '../hooks/useDrawingMode';
@@ -93,9 +93,21 @@ export function ExerciseDetailPage() {
             {exercise.name}
           </h1>
           <div className="flex flex-wrap gap-1.5">
-            <span className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border border-primary-mover text-primary-mover bg-red-50 dark:bg-red-950/60 dark:text-red-300 dark:border-red-500/70">
-              {exercise.category}
-            </span>
+            <Link
+              to={`/exercises?cat=${exercise.category}`}
+              className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border border-primary-mover text-red-700 bg-red-50 hover:bg-red-100 hover:border-red-700 transition dark:bg-red-950/60 dark:text-red-300 dark:border-red-500/70 dark:hover:bg-red-950/85 dark:hover:border-red-400"
+            >
+              {getCategoryLabel(exercise.category)}
+            </Link>
+            {(exercise.secondaryCategories ?? []).map((sec) => (
+              <Link
+                key={sec}
+                to={`/exercises?cat=${sec}`}
+                className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border border-line-strong bg-surface-muted text-ink-muted hover:border-ink hover:text-ink transition"
+              >
+                {getCategoryLabel(sec)}
+              </Link>
+            ))}
             <span
               className={`font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border ${
                 exercise.difficulty === 'beginner'
@@ -125,7 +137,7 @@ export function ExerciseDetailPage() {
             <div className="grid grid-cols-2 gap-x-3.5 gap-y-2.5">
               <div className="border-b border-dashed border-line pb-1.5">
                 <div className="font-mono text-[10px] uppercase text-ink-subtle">Equipment</div>
-                <div className="text-sm font-bold capitalize text-ink">{exercise.equipment}</div>
+                <div className="text-sm font-bold text-ink">{getEquipmentLabel(exercise.equipment)}</div>
               </div>
               <div className="border-b border-dashed border-line pb-1.5">
                 <div className="font-mono text-[10px] uppercase text-ink-subtle">Mechanic</div>
@@ -190,7 +202,13 @@ export function ExerciseDetailPage() {
       {/* Mid Grid: Activation Bar Chart + Tempo Timeline */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <ActivationBarChart activations={exercise.activations} />
-        <TempoTimeline tempo={exercise.tempo} breathing={exercise.breathing} />
+        <TempoTimeline
+          tempo={exercise.tempo}
+          breathing={exercise.breathing}
+          timingMode={exercise.timingMode}
+          holdProfile={exercise.holdProfile}
+          intervalProfile={exercise.intervalProfile}
+        />
       </div>
 
       <FormGuideSections exercise={exercise} />
@@ -204,9 +222,12 @@ export function ExerciseDetailPage() {
             <Link
               key={r.slug}
               to={`/exercises/${r.slug}`}
-              className="px-3 py-1 rounded-full border border-line-strong text-xs font-medium text-ink-muted hover:border-ink hover:text-ink transition capitalize"
+              className="px-3 py-1 rounded-full border border-line-strong text-xs font-medium text-ink-muted hover:border-ink hover:text-ink transition"
             >
-              {r.name} <span className="font-mono text-[10px] opacity-75">({r.equipment})</span>
+              {r.name}{' '}
+              <span className="font-mono text-[10px] text-ink-muted">
+                ({getEquipmentLabel(r.equipment)})
+              </span>
             </Link>
           ))}
           <Link

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { MUSCLES } from '../src/data/muscles.ts';
+import { MUSCLES, ALL_CATEGORY_OPTIONS, EQUIPMENT_OPTIONS } from '../src/data/muscles.ts';
 import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
 import { INTERMEDIATE_BODY_MAP } from '../src/data/body-map/intermediate.ts';
 import { DETAILED_BODY_MAP } from '../src/data/body-map/detailed.ts';
@@ -24,6 +24,9 @@ for (const err of validateMuscleTree(MUSCLES)) {
 
 const muscleIds = new Set(MUSCLES.map((m) => m.id));
 const validRoles = new Set(['primary', 'secondary', 'stabilizer']);
+const validCategories = new Set(ALL_CATEGORY_OPTIONS.filter((o) => o.id !== 'all').map((o) => o.id));
+const validEquipment = new Set(EQUIPMENT_OPTIONS.filter((o) => o.id !== 'all').map((o) => o.id));
+const validTimingModes = new Set(['reps', 'hold', 'interval']);
 
 // 2. Validate declarative SVG body-map layer integrity (unique regionIds, view coverage, valid muscleIds)
 const BODY_MAP_LAYERS = [STANDARD_BODY_MAP, INTERMEDIATE_BODY_MAP, DETAILED_BODY_MAP];
@@ -91,6 +94,61 @@ for (const { file, ex } of exerciseRecords) {
   // primaryMuscle validity
   if (!muscleIds.has(ex.primaryMuscle)) {
     failures.push(`Exercise "${slug}" (${file}) has invalid primaryMuscle reference: "${ex.primaryMuscle}"`);
+  }
+
+  // category & secondaryCategories validity
+  if (!validCategories.has(ex.category)) {
+    failures.push(`Exercise "${slug}" (${file}) has invalid category: "${String(ex.category)}"`);
+  }
+  if (ex.secondaryCategories !== undefined) {
+    if (!Array.isArray(ex.secondaryCategories)) {
+      failures.push(`Exercise "${slug}" (${file}) secondaryCategories must be an array`);
+    } else {
+      const seenSec = new Set();
+      for (const sec of ex.secondaryCategories) {
+        if (!validCategories.has(sec)) {
+          failures.push(`Exercise "${slug}" (${file}) has invalid secondaryCategory: "${String(sec)}"`);
+        } else if (sec === ex.category) {
+          failures.push(`Exercise "${slug}" (${file}) duplicates primary category "${sec}" in secondaryCategories`);
+        } else if (seenSec.has(sec)) {
+          failures.push(`Exercise "${slug}" (${file}) has duplicate secondaryCategory "${sec}"`);
+        } else {
+          seenSec.add(sec);
+        }
+      }
+    }
+  }
+
+  // equipment validity
+  if (!validEquipment.has(ex.equipment)) {
+    failures.push(`Exercise "${slug}" (${file}) has invalid equipment: "${String(ex.equipment)}"`);
+  }
+
+  // timingMode / holdProfile / intervalProfile validity
+  if (ex.timingMode !== undefined && !validTimingModes.has(ex.timingMode)) {
+    failures.push(`Exercise "${slug}" (${file}) has invalid timingMode: "${String(ex.timingMode)}"`);
+  }
+  if (ex.timingMode === 'hold') {
+    if (!ex.holdProfile || !Number.isInteger(ex.holdProfile.holdSeconds) || ex.holdProfile.holdSeconds <= 0) {
+      failures.push(`Exercise "${slug}" (${file}) timingMode="hold" requires holdProfile.holdSeconds > 0`);
+    }
+    if (
+      ex.holdProfile?.restSeconds !== undefined &&
+      (!Number.isInteger(ex.holdProfile.restSeconds) || ex.holdProfile.restSeconds < 0)
+    ) {
+      failures.push(`Exercise "${slug}" (${file}) holdProfile.restSeconds must be an integer >= 0`);
+    }
+  }
+  if (ex.timingMode === 'interval') {
+    if (
+      !ex.intervalProfile ||
+      !Number.isInteger(ex.intervalProfile.workSeconds) ||
+      ex.intervalProfile.workSeconds <= 0 ||
+      !Number.isInteger(ex.intervalProfile.restSeconds) ||
+      ex.intervalProfile.restSeconds < 0
+    ) {
+      failures.push(`Exercise "${slug}" (${file}) timingMode="interval" requires valid intervalProfile workSeconds/restSeconds`);
+    }
   }
 
   // anatomyImage asset existence / pending tracking

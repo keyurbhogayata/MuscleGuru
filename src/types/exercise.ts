@@ -112,17 +112,42 @@ export interface BodyMapLayerSpec {
   >;
 }
 
-// Future-proof modality categories (v1 ships 'strength';
-// stretches, mobility, cardio, yoga-pilates, and recovery arrive later).
+// Multi-category exercise modalities; exercises declare one primary category
+// and may tag additional secondaryCategories.
 export type ExerciseCategory =
   | 'strength'
+  | 'warm-up'
   | 'stretch'
-  | 'mobility'
   | 'cardio'
-  | 'yoga-pilates'
-  | 'recovery';
+  | 'yoga'
+  | 'recovery'
+  | 'pilates'
+  | 'mobility';
 
-export type Equipment = 'bodyweight' | 'dumbbells' | 'barbell' | 'cable' | 'machine';
+export type Equipment =
+  | 'bodyweight'
+  | 'dumbbells'
+  | 'barbell'
+  | 'cable'
+  | 'machine'
+  | 'kettlebells'
+  | 'smith-machine'
+  | 'resistance-band';
+
+export type TimingMode = 'reps' | 'hold' | 'interval';
+
+export interface HoldProfile {
+  holdSeconds: number;
+  sidesLabel?: string;
+  restSeconds?: number;
+  roundsLabel?: string;
+}
+
+export interface IntervalProfile {
+  workSeconds: number;
+  restSeconds: number;
+  roundsLabel?: string;
+}
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
 export type Mechanic = 'compound' | 'isolation';
 export type ForceType = 'push' | 'pull' | 'hinge' | 'squat' | 'carry' | 'isometric';
@@ -299,6 +324,10 @@ export interface Exercise {
   name: string;
   altNames: string[];
   category: ExerciseCategory;
+  secondaryCategories?: ExerciseCategory[];
+  timingMode?: TimingMode;
+  holdProfile?: HoldProfile;
+  intervalProfile?: IntervalProfile;
   primaryMuscle: MuscleId;
   bodyViews: BodyView[];
   equipment: Equipment;

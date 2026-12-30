@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react';
-import { MUSCLE_MAP } from '../../data/muscles';
+import { getCategoryLabel, getEquipmentLabel, MUSCLE_MAP } from '../../data/muscles';
 import { getMuscleExerciseMatches } from '../../data/exercises';
 import { MAP_ZOOM_VIEWBOXES } from '../../data/body-map/shared';
 import { STANDARD_BODY_MAP } from '../../data/body-map/standard';
@@ -8,6 +8,7 @@ import type {
   BodyMapRegionSpec,
   BodyView,
   Equipment,
+  ExerciseCategory,
   MapZoomRegion,
   MuscleId,
   MuscleRole,
@@ -19,6 +20,7 @@ interface BodyMapSvgProps {
   interactive?: boolean;
   className?: string;
   equipmentFilter?: 'all' | Equipment;
+  categoryFilter?: 'all' | ExerciseCategory;
   hoveredMuscle?: MuscleId | null;
   roleMap?: Partial<Record<MuscleId, MuscleRole>>;
   layerSpec?: BodyMapLayerSpec;
@@ -78,18 +80,30 @@ function renderSvgShape(shape: SvgShapeSpec, key: string, extraProps?: ShapeRend
   }
 }
 
-function formatRegionStatus(primaryCount: number, secondaryCount: number, equipmentFilter: 'all' | Equipment): string {
-  if (equipmentFilter === 'all') {
+export function formatMuscleStatus(
+  primaryCount: number,
+  secondaryCount: number,
+  equipmentFilter: 'all' | Equipment,
+  categoryFilter: 'all' | ExerciseCategory,
+): string {
+  const activeLabel = [
+    categoryFilter !== 'all' ? getCategoryLabel(categoryFilter) : null,
+    equipmentFilter !== 'all' ? getEquipmentLabel(equipmentFilter) : null,
+  ]
+    .filter(Boolean)
+    .join(' • ');
+
+  if (!activeLabel) {
     if (primaryCount > 0) return `${primaryCount} guide${primaryCount === 1 ? '' : 's'}`;
     if (secondaryCount > 0) return `${secondaryCount} secondary/stabilizer match${secondaryCount === 1 ? '' : 'es'}`;
     return '0 guides yet — planned next';
   }
-  const eqLabel = equipmentFilter === 'dumbbells' ? 'dumbbell' : equipmentFilter;
-  if (primaryCount > 0) return `${primaryCount} ${eqLabel} guide${primaryCount === 1 ? '' : 's'}`;
+
+  if (primaryCount > 0) return `${primaryCount} guide${primaryCount === 1 ? '' : 's'} (${activeLabel})`;
   if (secondaryCount > 0) {
-    return `0 primary, ${secondaryCount} secondary/stabilizer ${eqLabel} match${secondaryCount === 1 ? '' : 'es'}`;
+    return `0 primary, ${secondaryCount} secondary/stabilizer match${secondaryCount === 1 ? '' : 'es'} (${activeLabel})`;
   }
-  return `0 ${eqLabel} guides`;
+  return `0 guides (${activeLabel})`;
 }
 
 export function BodyMapSvg({
@@ -97,6 +111,7 @@ export function BodyMapSvg({
   interactive = false,
   className = 'body-map-svg-main',
   equipmentFilter = 'all',
+  categoryFilter = 'all',
   hoveredMuscle = null,
   roleMap,
   layerSpec = STANDARD_BODY_MAP,
@@ -116,14 +131,14 @@ export function BodyMapSvg({
     if (hasRoleMap) return map;
     for (const region of viewSpec.regions) {
       if (map.has(region.muscleId)) continue;
-      const matches = getMuscleExerciseMatches(region.muscleId, equipmentFilter);
+      const matches = getMuscleExerciseMatches(region.muscleId, equipmentFilter, 'all', categoryFilter);
       map.set(region.muscleId, {
         primaryCount: matches.primary.length,
         secondaryCount: matches.secondary.length,
       });
     }
     return map;
-  }, [viewSpec, equipmentFilter, hasRoleMap]);
+  }, [viewSpec, equipmentFilter, categoryFilter, hasRoleMap]);
 
   const getRegionProps = (region: BodyMapRegionSpec) => {
     const { muscleId, regionId } = region;
@@ -139,9 +154,10 @@ export function BodyMapSvg({
       primaryCount: 0,
       secondaryCount: 0,
     };
-    const isDimmed = equipmentFilter !== 'all' && primaryCount === 0;
-    const isSecondaryOnly = equipmentFilter === 'all' && primaryCount === 0 && secondaryCount > 0;
-    const isEmptyLayer = equipmentFilter === 'all' && primaryCount === 0 && secondaryCount === 0;
+    const hasActiveFilter = equipmentFilter !== 'all' || categoryFilter !== 'all';
+    const isDimmed = hasActiveFilter && primaryCount === 0;
+    const isSecondaryOnly = !hasActiveFilter && primaryCount === 0 && secondaryCount > 0;
+    const isEmptyLayer = !hasActiveFilter && primaryCount === 0 && secondaryCount === 0;
     const isHovered = hoveredMuscle === muscleId;
     const regionClass = `muscle-region${isDimmed ? ' is-dimmed' : ''}${isSecondaryOnly ? ' is-secondary-only' : ''}${isEmptyLayer ? ' is-empty-layer' : ''}${isHovered ? ' is-hovered' : ''}`;
 
@@ -153,7 +169,7 @@ export function BodyMapSvg({
     }
 
     const muscle = MUSCLE_MAP[muscleId];
-    const statusLabel = formatRegionStatus(primaryCount, secondaryCount, equipmentFilter);
+    const statusLabel = formatMuscleStatus(primaryCount, secondaryCount, equipmentFilter, categoryFilter);
     return {
       className: regionClass,
       'data-region': regionId,

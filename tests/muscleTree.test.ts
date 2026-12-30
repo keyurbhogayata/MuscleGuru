@@ -5,12 +5,22 @@ import {
   getDescendants,
   getExercisesForMuscle,
   getSubtreeIds,
+  matchesCategory,
   muscleAppearsOnLayer,
   resolveRoleMapForLayer,
   validateBodyMapLayer,
   validateMuscleTree,
 } from '../src/lib/muscleTree.ts';
-import { MUSCLE_MAP, MUSCLES } from '../src/data/muscles.ts';
+import {
+  ALL_CATEGORY_OPTIONS,
+  EQUIPMENT_OPTIONS,
+  MORE_CATEGORY_OPTIONS,
+  MUSCLE_MAP,
+  MUSCLES,
+  PRIMARY_CATEGORY_OPTIONS,
+  getCategoryLabel,
+  getEquipmentLabel,
+} from '../src/data/muscles.ts';
 import { STANDARD_BODY_MAP } from '../src/data/body-map/standard.ts';
 import { INTERMEDIATE_BODY_MAP } from '../src/data/body-map/intermediate.ts';
 import { DETAILED_BODY_MAP } from '../src/data/body-map/detailed.ts';
@@ -573,5 +583,103 @@ describe('DETAILED_BODY_MAP spec', () => {
     for (const replaced of ['traps', 'abs', 'biceps', 'triceps', 'quads', 'hamstrings'] as const) {
       assert.ok(!allMuscleIds.has(replaced), `parent muscle "${replaced}" should not appear on detailed layer`);
     }
+  });
+});
+
+describe('matchesCategory and multi-category filtering', () => {
+  const multiCatExercises = [
+    {
+      slug: 'cat-cow',
+      category: 'warm-up' as const,
+      secondaryCategories: ['stretch' as const, 'yoga' as const],
+      primaryMuscle: 'lower-back',
+      equipment: 'bodyweight' as const,
+      difficulty: 'beginner' as const,
+      activations: [{ muscleId: 'lower-back', role: 'primary' as const }],
+    },
+    {
+      slug: 'kettlebell-swing',
+      category: 'strength' as const,
+      secondaryCategories: ['cardio' as const],
+      primaryMuscle: 'glutes',
+      equipment: 'kettlebells' as const,
+      difficulty: 'intermediate' as const,
+      activations: [{ muscleId: 'glutes', role: 'primary' as const }],
+    },
+    {
+      slug: 'smith-squat',
+      category: 'strength' as const,
+      primaryMuscle: 'quads',
+      equipment: 'smith-machine' as const,
+      difficulty: 'beginner' as const,
+      activations: [{ muscleId: 'quads', role: 'primary' as const }],
+    },
+  ];
+
+  const miniTree = [
+    { id: 'lower-back', views: ['back'] as const, mapLayer: 'standard' as const },
+    { id: 'glutes', views: ['back'] as const, mapLayer: 'standard' as const },
+    { id: 'quads', views: ['front'] as const, mapLayer: 'standard' as const },
+  ];
+
+  it('matches primary, secondaryCategories, and all without throwing on undefined secondaryCategories', () => {
+    assert.equal(matchesCategory(multiCatExercises[0], 'all'), true);
+    assert.equal(matchesCategory(multiCatExercises[0], 'warm-up'), true);
+    assert.equal(matchesCategory(multiCatExercises[0], 'stretch'), true);
+    assert.equal(matchesCategory(multiCatExercises[0], 'yoga'), true);
+    assert.equal(matchesCategory(multiCatExercises[0], 'cardio'), false);
+    assert.equal(matchesCategory(multiCatExercises[2], 'strength'), true);
+    assert.equal(matchesCategory(multiCatExercises[2], 'stretch'), false);
+  });
+
+  it('filters getExercisesForMuscle by category and new equipment values with zero duplicates', () => {
+    const asWarmUp = getExercisesForMuscle('lower-back', multiCatExercises, miniTree, {
+      category: 'warm-up',
+    });
+    const asStretch = getExercisesForMuscle('lower-back', multiCatExercises, miniTree, {
+      category: 'stretch',
+    });
+    assert.deepEqual(asWarmUp.primary.map((e) => e.slug), ['cat-cow']);
+    assert.deepEqual(asStretch.primary.map((e) => e.slug), ['cat-cow']);
+
+    const kbCardio = getExercisesForMuscle('glutes', multiCatExercises, miniTree, {
+      category: 'cardio',
+      equipment: 'kettlebells',
+    });
+    assert.deepEqual(kbCardio.primary.map((e) => e.slug), ['kettlebell-swing']);
+
+    const smith = getExercisesForMuscle('quads', multiCatExercises, miniTree, {
+      equipment: 'smith-machine',
+    });
+    assert.deepEqual(smith.primary.map((e) => e.slug), ['smith-squat']);
+
+    const none = getExercisesForMuscle('quads', multiCatExercises, miniTree, {
+      category: 'yoga',
+    });
+    assert.deepEqual(none.all, []);
+  });
+});
+
+describe('category and equipment option metadata', () => {
+  it('exposes primary pills, overflow categories, and 8 equipment filters with clean labels', () => {
+    assert.deepEqual(
+      PRIMARY_CATEGORY_OPTIONS.map((o) => o.id),
+      ['all', 'strength', 'warm-up', 'stretch', 'cardio', 'yoga'],
+    );
+    assert.deepEqual(
+      MORE_CATEGORY_OPTIONS.map((o) => o.id),
+      ['recovery', 'pilates', 'mobility'],
+    );
+    assert.equal(ALL_CATEGORY_OPTIONS.length, PRIMARY_CATEGORY_OPTIONS.length + MORE_CATEGORY_OPTIONS.length);
+    assert.deepEqual(
+      EQUIPMENT_OPTIONS.map((o) => o.id),
+      ['all', 'bodyweight', 'dumbbells', 'barbell', 'cable', 'machine', 'kettlebells', 'smith-machine', 'resistance-band'],
+    );
+    assert.equal(getCategoryLabel('warm-up'), 'Warm-Up');
+    assert.equal(getCategoryLabel('stretch'), 'Stretches');
+    assert.equal(getCategoryLabel('yoga'), 'Yoga');
+    assert.equal(getEquipmentLabel('smith-machine'), 'Smith Machine');
+    assert.equal(getEquipmentLabel('resistance-band'), 'Resistance Band');
+    assert.equal(getEquipmentLabel('kettlebells'), 'Kettlebells');
   });
 });

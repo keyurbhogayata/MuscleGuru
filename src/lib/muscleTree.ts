@@ -1,4 +1,12 @@
-import type { BodyMapLayerSpec, BodyView, Difficulty, Equipment, MapLayer, MuscleRole } from '../types/exercise';
+import type {
+  BodyMapLayerSpec,
+  BodyView,
+  Difficulty,
+  Equipment,
+  ExerciseCategory,
+  MapLayer,
+  MuscleRole,
+} from '../types/exercise';
 
 export interface MuscleNodeLike {
   id: string;
@@ -16,6 +24,8 @@ const ROLE_PRIORITY: Record<MuscleRole, number> = {
 
 export interface MuscleExerciseLike {
   slug: string;
+  category?: ExerciseCategory;
+  secondaryCategories?: readonly ExerciseCategory[];
   primaryMuscle: string;
   equipment: Equipment;
   difficulty: Difficulty;
@@ -25,6 +35,15 @@ export interface MuscleExerciseLike {
 export interface ExerciseMatchOptions {
   equipment?: 'all' | Equipment;
   difficulty?: 'all' | Difficulty;
+  category?: 'all' | ExerciseCategory;
+}
+
+export function matchesCategory(
+  exercise: Pick<MuscleExerciseLike, 'category' | 'secondaryCategories'>,
+  category: 'all' | ExerciseCategory,
+): boolean {
+  if (category === 'all') return true;
+  return exercise.category === category || (exercise.secondaryCategories?.includes(category) ?? false);
 }
 
 export interface MuscleExerciseMatches<TExercise extends MuscleExerciseLike> {
@@ -147,13 +166,14 @@ export function getExercisesForMuscle<TExercise extends MuscleExerciseLike, TMus
   muscles: readonly TMuscle[],
   options: ExerciseMatchOptions = {},
 ): MuscleExerciseMatches<TExercise> {
-  const { equipment = 'all', difficulty = 'all' } = options;
+  const { equipment = 'all', difficulty = 'all', category = 'all' } = options;
   const subtree = getSubtreeIds(muscleId, muscles);
 
   const primaryBySlug = new Map<string, TExercise>();
   const secondaryBySlug = new Map<string, TExercise>();
 
   for (const ex of exercises) {
+    if (!matchesCategory(ex, category)) continue;
     if (equipment !== 'all' && ex.equipment !== equipment) continue;
     if (difficulty !== 'all' && ex.difficulty !== difficulty) continue;
 
