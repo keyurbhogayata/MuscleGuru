@@ -113,7 +113,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
       if (!container) return;
       const rect = container.getBoundingClientRect();
       const viewportWidth = document.documentElement.clientWidth;
-      if (rect.width === 0 || viewportWidth < 640) {
+      if (rect.width === 0) {
         setEquipmentOpen(false);
         return;
       }
