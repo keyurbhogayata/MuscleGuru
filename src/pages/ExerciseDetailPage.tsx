@@ -33,7 +33,7 @@ export function ExerciseDetailPage() {
           <p className="text-sm text-ink-muted mb-4">
             Return to the muscle map or browse the {EXERCISES.length} live exercise guides.
           </p>
-          <Link to="/" className="inline-block px-4 py-2 rounded-md bg-ink text-white text-sm font-semibold">
+          <Link to="/" className="inline-block px-4 py-2 rounded-md bg-ink text-ink-inverse text-sm font-semibold hover:opacity-90">
             ← Back to Muscle Map
           </Link>
         </div>
@@ -54,9 +54,9 @@ export function ExerciseDetailPage() {
     .filter((e): e is NonNullable<typeof e> => Boolean(e));
 
   const roleBadgeClass = {
-    primary: 'border-primary-mover text-primary-mover bg-red-50',
-    secondary: 'border-secondary-mover text-amber-800 bg-amber-50',
-    stabilizer: 'border-stabilizer-mover text-stabilizer-mover bg-blue-50',
+    primary: 'border-primary-mover text-primary-mover bg-red-50 dark:bg-red-950/60 dark:text-red-300 dark:border-red-500/70',
+    secondary: 'border-secondary-mover text-amber-800 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-500/70',
+    stabilizer: 'border-stabilizer-mover text-stabilizer-mover bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-500/70',
   } as const;
 
   const roleSwatchClass = {
@@ -93,14 +93,14 @@ export function ExerciseDetailPage() {
             {exercise.name}
           </h1>
           <div className="flex flex-wrap gap-1.5">
-            <span className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border border-primary-mover text-primary-mover bg-red-50">
+            <span className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border border-primary-mover text-primary-mover bg-red-50 dark:bg-red-950/60 dark:text-red-300 dark:border-red-500/70">
               {exercise.category}
             </span>
             <span
               className={`font-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded border ${
                 exercise.difficulty === 'beginner'
-                  ? 'border-teal-600 text-teal-700 bg-teal-50'
-                  : 'border-violet-600 text-violet-700 bg-violet-50'
+                  ? 'border-teal-600 text-teal-700 bg-teal-50 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-500/70'
+                  : 'border-violet-600 text-violet-700 bg-violet-50 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-500/70'
               }`}
             >
               {exercise.difficulty}

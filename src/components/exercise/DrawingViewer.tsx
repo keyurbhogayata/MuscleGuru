@@ -38,7 +38,7 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
             aria-selected={mode === 'vector'}
             onClick={() => onModeChange('vector')}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition ${
-              mode === 'vector' ? 'bg-ink text-white shadow-xs' : 'text-ink-muted hover:text-ink'
+              mode === 'vector' ? 'bg-ink text-ink-inverse shadow-xs' : 'text-ink-muted hover:text-ink'
             }`}
           >
             Clean Vector
@@ -49,7 +49,7 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
             aria-selected={mode === 'anatomy'}
             onClick={() => onModeChange('anatomy')}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition ${
-              mode === 'anatomy' ? 'bg-ink text-white shadow-xs' : 'text-ink-muted hover:text-ink'
+              mode === 'anatomy' ? 'bg-ink text-ink-inverse shadow-xs' : 'text-ink-muted hover:text-ink'
             }`}
           >
             Detailed Anatomy
@@ -63,7 +63,7 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
               onClick={() => setVectorLayout('all')}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer transition ${
                 vectorLayout === 'all'
-                  ? 'bg-ink border-ink text-white'
+                  ? 'bg-ink border-ink text-ink-inverse'
                   : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
               }`}
             >
@@ -74,7 +74,7 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
               onClick={() => setVectorLayout('single')}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer transition ${
                 vectorLayout === 'single'
-                  ? 'bg-ink border-ink text-white'
+                  ? 'bg-ink border-ink text-ink-inverse'
                   : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
               }`}
             >
@@ -106,14 +106,14 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
                     isSelected ? 'border-2 border-ink' : 'border border-line-strong hover:border-ink'
                   }`}
                 >
-                  <div className="px-2.5 py-1.5 border-b border-line bg-slate-50/90 flex items-center justify-between gap-2 font-mono text-[10.5px] font-bold whitespace-nowrap">
+                  <div className="px-2.5 py-1.5 border-b border-line bg-surface-muted/95 flex items-center justify-between gap-2 font-mono text-[10.5px] font-bold whitespace-nowrap">
                     <span className="text-ink">{frame.phaseLabel}</span>
                     <span className="text-ink-subtle">280×210</span>
                   </div>
                   <div className="p-1">
                     <VectorPoseFrame poseKey={frame.svgComponentKey} />
                   </div>
-                  <div className="px-2.5 py-2 border-t border-dashed border-line bg-white text-xs text-ink-muted leading-snug mt-auto">
+                  <div className="px-2.5 py-2 border-t border-dashed border-line bg-surface text-xs text-ink-muted leading-snug mt-auto">
                     {frame.cueCaption}
                   </div>
                 </div>
@@ -138,7 +138,7 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
                   onClick={() => setActiveStepIdx(i)}
                   className={`w-7 h-7 rounded-full border font-mono text-xs font-bold cursor-pointer transition ${
                     i === activeStepIdx
-                      ? 'bg-ink text-white border-ink'
+                      ? 'bg-ink text-ink-inverse border-ink'
                       : 'bg-surface text-ink border-line-strong hover:border-ink'
                   }`}
                 >
@@ -172,10 +172,10 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
         </>
       ) : (
         <>
-          <div className="border border-line-strong rounded-md bg-white overflow-hidden">
+          <div className="border border-line-strong rounded-md bg-surface overflow-hidden">
             {exercise.anatomyImage.status === 'pending' ? (
               <div className="drafting-grid aspect-[16/10] flex flex-col items-center justify-center p-6 text-center">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-amber-600 bg-amber-50 text-amber-800 mb-3">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-amber-600 bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-500/70 mb-3">
                   Plate Queued • Clean Vector Live
                 </span>
                 <p className="text-[15px] font-bold text-ink">
@@ -190,18 +190,20 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
                 <button
                   type="button"
                   onClick={() => onModeChange('vector')}
-                  className="mt-4 px-3.5 py-1.5 rounded-md bg-ink text-white text-xs font-semibold cursor-pointer hover:bg-slate-800"
+                  className="mt-4 px-3.5 py-1.5 rounded-md bg-ink text-ink-inverse text-xs font-semibold cursor-pointer hover:opacity-90"
                 >
                   View Clean Vector Diagrams
                 </button>
               </div>
             ) : !imgFailed ? (
-              <img
-                src={exercise.anatomyImage.src}
-                alt={exercise.anatomyImage.alt}
-                onError={() => setImgFailed(true)}
-                className="w-full h-auto block object-contain bg-white"
-              />
+              <div className="anatomy-plate-frame">
+                <img
+                  src={exercise.anatomyImage.src}
+                  alt={exercise.anatomyImage.alt}
+                  onError={() => setImgFailed(true)}
+                  className="w-full h-auto block object-contain"
+                />
+              </div>
             ) : (
               <div className="aspect-[16/10] flex flex-col items-center justify-center p-6 text-center bg-surface-muted border-dashed">
                 <p className="font-mono text-xs font-bold text-ink">Anatomy plate failed to load</p>
@@ -211,7 +213,7 @@ export function DrawingViewer({ exercise, mode, onModeChange }: DrawingViewerPro
                 <button
                   type="button"
                   onClick={() => onModeChange('vector')}
-                  className="mt-3 px-3 py-1.5 rounded-md bg-ink text-white text-xs font-semibold cursor-pointer"
+                  className="mt-3 px-3 py-1.5 rounded-md bg-ink text-ink-inverse text-xs font-semibold cursor-pointer hover:opacity-90"
                 >
                   Switch to Clean Vector
                 </button>

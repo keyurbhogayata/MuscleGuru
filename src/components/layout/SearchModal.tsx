@@ -111,7 +111,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[3px] flex items-start justify-center pt-[10vh] p-4"
+      className="fixed inset-0 z-50 bg-slate-950/55 dark:bg-black/65 backdrop-blur-[3px] flex items-start justify-center pt-[10vh] p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Search MuscleGuru"
@@ -119,9 +119,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-[580px] bg-surface border-[1.5px] border-ink rounded-[14px] shadow-[0_24px_60px_rgba(15,23,42,0.18),6px_6px_0_rgba(15,23,42,0.16)] overflow-hidden">
+      <div className="w-full max-w-[580px] bg-surface border-[1.5px] border-ink rounded-[14px] shadow-[0_24px_60px_rgba(15,23,42,0.18),6px_6px_0_rgba(15,23,42,0.16)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55),6px_6px_0_rgba(0,0,0,0.45)] overflow-hidden">
         <div className="flex items-center gap-2.5 px-4 py-3 border-b border-line">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2.2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="text-ink-subtle shrink-0">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>

@@ -44,7 +44,7 @@ export function AboutPage() {
         <div>
           <Link
             to="/"
-            className="inline-block px-4 py-2 rounded-md bg-ink text-white text-[13px] font-semibold hover:bg-slate-800"
+            className="inline-block px-4 py-2 rounded-md bg-ink text-ink-inverse text-[13px] font-semibold hover:opacity-90"
           >
             ← Return to Full-Screen Muscle Map
           </Link>

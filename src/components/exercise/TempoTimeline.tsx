@@ -8,10 +8,10 @@ interface TempoTimelineProps {
 export function TempoTimeline({ tempo, breathing }: TempoTimelineProps) {
   const total = Math.max(1, tempo.eccentric + tempo.bottomPause + tempo.concentric + tempo.topPause);
   const segments = [
-    { key: 'ecc', sec: tempo.eccentric, label: 'Down', bg: 'bg-sky-100' },
-    { key: 'bp', sec: tempo.bottomPause, label: 'Pause', bg: 'bg-amber-100' },
-    { key: 'con', sec: tempo.concentric, label: 'Up', bg: 'bg-emerald-100' },
-    { key: 'tp', sec: tempo.topPause, label: 'Top', bg: 'bg-slate-100' },
+    { key: 'ecc', sec: tempo.eccentric, label: 'Down', bg: 'bg-sky-100 dark:bg-sky-950/70' },
+    { key: 'bp', sec: tempo.bottomPause, label: 'Pause', bg: 'bg-amber-100 dark:bg-amber-950/70' },
+    { key: 'con', sec: tempo.concentric, label: 'Up', bg: 'bg-emerald-100 dark:bg-emerald-950/70' },
+    { key: 'tp', sec: tempo.topPause, label: 'Top', bg: 'bg-surface-muted' },
   ];
 
   return (

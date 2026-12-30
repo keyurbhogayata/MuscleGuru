@@ -86,7 +86,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                 setTooltipPos(null);
               }}
               className={`px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold capitalize cursor-pointer transition ${
-                mapView === side ? 'bg-ink text-white shadow-xs' : 'text-ink-muted hover:text-ink'
+                mapView === side ? 'bg-ink text-ink-inverse shadow-xs' : 'text-ink-muted hover:text-ink'
               }`}
             >
               {side}
@@ -120,7 +120,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                   !opt.available
                     ? 'border border-dashed border-line-strong text-ink-subtle opacity-55 cursor-not-allowed'
                     : active
-                      ? 'bg-ink text-white shadow-xs cursor-pointer'
+                      ? 'bg-ink text-ink-inverse shadow-xs cursor-pointer'
                       : 'text-ink-muted hover:text-ink cursor-pointer'
                 }`}
               >
@@ -144,7 +144,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                 onClick={() => setEquipment(opt.id)}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium whitespace-nowrap cursor-pointer transition ${
                   active
-                    ? 'bg-ink border-ink text-white'
+                    ? 'bg-ink border-ink text-ink-inverse'
                     : count === 0
                       ? 'bg-surface border-dashed border-line-strong text-ink-muted opacity-55 hover:opacity-90'
                       : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
@@ -162,7 +162,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           onClick={onOpenWelcome}
           title="How MuscleGuru works (Welcome guide)"
           aria-label="Open welcome guide"
-          className="w-[30px] h-[30px] rounded-full border border-line-strong bg-surface text-ink font-mono font-bold text-[13px] grid place-items-center shrink-0 cursor-pointer hover:bg-ink hover:text-white hover:border-ink transition"
+          className="w-[30px] h-[30px] rounded-full border border-line-strong bg-surface text-ink font-mono font-bold text-[13px] grid place-items-center shrink-0 cursor-pointer hover:bg-ink hover:text-ink-inverse hover:border-ink transition"
         >
           ?
         </button>
@@ -187,7 +187,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                   setTooltipPos(null);
                 }}
                 className={`px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer transition ${
-                  active ? 'bg-ink text-white shadow-xs' : 'text-ink-muted hover:text-ink'
+                  active ? 'bg-ink text-ink-inverse shadow-xs' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 {opt.label}
@@ -200,22 +200,22 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
       {/* MAX-SCREEN CENTERPIECE: ONLY THE INTERACTIVE MUSCLE DIAGRAM */}
       <div className="relative flex-1 w-full flex flex-col items-center justify-center min-h-[380px] py-1">
         <div className="hidden lg:flex flex-col gap-1.5 absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-wider text-ink-subtle pointer-events-none">
-          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-white/70">
+          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70">
             {totalShown} / {EXERCISES.length} live
           </span>
-          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-white/70 capitalize">
+          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70 capitalize">
             Filter: {equipment === 'all' ? 'All gear' : equipment}
           </span>
         </div>
 
         <div className="hidden lg:flex flex-col gap-1.5 absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-wider text-ink-subtle pointer-events-none text-right">
-          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-white/70">
+          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70">
             Hover: preview
           </span>
-          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-white/70">
+          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70">
             Click: open muscle
           </span>
-          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-white/70">
+          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70">
             Tab + Enter
           </span>
         </div>
@@ -249,7 +249,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                   <span
                     className={`font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded border ${
                       previewIsSecondaryOnly
-                        ? 'border-amber-500/70 bg-amber-50 text-amber-900'
+                        ? 'border-amber-500/70 bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-500/70'
                         : previewIsEmptyAll
                           ? 'border-dashed border-line-strong bg-surface-muted text-ink-subtle'
                           : 'border-line-strong bg-surface-muted text-ink'
@@ -285,7 +285,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             <button
               type="button"
               onClick={() => openMuscle(previewMuscle.id)}
-              className="px-3.5 py-2 rounded-md border-[1.5px] border-ink bg-ink text-white text-[13px] font-semibold whitespace-nowrap cursor-pointer hover:bg-slate-800 shrink-0"
+              className="px-3.5 py-2 rounded-md border-[1.5px] border-ink bg-ink text-ink-inverse text-[13px] font-semibold whitespace-nowrap cursor-pointer hover:opacity-90 shrink-0"
             >
               Open {previewMuscle.name} →
             </button>
@@ -302,7 +302,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
         {layerError && (
           <p
             role="status"
-            className="self-center font-mono text-[10px] text-amber-800 bg-amber-50/80 border border-dashed border-amber-400/70 rounded px-2.5 py-0.5"
+            className="self-center font-mono text-[10px] text-amber-800 bg-amber-50/80 border border-dashed border-amber-400/70 dark:text-amber-300 dark:bg-amber-950/60 dark:border-amber-500/70 rounded px-2.5 py-0.5"
           >
             Could not load requested map layer — showing{' '}
             {MAP_LAYER_OPTIONS.find((o) => o.id === layerSpec.layer)?.label ?? 'Basic'} map.
@@ -313,7 +313,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           type="button"
           aria-expanded={quickJumpOpen}
           onClick={() => setQuickJumpOpen((v) => !v)}
-          className="self-center px-2.5 py-1 rounded text-[11px] font-mono text-ink-muted hover:text-ink hover:bg-slate-900/5 cursor-pointer"
+          className="self-center px-2.5 py-1 rounded text-[11px] font-mono text-ink-muted hover:text-ink hover:bg-ink/5 cursor-pointer"
         >
           {quickJumpOpen ? 'Hide' : 'Quick jump:'} {visibleMuscles.length} muscle list{' '}
           {quickJumpOpen ? '▴' : '▾'}
@@ -335,7 +335,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                     p > 0
                       ? 'bg-surface border-line-strong text-ink hover:border-ink'
                       : isSecondaryOnly
-                        ? 'bg-amber-50/60 border-amber-500/60 text-amber-900 hover:border-amber-600'
+                        ? 'bg-amber-50/60 border-amber-500/60 text-amber-900 hover:border-amber-600 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-500/70 dark:hover:border-amber-400'
                         : 'bg-surface border-dashed border-line-strong text-ink-muted opacity-55 hover:opacity-90'
                   }`}
                 >
@@ -354,7 +354,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
       {previewMuscle && tooltipPos && (
         <div
           role="tooltip"
-          className="hidden md:block fixed z-50 pointer-events-none px-2.5 py-1.5 rounded-md bg-ink text-white shadow-lg whitespace-nowrap"
+          className="hidden md:block fixed z-50 pointer-events-none px-2.5 py-1.5 rounded-md bg-ink text-ink-inverse shadow-lg whitespace-nowrap"
           style={{
             left: Math.min(window.innerWidth - 230, tooltipPos.x + 14),
             top: tooltipPos.y,
@@ -362,7 +362,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           }}
         >
           <div className="text-[13px] font-bold leading-tight">{previewMuscle.name}</div>
-          <div className="font-mono text-[10px] text-slate-300">
+          <div className="font-mono text-[10px] text-ink-inverse/75">
             {previewMuscle.latinName} •{' '}
             {previewPrimary > 0
               ? `${previewPrimary} guide${previewPrimary === 1 ? '' : 's'}`

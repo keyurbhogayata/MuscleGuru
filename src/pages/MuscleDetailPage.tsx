@@ -89,7 +89,7 @@ export function MuscleDetailPage() {
           <p className="text-sm text-ink-muted mb-4">
             Head back to the muscle map to pick a muscle group.
           </p>
-          <Link to={mapHref} className="inline-block px-4 py-2 rounded-md bg-ink text-white text-sm font-semibold">
+          <Link to={mapHref} className="inline-block px-4 py-2 rounded-md bg-ink text-ink-inverse text-sm font-semibold hover:opacity-90">
             ← Back to Muscle Map
           </Link>
         </div>
@@ -180,7 +180,7 @@ export function MuscleDetailPage() {
               onClick={() => setEquipmentFilter(opt.id)}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer transition ${
                 equipmentFilter === opt.id
-                  ? 'bg-ink border-ink text-white'
+                  ? 'bg-ink border-ink text-ink-inverse'
                   : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
               }`}
             >
@@ -198,7 +198,7 @@ export function MuscleDetailPage() {
               onClick={() => setDifficultyFilter(diff)}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium capitalize cursor-pointer transition ${
                 difficultyFilter === diff
-                  ? 'bg-ink border-ink text-white'
+                  ? 'bg-ink border-ink text-ink-inverse'
                   : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
               }`}
             >
@@ -228,7 +228,7 @@ export function MuscleDetailPage() {
           </div>
         </section>
       ) : (
-        <div className="bg-white/85 border-[1.5px] border-dashed border-line-strong rounded-[10px] p-8 text-center">
+        <div className="bg-surface/85 border-[1.5px] border-dashed border-line-strong rounded-[10px] p-8 text-center">
           <h2 className="text-lg font-bold text-ink mb-1.5">
             {allMatches.primary.length === 0
               ? `0 primary exercises for ${muscle.name} yet`
@@ -253,7 +253,7 @@ export function MuscleDetailPage() {
                   setEquipmentFilter('all');
                   setDifficultyFilter('all');
                 }}
-                className="px-4 py-2 rounded-md bg-ink text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-md bg-ink text-ink-inverse text-xs font-semibold cursor-pointer hover:opacity-90"
               >
                 Clear Filters
               </button>

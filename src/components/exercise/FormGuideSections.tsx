@@ -17,7 +17,7 @@ export function FormGuideSections({ exercise }: FormGuideSectionsProps) {
           {formGuide.steps.map((step, idx) => (
             <li
               key={step.title}
-              className="grid grid-cols-[32px_1fr] gap-3 p-3 border border-line rounded-md bg-slate-50/60"
+              className="grid grid-cols-[32px_1fr] gap-3 p-3 border border-line rounded-md bg-surface-muted/70"
             >
               <span className="w-7 h-7 rounded-full border-[1.5px] border-ink bg-surface grid place-items-center font-mono text-xs font-bold text-ink">
                 {idx + 1}
@@ -59,11 +59,11 @@ export function FormGuideSections({ exercise }: FormGuideSectionsProps) {
             {formGuide.commonMistakes.map((item) => (
               <div
                 key={item.mistake}
-                className="p-3 border border-line border-l-[3px] border-l-primary-mover rounded-md bg-red-50/40"
+                className="p-3 border border-line border-l-[3px] border-l-primary-mover rounded-md bg-red-50/40 dark:bg-red-950/40"
               >
-                <div className="text-[13px] font-bold text-red-900">✕ {item.mistake}</div>
+                <div className="text-[13px] font-bold text-red-900 dark:text-red-300">✕ {item.mistake}</div>
                 <div className="text-xs text-ink-muted mt-1">Why it matters: {item.whyItMatters}</div>
-                <div className="text-xs text-teal-800 font-semibold mt-1">✓ Fix: {item.fix}</div>
+                <div className="text-xs text-teal-800 dark:text-teal-300 font-semibold mt-1">✓ Fix: {item.fix}</div>
               </div>
             ))}
           </div>

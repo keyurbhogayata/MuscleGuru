@@ -65,7 +65,7 @@ export function ExercisesDirectoryPage() {
             onClick={() => setMuscleFilter('all')}
             className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer ${
               muscleFilter === 'all'
-                ? 'bg-ink border-ink text-white'
+                ? 'bg-ink border-ink text-ink-inverse'
                 : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
             }`}
           >
@@ -78,7 +78,7 @@ export function ExercisesDirectoryPage() {
               onClick={() => setMuscleFilter(m.id)}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer ${
                 muscleFilter === m.id
-                  ? 'bg-ink border-ink text-white'
+                  ? 'bg-ink border-ink text-ink-inverse'
                   : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
               }`}
             >
@@ -96,7 +96,7 @@ export function ExercisesDirectoryPage() {
               onClick={() => setEquipmentFilter(opt.id)}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer ${
                 equipmentFilter === opt.id
-                  ? 'bg-ink border-ink text-white'
+                  ? 'bg-ink border-ink text-ink-inverse'
                   : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
               }`}
             >
@@ -114,7 +114,7 @@ export function ExercisesDirectoryPage() {
               onClick={() => setDifficultyFilter(diff)}
               className={`px-2.5 py-1 rounded-full border text-xs font-medium capitalize cursor-pointer ${
                 difficultyFilter === diff
-                  ? 'bg-ink border-ink text-white'
+                  ? 'bg-ink border-ink text-ink-inverse'
                   : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
               }`}
             >
@@ -146,13 +146,13 @@ export function ExercisesDirectoryPage() {
           ))}
         </div>
       ) : (
-        <div className="bg-white/85 border-[1.5px] border-dashed border-line-strong rounded-[10px] p-8 text-center">
+        <div className="bg-surface/85 border-[1.5px] border-dashed border-line-strong rounded-[10px] p-8 text-center">
           <h2 className="text-lg font-bold text-ink mb-1.5">No exercises match that combination</h2>
           <p className="text-sm text-ink-muted mb-4">Clear filters to browse all {EXERCISES.length} live guides.</p>
           <button
             type="button"
             onClick={clearAll}
-            className="px-4 py-2 rounded-md bg-ink text-white text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-md bg-ink text-ink-inverse text-xs font-semibold cursor-pointer hover:opacity-90"
           >
             Clear All Filters
           </button>
