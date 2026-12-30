@@ -1,48 +1,137 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BodyMapSvg } from '../components/body-map/BodyMapSvg';
+import { CategoryFilterBar } from '../components/exercise/CategoryFilterBar';
 import { MAP_ZOOM_OPTIONS } from '../data/body-map/shared';
-import { EQUIPMENT_OPTIONS, MAP_LAYER_OPTIONS, MUSCLE_MAP, MUSCLES } from '../data/muscles';
+import {
+  EQUIPMENT_OPTIONS,
+  MAP_LAYER_OPTIONS,
+  MUSCLE_MAP,
+  MUSCLES,
+  getCategoryLabel,
+  getEquipmentLabel,
+} from '../data/muscles';
 import {
   EXERCISES,
   V1_TARGET_EXERCISE_COUNT,
+  countExercisesForCategory,
+  countExercisesForEquipment,
   countExercisesForMuscle,
   getMuscleExerciseMatches,
 } from '../data/exercises';
 import { muscleAppearsOnLayer } from '../lib/muscleTree';
 import { useBodyMapLayer, useMapLayer, useMapZoom } from '../hooks/useMapLayer';
-import type { BodyView, Equipment, MuscleId } from '../types/exercise';
+import type { BodyView, Equipment, ExerciseCategory, MuscleId } from '../types/exercise';
 
 interface HomePageProps {
   onOpenWelcome: () => void;
 }
+
+const EQUIPMENT_POPOVER_WIDTH = 328;
+const VIEWPORT_PADDING = 12;
 
 export function HomePage({ onOpenWelcome }: HomePageProps) {
   const [mapView, setMapView] = useState<BodyView>('front');
   const [mapLayer, setMapLayer] = useMapLayer();
   const [mapZoom, setMapZoom] = useMapZoom(mapLayer);
   const { spec: layerSpec, isLoading, error: layerError } = useBodyMapLayer(mapLayer);
+  const [category, setCategory] = useState<'all' | ExerciseCategory>('all');
   const [equipment, setEquipment] = useState<'all' | Equipment>('all');
+  const [equipmentOpen, setEquipmentOpen] = useState(false);
+  const [equipmentPopoverLeft, setEquipmentPopoverLeft] = useState(0);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [hoveredMuscle, setHoveredMuscle] = useState<MuscleId | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const [quickJumpOpen, setQuickJumpOpen] = useState(false);
+  const equipmentPopoverRef = useRef<HTMLDivElement>(null);
+  const equipmentButtonRef = useRef<HTMLButtonElement>(null);
+  const equipmentOptionRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const navigate = useNavigate();
 
-  const totalShown = countExercisesForMuscle('all', equipment);
+  const activeFilterCount = (category !== 'all' ? 1 : 0) + (equipment !== 'all' ? 1 : 0);
+  const hasActiveFilter = activeFilterCount > 0;
+  const activeFilterParts: string[] = [];
+  if (category !== 'all') activeFilterParts.push(getCategoryLabel(category));
+  if (equipment !== 'all') activeFilterParts.push(getEquipmentLabel(equipment));
+  const activeFilterPhrase = activeFilterParts.map((part) => part.toLowerCase()).join(' ');
+  const activeFilterSummary = activeFilterParts.length > 0 ? activeFilterParts.join(' • ') : 'All';
+
+  const totalShown = countExercisesForMuscle('all', equipment, category);
   const visibleMuscles = useMemo(
     () => MUSCLES.filter((m) => muscleAppearsOnLayer(m, mapLayer)),
     [mapLayer],
   );
   const previewMuscle = hoveredMuscle ? MUSCLE_MAP[hoveredMuscle] : null;
   const previewMatches = previewMuscle
-    ? getMuscleExerciseMatches(previewMuscle.id, equipment)
+    ? getMuscleExerciseMatches(previewMuscle.id, equipment, 'all', category)
     : null;
   const previewPrimary = previewMatches?.primary.length ?? 0;
   const previewSecondary = previewMatches?.secondary.length ?? 0;
   const previewIsSecondaryOnly =
-    equipment === 'all' && previewPrimary === 0 && previewSecondary > 0;
+    !hasActiveFilter && previewPrimary === 0 && previewSecondary > 0;
   const previewIsEmptyAll =
-    equipment === 'all' && previewPrimary === 0 && previewSecondary === 0;
+    !hasActiveFilter && previewPrimary === 0 && previewSecondary === 0;
+
+  useLayoutEffect(() => {
+    if (!equipmentOpen) return;
+
+    function updatePosition() {
+      const container = equipmentPopoverRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const popoverWidth = Math.min(EQUIPMENT_POPOVER_WIDTH, window.innerWidth - VIEWPORT_PADDING * 2);
+      const preferredLeft = rect.right - popoverWidth;
+      const maxLeft = Math.max(VIEWPORT_PADDING, window.innerWidth - VIEWPORT_PADDING - popoverWidth);
+      const clampedLeft = Math.max(VIEWPORT_PADDING, Math.min(preferredLeft, maxLeft));
+      setEquipmentPopoverLeft(clampedLeft - rect.left);
+    }
+
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+    };
+  }, [equipmentOpen]);
+
+  useEffect(() => {
+    if (!equipmentOpen) return;
+
+    const activeIdx = EQUIPMENT_OPTIONS.findIndex((opt) => opt.id === equipment);
+    const targetIdx = activeIdx >= 0 ? activeIdx : 0;
+    const rafId = requestAnimationFrame(() => {
+      equipmentOptionRefs.current[targetIdx]?.focus();
+    });
+
+    function handlePointerDown(event: PointerEvent) {
+      if (equipmentPopoverRef.current && !equipmentPopoverRef.current.contains(event.target as Node)) {
+        setEquipmentOpen(false);
+      }
+    }
+
+    function handleFocusIn(event: FocusEvent) {
+      if (equipmentPopoverRef.current && !equipmentPopoverRef.current.contains(event.target as Node)) {
+        setEquipmentOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setEquipmentOpen(false);
+        equipmentButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('focusin', handleFocusIn);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      cancelAnimationFrame(rafId);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('focusin', handleFocusIn);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [equipmentOpen, equipment]);
 
   const handleHover = (muscleId: MuscleId | null, clientX?: number, clientY?: number) => {
     setHoveredMuscle(muscleId);
@@ -56,6 +145,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
   const openMuscle = (muscleId: MuscleId) => {
     setTooltipPos(null);
     const params = new URLSearchParams();
+    if (category !== 'all') params.set('cat', category);
     if (equipment !== 'all') params.set('eq', equipment);
     if (mapLayer !== 'standard') params.set('layer', mapLayer);
     const qs = params.toString();
@@ -130,32 +220,24 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           })}
         </div>
 
-        <div
-          className="order-3 sm:order-none w-full sm:w-auto flex items-center justify-start sm:justify-center gap-1.5 flex-nowrap sm:flex-wrap overflow-x-auto pb-1 sm:pb-0"
-          aria-label="Quick equipment filter"
+        <button
+          type="button"
+          aria-expanded={filtersOpen}
+          aria-controls="home-mobile-filters"
+          onClick={() => setFiltersOpen((v) => !v)}
+          className={`sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold whitespace-nowrap cursor-pointer shrink-0 transition ${
+            filtersOpen || activeFilterCount > 0
+              ? 'bg-ink border-ink text-ink-inverse shadow-xs'
+              : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
+          }`}
         >
-          {EQUIPMENT_OPTIONS.map((opt) => {
-            const count = countExercisesForMuscle('all', opt.id);
-            const active = equipment === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setEquipment(opt.id)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium whitespace-nowrap cursor-pointer transition ${
-                  active
-                    ? 'bg-ink border-ink text-ink-inverse'
-                    : count === 0
-                      ? 'bg-surface border-dashed border-line-strong text-ink-muted opacity-55 hover:opacity-90'
-                      : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
-                }`}
-              >
-                {opt.label}
-                <span className="font-mono text-[10px] opacity-75">({count})</span>
-              </button>
-            );
-          })}
-        </div>
+          <span>Filters</span>
+          {activeFilterCount > 0 && (
+            <span className="inline-grid place-items-center min-w-[16px] h-[16px] px-1 rounded-full bg-ink-inverse text-ink font-mono text-[10px] leading-none">
+              {activeFilterCount}
+            </span>
+          )}
+        </button>
 
         <button
           type="button"
@@ -167,6 +249,194 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           ?
         </button>
       </div>
+
+      {/* Row 2 (desktop): compact centered Category + Gear popover bar */}
+      <div className="hidden sm:flex items-center justify-center flex-wrap gap-2 px-2.5 py-1 mb-1.5 bg-surface/75 border border-line-strong rounded-2xl shadow-xs max-w-full">
+        <CategoryFilterBar
+          compact
+          value={category}
+          onChange={setCategory}
+          getCount={(c) => countExercisesForCategory(c, equipment)}
+        />
+
+        <span className="h-5 w-px bg-line-strong shrink-0" aria-hidden="true" />
+
+        <div ref={equipmentPopoverRef} className="relative shrink-0">
+          <button
+            ref={equipmentButtonRef}
+            type="button"
+            aria-expanded={equipmentOpen}
+            aria-haspopup="dialog"
+            aria-controls="home-equipment-popover"
+            onClick={() => setEquipmentOpen((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] sm:text-xs font-medium whitespace-nowrap cursor-pointer transition ${
+              equipment !== 'all'
+                ? 'bg-ink border-ink text-ink-inverse'
+                : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
+            }`}
+          >
+            <span>Gear: {equipment === 'all' ? 'All' : getEquipmentLabel(equipment)}</span>
+            <span aria-hidden="true" className="text-[10px]">
+              {equipmentOpen ? '▴' : '▾'}
+            </span>
+          </button>
+
+          {equipmentOpen && (
+            <div
+              id="home-equipment-popover"
+              role="dialog"
+              aria-label="Equipment filter"
+              style={{ left: equipmentPopoverLeft }}
+              className="absolute top-full mt-1.5 z-30 w-[328px] max-w-[calc(100vw-1.5rem)] rounded-[10px] border border-line-strong bg-surface p-2.5 shadow-md"
+            >
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+                  Equipment
+                </span>
+                {equipment !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEquipment('all');
+                      setEquipmentOpen(false);
+                      equipmentButtonRef.current?.focus();
+                    }}
+                    className="font-mono text-[11px] text-ink-muted hover:text-ink underline underline-offset-2 cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5">
+                {EQUIPMENT_OPTIONS.map((opt, idx) => {
+                  const count = countExercisesForEquipment(opt.id, category);
+                  const active = equipment === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      ref={(el) => {
+                        equipmentOptionRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setEquipment(opt.id);
+                        setEquipmentOpen(false);
+                        equipmentButtonRef.current?.focus();
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap cursor-pointer transition ${
+                        opt.id === 'all' ? 'col-span-2 justify-center' : 'justify-between'
+                      } ${
+                        active
+                          ? 'bg-ink border-ink text-ink-inverse'
+                          : count === 0
+                            ? 'bg-surface border-dashed border-line-strong text-ink-muted hover:border-ink hover:text-ink'
+                            : 'bg-surface border-line-strong text-ink hover:border-ink hover:bg-surface-muted'
+                      }`}
+                    >
+                      <span>{opt.label}</span>
+                      <span
+                        className={`font-mono text-[10px] tabular-nums ${
+                          active ? 'text-ink-inverse/80' : 'text-ink-muted'
+                        }`}
+                      >
+                        ({count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {activeFilterCount > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              setCategory('all');
+              setEquipment('all');
+              setEquipmentOpen(false);
+            }}
+            className="px-2 py-0.5 rounded-full font-mono text-[11px] text-ink-muted hover:text-ink hover:bg-ink/5 whitespace-nowrap cursor-pointer transition"
+          >
+            Reset
+          </button>
+        )}
+      </div>
+
+      {/* Mobile inline Filters panel */}
+      {filtersOpen && (
+        <div
+          id="home-mobile-filters"
+          role="region"
+          aria-label="Category and equipment filters"
+          className="sm:hidden w-full mb-1.5 bg-surface border border-line-strong rounded-[10px] p-2.5 shadow-xs flex flex-col gap-2.5"
+        >
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+                Category
+              </span>
+              {activeFilterCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategory('all');
+                    setEquipment('all');
+                  }}
+                  className="font-mono text-[11px] text-ink-muted hover:text-ink underline underline-offset-2 cursor-pointer"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+            <CategoryFilterBar
+              compact
+              value={category}
+              onChange={setCategory}
+              getCount={(c) => countExercisesForCategory(c, equipment)}
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5 pt-2 border-t border-line-strong/60">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+              Equipment
+            </span>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Equipment filter">
+              {EQUIPMENT_OPTIONS.map((opt) => {
+                const count = countExercisesForEquipment(opt.id, category);
+                const active = equipment === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setEquipment(opt.id)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium whitespace-nowrap cursor-pointer transition ${
+                      active
+                        ? 'bg-ink border-ink text-ink-inverse'
+                        : count === 0
+                          ? 'bg-surface border-dashed border-line-strong text-ink-muted hover:border-ink hover:text-ink'
+                          : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
+                    }`}
+                  >
+                    {opt.label}
+                    <span
+                      className={`font-mono text-[10px] tabular-nums ${
+                        active ? 'text-ink-inverse/80' : 'text-ink-muted'
+                      }`}
+                    >
+                      ({count})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {mapLayer !== 'standard' && (
         <div
@@ -203,8 +473,8 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70">
             {totalShown} / {EXERCISES.length} live
           </span>
-          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70 capitalize">
-            Filter: {equipment === 'all' ? 'All gear' : equipment}
+          <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70">
+            {hasActiveFilter ? activeFilterSummary : 'Filter: All'}
           </span>
         </div>
 
@@ -228,6 +498,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             view={mapView}
             interactive
             equipmentFilter={equipment}
+            categoryFilter={category}
             hoveredMuscle={hoveredMuscle}
             layerSpec={layerSpec}
             zoom={mapZoom}
@@ -250,18 +521,18 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                     className={`font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded border ${
                       previewIsSecondaryOnly
                         ? 'border-amber-500/70 bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-500/70'
-                        : previewIsEmptyAll
+                        : previewPrimary === 0
                           ? 'border-dashed border-line-strong bg-surface-muted text-ink-subtle'
                           : 'border-line-strong bg-surface-muted text-ink'
                     }`}
                   >
                     {previewPrimary > 0
-                      ? `${previewPrimary} live guide${previewPrimary === 1 ? '' : 's'}`
-                      : equipment === 'all' && previewSecondary > 0
+                      ? `${previewPrimary} live${activeFilterPhrase ? ` ${activeFilterPhrase}` : ''} guide${previewPrimary === 1 ? '' : 's'}`
+                      : !hasActiveFilter && previewSecondary > 0
                         ? `${previewSecondary} secondary/stabilizer match${previewSecondary === 1 ? '' : 'es'}`
-                        : equipment === 'all'
+                        : previewIsEmptyAll
                           ? '0 guides yet — planned next'
-                          : `0 ${equipment === 'dumbbells' ? 'dumbbell' : equipment} guides`}
+                          : `0 ${activeFilterPhrase} guides`}
                   </span>
                 </div>
                 <p className="text-xs text-ink-subtle sm:truncate">
@@ -275,7 +546,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                   {EXERCISES.length >= V1_TARGET_EXERCISE_COUNT
                     ? `${EXERCISES.length} guides live`
                     : `${EXERCISES.length} of ${V1_TARGET_EXERCISE_COUNT} staple guides live`}
-                  {equipment !== 'all' ? ` for ${equipment}` : ''}. Dimmed regions have 0 matches for the active filter.
+                  {hasActiveFilter ? ` (${totalShown} for ${activeFilterPhrase})` : ''}. Dimmed regions have 0 matches for the active filter.
                 </p>
               </>
             )}
@@ -322,10 +593,10 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
         {quickJumpOpen && (
           <div className="flex flex-wrap justify-center gap-1.5 px-3 py-2.5 bg-surface border border-dashed border-line-strong rounded-[10px]">
             {visibleMuscles.map((m) => {
-              const matches = getMuscleExerciseMatches(m.id, equipment);
+              const matches = getMuscleExerciseMatches(m.id, equipment, 'all', category);
               const p = matches.primary.length;
               const s = matches.secondary.length;
-              const isSecondaryOnly = equipment === 'all' && p === 0 && s > 0;
+              const isSecondaryOnly = !hasActiveFilter && p === 0 && s > 0;
               return (
                 <button
                   key={m.id}
@@ -336,7 +607,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                       ? 'bg-surface border-line-strong text-ink hover:border-ink'
                       : isSecondaryOnly
                         ? 'bg-amber-50/60 border-amber-500/60 text-amber-900 hover:border-amber-600 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-500/70 dark:hover:border-amber-400'
-                        : 'bg-surface border-dashed border-line-strong text-ink-muted opacity-55 hover:opacity-90'
+                        : 'bg-surface border-dashed border-line-strong text-ink-muted hover:border-ink hover:text-ink'
                   }`}
                 >
                   {m.name}{' '}
@@ -354,9 +625,9 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
       {previewMuscle && tooltipPos && (
         <div
           role="tooltip"
-          className="hidden md:block fixed z-50 pointer-events-none px-2.5 py-1.5 rounded-md bg-ink text-ink-inverse shadow-lg whitespace-nowrap"
+          className="hidden md:block fixed z-50 pointer-events-none px-2.5 py-1.5 rounded-md bg-ink text-ink-inverse shadow-lg whitespace-nowrap max-w-[calc(100vw-2rem)]"
           style={{
-            left: Math.min(window.innerWidth - 230, tooltipPos.x + 14),
+            left: Math.min(window.innerWidth - 280, tooltipPos.x + 14),
             top: tooltipPos.y,
             transform: 'translateY(-50%)',
           }}
@@ -365,12 +636,12 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           <div className="font-mono text-[10px] text-ink-inverse/75">
             {previewMuscle.latinName} •{' '}
             {previewPrimary > 0
-              ? `${previewPrimary} guide${previewPrimary === 1 ? '' : 's'}`
-              : equipment === 'all' && previewSecondary > 0
+              ? `${previewPrimary}${activeFilterPhrase ? ` ${activeFilterPhrase}` : ''} guide${previewPrimary === 1 ? '' : 's'}`
+              : !hasActiveFilter && previewSecondary > 0
                 ? `${previewSecondary} secondary`
-                : equipment === 'all'
+                : !hasActiveFilter
                   ? '0 guides yet'
-                  : `0 ${equipment}`}
+                  : `0 ${activeFilterPhrase} guides`}
           </div>
         </div>
       )}
