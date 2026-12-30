@@ -281,7 +281,6 @@ export const CHEST_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the incline dumbbell press highlighting primary upper chest fibers in red, secondary front deltoids and triceps in orange, and stabilizing serratus anterior in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 incline side view • mid-press',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -398,7 +397,6 @@ export const CHEST_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of a scapular push-up protraction phase highlighting primary serratus anterior along the ribs in red, secondary chest support in orange, and stabilizing core and front delts in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 elevated plank view • peak protraction',
-      status: 'pending',
     },
     formGuide: {
       summary:

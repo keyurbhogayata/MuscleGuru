@@ -278,7 +278,6 @@ export const CORE_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of a forearm side plank highlighting primary obliques in red, secondary gluteus medius and rectus abdominis in orange, and stabilizing side and front deltoids in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-facing low side view • full isometric hold',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -396,7 +395,6 @@ export const CORE_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of a hanging knee raise from side three-quarter view highlighting primary hip flexors in red, secondary rectus abdominis and obliques in orange, and stabilizing wrist flexors and lats in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 / side hanging view • top pelvic tuck',
-      status: 'pending',
     },
     formGuide: {
       summary:

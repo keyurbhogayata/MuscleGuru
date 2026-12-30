@@ -859,7 +859,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the lying leg curl machine highlighting primary hamstrings in red and secondary gastrocnemius calves in orange.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 prone machine view • peak curl',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -979,7 +978,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the dumbbell Bulgarian split squat highlighting primary quadriceps heads in red, secondary glutes and adductors in orange, and stabilizing core in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 view • bottom split-squat depth',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -1100,7 +1098,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of a seated leg extension machine highlighting primary rectus femoris in red, secondary outer and inner quads in orange, and stabilizing core in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 seated machine view • peak extension',
-      status: 'pending',
     },
     formGuide: {
       summary:

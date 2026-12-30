@@ -509,7 +509,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of standing dumbbell shrugs highlighting primary upper trapezius in red, secondary mid traps in orange, and stabilizing forearm flexors in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 standing view • peak elevation',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -627,7 +626,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the cable rope face pull showing primary mid traps in red, secondary rear deltoids, infraspinatus, and rhomboids in orange, and stabilizing lower traps in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Rear-3/4 standing view • peak external rotation',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -866,7 +864,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of a strict overhand pull-up from rear view highlighting primary lats in red, secondary teres major, brachioradialis, and biceps in orange, and stabilizing lower traps, infraspinatus, and wrist flexors in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Rear-3/4 vertical view • peak pull above bar',
-      status: 'pending',
     },
     formGuide: {
       summary:

@@ -735,7 +735,6 @@ export const ARMS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of seated dumbbell reverse wrist curls highlighting primary outer forearm wrist extensors in red and stabilizing brachioradialis in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 seated closeup view • palm-down extension',
-      status: 'pending',
     },
     formGuide: {
       summary:
