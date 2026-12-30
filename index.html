@@ -8,6 +8,19 @@
       name="description"
       content="Free, public, no-account exercise guide featuring an interactive muscle map, Clean Vector and Detailed Anatomy diagrams, activation charts, and researched form cues."
     />
+    <meta name="theme-color" content="#f6f7f9" />
+    <script>
+      try {
+        var saved = window.localStorage.getItem('muscleguru_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#0b1120');
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
