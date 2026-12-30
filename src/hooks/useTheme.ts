@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export type Theme = 'light' | 'dark';
 
@@ -10,6 +10,9 @@ const THEME_COLORS: Record<Theme, string> = {
 };
 
 function readStoredOverride(): Theme | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') {
@@ -22,7 +25,10 @@ function readStoredOverride(): Theme | null {
 }
 
 function readSystemTheme(): Theme {
-  return window.matchMedia?.(DARK_QUERY)?.matches ? 'dark' : 'light';
+  if (typeof window === 'undefined' || !window.matchMedia) {
+    return 'light';
+  }
+  return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
 }
 
 export function useTheme(): [Theme, () => void] {
@@ -30,16 +36,22 @@ export function useTheme(): [Theme, () => void] {
   const [systemTheme, setSystemTheme] = useState<Theme>(readSystemTheme);
 
   const theme: Theme = override ?? systemTheme;
+  const themeRef = useRef<Theme>(theme);
+
+  useLayoutEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    const next: Theme = themeRef.current === 'dark' ? 'light' : 'dark';
+    themeRef.current = next;
     setOverride(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore storage write errors
     }
-  }, [theme]);
+  }, []);
 
   useEffect(() => {
     if (!window.matchMedia) return;

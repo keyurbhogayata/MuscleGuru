@@ -10,16 +10,22 @@
     />
     <meta name="theme-color" content="#f6f7f9" />
     <script>
-      try {
-        var saved = window.localStorage.getItem('muscleguru_theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
-        if (theme === 'dark') {
-          document.documentElement.dataset.theme = 'dark';
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', '#0b1120');
-        }
-      } catch {}
+      // Mirrors STORAGE_KEY ('muscleguru_theme') and THEME_COLORS ('#f6f7f9', '#0b1120') in src/hooks/useTheme.ts
+      (function () {
+        var saved = null;
+        try {
+          saved = window.localStorage.getItem('muscleguru_theme');
+        } catch (e) {}
+        try {
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0b1120');
+          }
+        } catch (e) {}
+      })();
     </script>
   </head>
   <body>
