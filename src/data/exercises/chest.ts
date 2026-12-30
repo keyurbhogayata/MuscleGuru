@@ -529,7 +529,7 @@ export const CHEST_EXERCISES: Exercise[] = [
         {
           title: 'Set a tall split stance',
           instruction:
-            'Step your inside foot (or opposite foot) smoothly forward into a balanced split stance. Keep your head tall, shoulders relaxed down away from your ears, and lower ribs lightly knitted toward your pelvis.',
+            'Step your same-side foot (or opposite foot) smoothly forward into a balanced split stance. Keep your head tall, shoulders relaxed down away from your ears, and lower ribs lightly knitted toward your pelvis.',
         },
         {
           title: 'Lean forward until mild chest tension',
@@ -625,7 +625,7 @@ export const CHEST_EXERCISES: Exercise[] = [
       {
         id: 'smithincl-3',
         phaseLabel: '3. Press & Re-Rack',
-        cueCaption: 'Exhale pressing straight up the track to extended arms; twist wrists forward to lock hooks safely.',
+        cueCaption: 'Exhale pressing straight up the track to extended arms; rotate wrists firmly until both hooks lock securely.',
         svgComponentKey: 'smithincl-press',
       },
     ],

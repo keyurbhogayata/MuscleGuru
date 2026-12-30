@@ -1071,7 +1071,7 @@ export const BACK_EXERCISES: Exercise[] = [
     activations: [
       { muscleId: 'lower-back', label: 'Lower Back (Spinal Erectors)', role: 'primary', percentEstimate: 45 },
       { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Flexion)', role: 'secondary', percentEstimate: 25 },
-      { muscleId: 'mid-traps', label: 'Mid Traps (Scapular Glide)', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'mid-traps', label: 'Mid Traps (Cow Retraction)', role: 'secondary', percentEstimate: 18 },
       { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus (Pelvic Control)', role: 'stabilizer', percentEstimate: 12 },
     ],
     vectorFrames: [
@@ -1176,7 +1176,7 @@ export const BACK_EXERCISES: Exercise[] = [
   {
     slug: 'childs-pose',
     name: "Child's Pose",
-    altNames: ['Balasana', 'Extended Child Pose', 'Resting Pose'],
+    altNames: ['Balasana', "Extended Child's Pose", 'Resting Pose'],
     category: 'yoga',
     secondaryCategories: ['stretch', 'recovery'],
     timingMode: 'hold',
@@ -1195,7 +1195,7 @@ export const BACK_EXERCISES: Exercise[] = [
       { muscleId: 'lats', label: 'Lats (Overhead Lengthen)', role: 'primary', percentEstimate: 38 },
       { muscleId: 'lower-back', label: 'Lower Back (Gentle Decompression)', role: 'secondary', percentEstimate: 28 },
       { muscleId: 'posterior-deltoid', label: 'Rear Deltoid & Outer Shoulder', role: 'secondary', percentEstimate: 18 },
-      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus (Hip Fold)', role: 'stabilizer', percentEstimate: 16 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus (Gentle Lengthen)', role: 'stabilizer', percentEstimate: 16 },
     ],
     vectorFrames: [
       {

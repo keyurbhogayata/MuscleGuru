@@ -423,7 +423,7 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
         {
           title: 'Return under 2-second tension',
           instruction:
-            'Inhale and guide your hands slowly back in front of your chest, stopping just before the band goes slack so muscular tension stays smooth from rep 1 to rep 15.',
+            'Inhale and guide your hands slowly back in front of your chest, stopping just before the band goes slack so muscular tension stays smooth through every rep.',
         },
       ],
       properFormChecklist: [

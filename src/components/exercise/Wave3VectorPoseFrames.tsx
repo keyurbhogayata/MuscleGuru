@@ -356,7 +356,7 @@ export function renderWave3VectorPose(
           <polyline points="120,82 154,82 154,46" fill="none" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M 142 82 L 142 70 L 154 70" fill="none" stroke="#7c3aed" strokeWidth="1.6" />
           <text x="178" y="60" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">90° brace</text>
-          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">elbows at shoulder ht • tall spine</text>
+          <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">elbow at shoulder ht • tall spine</text>
         </svg>
       );
     case 'doorchest-lean':
@@ -456,7 +456,7 @@ export function renderWave3VectorPose(
           <circle cx="154" cy="92" r="10.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
           <circle cx="206" cy="160" r="3.8" fill="#7c3aed" />
           <text x="36" y="106" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">no round</text>
-          <text x="198" y="126" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">flex toes</text>
+          <text x="194" y="126" fontFamily="monospace" fontSize="9.5" fill="#6d28d9" fontWeight="700">flex ankle</text>
           <text x="186" y="62" fontFamily="monospace" fontSize="9.5" fill="#0f766e" fontWeight="700">hold 30s</text>
           <text x="24" y="194" fontFamily="monospace" fontSize="9" fill="#64748b">breathe slow • never bounce</text>
         </svg>

@@ -1586,7 +1586,7 @@ export const LEGS_EXERCISES: Exercise[] = [
         {
           title: 'Step into a deep runner lunge',
           instruction:
-            'From a tall stand or high plank, step one foot far forward beside the outside of your matching hand. Plant both palms inside the front foot, extend the back leg long onto the ball of the foot, and sink your hips gently down.',
+            'From a high plank (or stand tall and hinge down to plant hands), step one foot far forward beside the outside of your matching hand. Plant both palms inside the front foot, extend the back leg long onto the ball of the foot, and sink your hips gently down.',
         },
         {
           title: 'Dip the inside elbow low',
@@ -1687,8 +1687,8 @@ export const LEGS_EXERCISES: Exercise[] = [
       },
       {
         id: 'seatham-3',
-        phaseLabel: '3. Hold & Flex Toes',
-        cueCaption: 'Avoid rounding lower back, keep toes gently flexed, and breathe slowly for 30 seconds.',
+        phaseLabel: '3. Hold & Flex Ankle',
+        cueCaption: 'Avoid rounding lower back, keep toes pulled gently toward your shin, and breathe slowly for 30 seconds.',
         svgComponentKey: 'seatham-cue',
       },
     ],
@@ -1706,7 +1706,7 @@ export const LEGS_EXERCISES: Exercise[] = [
         {
           title: 'Sit tall on your sit bones',
           instruction:
-            'Sit upright on a mat with your working leg extended straight (or gently both legs together) and knees softly unlocked. Angle your toes lightly up toward the ceiling. Sit on a folded blanket if tilting your pelvis tall feels tough.',
+            'Sit upright on a mat with your working leg extended straight and the opposite knee softly bent with foot tucked lightly against your inner thigh. Angle your toes lightly up toward the ceiling. Sit on a folded blanket if tilting your pelvis tall feels tough.',
         },
         {
           title: 'Set a long, neutral spine',
@@ -1721,7 +1721,7 @@ export const LEGS_EXERCISES: Exercise[] = [
         {
           title: 'Hold still & breathe steadily',
           instruction:
-            'Hold peacefully for 30 seconds without bouncing or straining. Return upright smoothly, rest briefly, and repeat (or switch sides if doing one leg at a time).',
+            'Hold peacefully for 30 seconds without bouncing or straining. Return upright smoothly, rest briefly, and repeat on the opposite leg.',
         },
       ],
       properFormChecklist: [
@@ -1774,7 +1774,7 @@ export const LEGS_EXERCISES: Exercise[] = [
   {
     slug: 'jumping-jacks',
     name: 'Jumping Jacks',
-    altNames: ['Star Jumps', 'Side-Straddle Hops'],
+    altNames: ['Side-Straddle Hops', 'Jumping Jack Cardio'],
     category: 'cardio',
     secondaryCategories: ['warm-up'],
     timingMode: 'interval',
@@ -1990,7 +1990,7 @@ export const LEGS_EXERCISES: Exercise[] = [
         {
           mistake: 'Shrugging shoulders tightly into the ears',
           whyItMatters: 'Creates neck tension and blocks spacious upper-back alignment.',
-          fix: 'Rotate outer armpits gently inward/downward so the neck hangs free.',
+          fix: 'Rotate outer armpits gently downward toward your ribs so the neck hangs free.',
         },
       ],
       safetyNotes: [
@@ -2116,7 +2116,7 @@ export const LEGS_EXERCISES: Exercise[] = [
       ],
       safetyNotes: [
         'Use a clean hip hinge to pick up and set down heavier kettlebells between sets rather than rounding your back.',
-        'If wrists or forearms fatigue from holding the horns, try holding the bell upside-down cupping the underside of the sphere firmly.',
+        'If wrists or forearms fatigue from holding the horns, invert the kettlebell (handle down) and cup the underside of the sphere securely with both palms.',
       ],
       easierVariant: 'Bodyweight Squat or Goblet Squat to a sturdy Box/Bench',
       harderVariant: '3-Second Bottom Pause Goblet Squat or 1½-Rep Tempo Goblet Squat',
@@ -2289,7 +2289,7 @@ export const LEGS_EXERCISES: Exercise[] = [
       {
         id: 'smithsq-2',
         phaseLabel: '2. Sit Back to Parallel',
-        cueCaption: 'Sit smoothly back toward parallel keeping heels flat and torso upright, safety hooks positioned below.',
+        cueCaption: 'Sit smoothly back toward parallel keeping heels flat and torso upright, safety stops positioned below.',
         svgComponentKey: 'smithsq-bottom',
       },
       {
