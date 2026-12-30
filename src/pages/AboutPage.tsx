@@ -32,7 +32,7 @@ export function AboutPage() {
           },
           {
             title: 'Future Roadmap',
-            body: 'Stage 1 validates 3 flagship exercises across distinct angles and equipment. Next stages complete the 24-exercise v1 set, then add progressive muscle-map levels (big groups → small sub-muscles), stretches & mobility categories, static SEO prerendering, and optional Dark Mode.',
+            body: 'Stage 1 validates 3 flagship exercises across distinct angles and equipment. Next stages complete the 24-exercise v1 set, then add progressive muscle-map levels (big groups → small sub-muscles), stretches & mobility categories, and static SEO prerendering.',
           },
         ].map((card) => (
           <div key={card.title} className="p-3.5 border border-line border-l-[3px] border-l-ink rounded-md">

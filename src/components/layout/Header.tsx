@@ -87,9 +87,9 @@ export function Header({ onOpenSearch }: HeaderProps) {
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-label="Dark mode"
           aria-pressed={theme === 'dark'}
-          title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           className="w-[32px] h-[32px] sm:w-9 sm:h-9 rounded-full border border-line-strong bg-surface text-ink grid place-items-center shrink-0 cursor-pointer hover:bg-surface-muted transition"
         >
           {theme === 'dark' ? (

@@ -148,7 +148,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               }
             }}
             placeholder="Search exercises, muscles, or equipment (e.g. squat, chest, row)..."
-            className="flex-1 bg-transparent border-0 outline-none text-[15px] text-ink"
+            className="flex-1 bg-transparent border-0 outline-none text-[15px] text-ink placeholder:text-ink-subtle"
           />
           <button
             type="button"
