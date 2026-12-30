@@ -2013,4 +2013,371 @@ export const LEGS_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-30',
   },
+  {
+    slug: 'kettlebell-goblet-squat',
+    name: 'Kettlebell Goblet Squat',
+    altNames: ['Goblet Squat', 'KB Goblet Squat', 'Anterior-Loaded Kettlebell Squat'],
+    category: 'strength',
+    timingMode: 'reps',
+    primaryMuscle: 'quads',
+    bodyViews: ['front', 'back'],
+    equipment: 'kettlebells',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'squat',
+    grip: 'Both hands gripping kettlebell horns snugly close to chest, thumbs wrapped securely',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Inhale and brace before descending between your hips; exhale driving smoothly to standing.',
+    activations: [
+      { muscleId: 'vastus-lateralis', label: 'Outer Quad (Vastus Lateralis)', role: 'primary', percentEstimate: 18 },
+      { muscleId: 'vastus-medialis', label: 'Inner Quad / VMO (Vastus Medialis)', role: 'primary', percentEstimate: 18 },
+      { muscleId: 'rectus-femoris', label: 'Rectus Femoris', role: 'primary', percentEstimate: 16 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 26 },
+      { muscleId: 'abs', label: 'Abs (Anterior Counterbalance Brace)', role: 'stabilizer', percentEstimate: 14 },
+      { muscleId: 'lower-back', label: 'Lower Back (Upright Posture)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'kbgoblet-1',
+        phaseLabel: '1. Rack & Setup',
+        cueCaption: 'Hold kettlebell by the horns tight to your chest, brace your core, and sit cleanly between your hips.',
+        svgComponentKey: 'kbgoblet-setup',
+      },
+      {
+        id: 'kbgoblet-2',
+        phaseLabel: '2. Bottom Depth',
+        cueCaption: 'Tall chest, knees tracking toes, elbows tucking lightly inside knees, and heels flat at depth.',
+        svgComponentKey: 'kbgoblet-bottom',
+      },
+      {
+        id: 'kbgoblet-3',
+        phaseLabel: '3. Drive Up',
+        cueCaption: 'Exhale driving the floor away through whole feet to stand tall with glutes gently squeezed.',
+        svgComponentKey: 'kbgoblet-drive',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/kettlebell-goblet-squat.webp',
+      alt: 'Medical-textbook style anatomical illustration of a kettlebell goblet squat highlighting primary quadriceps in red, secondary glutes in orange, and stabilizing abs and lower back in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 view • upright deep goblet squat',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'An approachable front-loaded kettlebell squat that acts as a natural counterbalance, encouraging an upright torso, deep hip mobility, and crisp quad and glute strength.',
+      steps: [
+        {
+          title: 'Hold the kettlebell snug by the horns',
+          instruction:
+            'Stand tall holding a kettlebell vertically against your sternum by gripping both sides of the handle ("the horns") with palms facing inward and elbows pointed comfortably down close to your ribs. Keep the bell tight to your chest — never floating out in front of you.',
+        },
+        {
+          title: 'Set stance & brace core',
+          instruction:
+            'Position feet slightly wider than shoulder-width with toes turned outward roughly 15–30° to fit your hip anatomy. Ground all three points of each foot (heel, big-toe pad, pinky-toe pad), lift your chest gently, and take a steady breath bracing your midsection.',
+        },
+        {
+          title: 'Sit between hips with elbows inside knees',
+          instruction:
+            'Inhale and bend hips and knees together to sit smoothly straight down between your legs while keeping your torso upright. Allow knees to track directly over your toes and tuck your elbows lightly inside your knees at the bottom without forcing them wide.',
+        },
+        {
+          title: 'Drive the floor away to tall lockout',
+          instruction:
+            'Pause quietly for 1 second with heels glued flat and spine neutral. Exhale and push evenly through both feet to stand tall smoothly, gently squeezing your glutes at the top without leaning backward.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Grip', cue: 'Kettlebell stays pinned tight to your chest throughout the entire rep — arms do not drift forward.' },
+        { category: 'Stance', cue: 'Heels, big toes, and little toes stay firmly grounded flat from start to finish.' },
+        { category: 'Alignment', cue: 'Torso stays tall and upright; knees track cleanly over toes with zero inward cave.' },
+        { category: 'Bracing', cue: 'Core stays braced firmly against the front-loaded weight so your lower back stays neutral.' },
+        { category: 'Breathing', cue: 'Inhale on the controlled descent; exhale driving cleanly up to standing.' },
+        { category: 'ROM', cue: 'Lower to comfortable hip-crease-near-knee depth with elbows tucking lightly inside knees.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Holding the kettlebell far out away from the chest',
+          whyItMatters: 'Rapidly fatigues the shoulders and pulls the torso into a rounded forward slump.',
+          fix: 'Pin the bell close against your sternum and keep elbows pulled softly toward your ribs.',
+        },
+        {
+          mistake: 'Letting heels pop up off the floor at depth',
+          whyItMatters: 'Shifts load onto the toes and pushes knees awkwardly forward.',
+          fix: 'Slightly widen stance, elevate heels mildly on small plates while working ankle mobility, or stop just above heel lift.',
+        },
+        {
+          mistake: 'Allowing knees to collapse inward on the ascent',
+          whyItMatters: 'Reduces glute engagement and adds avoidable medial stress to the knees.',
+          fix: 'Cue gently driving knees outward in line with toes as you push the floor apart.',
+        },
+      ],
+      safetyNotes: [
+        'Use a clean hip hinge to pick up and set down heavier kettlebells between sets rather than rounding your back.',
+        'If wrists or forearms fatigue from holding the horns, try holding the bell upside-down cupping the underside of the sphere firmly.',
+      ],
+      easierVariant: 'Bodyweight Squat or Goblet Squat to a sturdy Box/Bench',
+      harderVariant: '3-Second Bottom Pause Goblet Squat or 1½-Rep Tempo Goblet Squat',
+    },
+    relatedSlugs: ['barbell-back-squat', 'smith-machine-squat', 'kettlebell-swing'],
+    sources: [
+      {
+        title: 'BarBend — How to Do the Goblet Squat: Proper Form and Variations',
+        url: 'https://barbend.com/goblet-squat/',
+      },
+      {
+        title: 'Collins et al. (PubMed, PMID 34341315) — Differences in Muscle Activity and Kinetics Between the Goblet Squat and Landmine Squat in Men and Women (2021)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/34341315/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'kettlebell-swing',
+    name: 'Two-Hand Kettlebell Swing',
+    altNames: ['Russian Kettlebell Swing', 'Two-Arm Kettlebell Swing', 'KB Swing'],
+    category: 'strength',
+    secondaryCategories: ['cardio'],
+    timingMode: 'reps',
+    primaryMuscle: 'gluteus-maximus',
+    bodyViews: ['front', 'back'],
+    equipment: 'kettlebells',
+    difficulty: 'intermediate',
+    mechanic: 'compound',
+    force: 'hinge',
+    grip: 'Both hands overhand on kettlebell handle, thumbs wrapped, wrists neutral',
+    starterPrescription: '3–4 × 12–15 crisp reps',
+    tempo: { eccentric: 1, bottomPause: 0, concentric: 1, topPause: 0 },
+    breathing: 'Sharp inhale during the deep back-hike; crisp exhale as hips snap into a tall plank.',
+    activations: [
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'primary', percentEstimate: 44 },
+      { muscleId: 'biceps-femoris', label: 'Outer Hamstring (Biceps Femoris)', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'semitendinosus-semimembranosus', label: 'Inner Hamstrings (Semi-T / Semi-M)', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'lower-back', label: 'Lower Back (Neutral Spine Brace)', role: 'stabilizer', percentEstimate: 12 },
+      { muscleId: 'abs', label: 'Abs (Anti-Extension Plank Lock)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'wrist-flexors', label: 'Forearms / Grip (Loose Hooks)', role: 'stabilizer', percentEstimate: 6 },
+    ],
+    vectorFrames: [
+      {
+        id: 'kbswing-1',
+        phaseLabel: '1. Hike Back (Hip Hinge)',
+        cueCaption: 'Crisp hip hinge (not a squat) — hike the bell high between legs keeping a flat neutral spine.',
+        svgComponentKey: 'kbswing-hike',
+      },
+      {
+        id: 'kbswing-2',
+        phaseLabel: '2. Explosive Hip Snap',
+        cueCaption: 'Snap hips powerfully forward; keep arms straight and loose as hooks guiding the bell outward.',
+        svgComponentKey: 'kbswing-snap',
+      },
+      {
+        id: 'kbswing-3',
+        phaseLabel: '3. Chest-Height Float',
+        cueCaption: 'Lock into a tall standing plank (glutes & abs tight, no lean-back) as the bell floats to chest height.',
+        svgComponentKey: 'kbswing-float',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/kettlebell-swing.webp',
+      alt: 'Medical-textbook style anatomical illustration of the two-hand kettlebell swing highlighting primary gluteus maximus in red, secondary hamstrings in orange, and stabilizing abs, lower back, and forearms in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side view • chest-height plank float & hip-hinge arc',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A ballistic hip-hinge conditioning lift driven by explosive glute and hamstring snap — building posterior-chain power, crisp core bracing, and high-output cardio stamina.',
+      steps: [
+        {
+          title: 'Set the floor triangle & neutral spine',
+          instruction:
+            'Stand feet slightly wider than shoulder-width with a kettlebell resting on the floor roughly 12 inches ahead of your toes. Hinge cleanly back from the hips (minimal knee bend, shins nearly vertical, flat lumbar spine), pack shoulder blades down, and grip the handle overhand with both hands.',
+        },
+        {
+          title: 'Hike the bell high between your legs',
+          instruction:
+            'Inhale and hike the kettlebell straight backward and high between your upper thighs like a football snap, keeping forearms tucked closely near your inner thighs and maintaining a completely flat lower back.',
+        },
+        {
+          title: 'Snap hips to a tall standing plank',
+          instruction:
+            'Drive feet firmly into the floor and explosively snap your hips forward until standing completely straight — squeeze glutes, quads, and abs hard simultaneously with ribs down (never lean backward past vertical). Exhale sharply at lockout.',
+        },
+        {
+          title: 'Let arms stay loose & hinge late to absorb',
+          instruction:
+            'Keep your arms completely straight and relaxed like flexible hooks holding the bell so hip momentum floats it effortlessly to roughly chest height. Wait until your wrists nearly touch your upper thighs before hinging hips backward into the next rep, and park the bell forward on the floor cleanly when done.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Pure hip hinge (shins mostly vertical, hips travel back — NOT a deep knee-bending squat).' },
+        { category: 'Grip', cue: 'Firm safe thumb-wrapped grip with straight neutral wrists and relaxed loose arms acting purely as hooks.' },
+        { category: 'Bracing', cue: 'Flat neutral lumbar spine during the hike; rigid vertical plank (abs & glutes locked) at the top.' },
+        { category: 'Breathing', cue: 'Inhale into the back-hike; crisp forceful exhale as hips snap tall at chest-height float.' },
+        { category: 'ROM', cue: 'Bell floats horizontally to about chest height — zero shoulder-muscling overhead.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Squatting the swing instead of hinging the hips',
+          whyItMatters: 'Drops knee load high and kills posterior-chain hip-snap power.',
+          fix: 'Practice Romanian deadlift hip hinges first; keep shins vertical and push glutes straight back.',
+        },
+        {
+          mistake: 'Leaning backward at the top of the swing',
+          whyItMatters: 'Compresses the lower back sharply at peak horizontal momentum.',
+          fix: 'Finish tall like a vertical standing plank with glutes and abs locked down together.',
+        },
+        {
+          mistake: 'Lifting the bell with the shoulders (front raise)',
+          whyItMatters: 'Wastes energy and strains anterior shoulders instead of training explosive hips.',
+          fix: 'Use "towel swings" temporarily or focus on letting arms stay relaxed ropes powered purely by the hips.',
+        },
+      ],
+      safetyNotes: [
+        'Inspect the kettlebell handle and clear ~6 feet of open space ahead before swinging.',
+        'Master a calm bodyweight hip hinge and dumbbell RDL before adding ballistic kettlebell swing momentum; stop the set immediately if your lower back rounds.',
+      ],
+      easierVariant: 'Dead-Stop Kettlebell Hike or Kettlebell/Dumbbell Romanian Deadlift',
+      harderVariant: 'Single-Arm Kettlebell Swing or Timed EMOM Swing Intervals',
+    },
+    relatedSlugs: ['dumbbell-romanian-deadlift', 'glute-bridge', 'kettlebell-goblet-squat'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Kettlebell Swing Exercise Instructions',
+        url: 'https://weighttraining.guide/exercises/kettlebell-swing/',
+      },
+      {
+        title: 'McGill & Marshall (PubMed, PMID 21997449) — Kettlebell Swing, Snatch, and Bottoms-Up Carry: Back and Hip Muscle Activation, Motion, and Low Back Loads (2012)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/21997449/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'smith-machine-squat',
+    name: 'Smith Machine Squat',
+    altNames: ['Smith Machine Back Squat', 'Guided-Rail Squat'],
+    category: 'strength',
+    timingMode: 'reps',
+    primaryMuscle: 'quads',
+    bodyViews: ['front', 'back'],
+    equipment: 'smith-machine',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'squat',
+    grip: 'Overhand, thumbs wrapped around the fixed-track bar, wrists straight',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Deep belly breath and brace before descending; exhale smoothly driving up the fixed track.',
+    activations: [
+      { muscleId: 'vastus-lateralis', label: 'Outer Quad (Vastus Lateralis)', role: 'primary', percentEstimate: 20 },
+      { muscleId: 'vastus-medialis', label: 'Inner Quad / VMO (Vastus Medialis)', role: 'primary', percentEstimate: 20 },
+      { muscleId: 'rectus-femoris', label: 'Rectus Femoris', role: 'primary', percentEstimate: 16 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 28 },
+      { muscleId: 'lower-back', label: 'Lower Back (Brace)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'abs', label: 'Abs (Trunk Brace)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'smithsq-1',
+        phaseLabel: '1. Setup & Foot Position',
+        cueCaption: 'Set safety stops first, bar snug on upper traps, feet slightly forward of the fixed rail; unlock bar.',
+        svgComponentKey: 'smithsq-setup',
+      },
+      {
+        id: 'smithsq-2',
+        phaseLabel: '2. Sit Back to Parallel',
+        cueCaption: 'Sit smoothly back toward parallel keeping heels flat and torso upright, safety hooks positioned below.',
+        svgComponentKey: 'smithsq-bottom',
+      },
+      {
+        id: 'smithsq-3',
+        phaseLabel: '3. Drive Up & Re-Rack',
+        cueCaption: 'Exhale driving straight up the vertical track through whole feet; rotate wrists firmly to lock hooks.',
+        svgComponentKey: 'smithsq-drive',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/smith-machine-squat.webp',
+      alt: 'Medical-textbook style anatomical illustration of a Smith machine squat highlighting primary quadriceps in red, secondary glutes in orange, and stabilizing core and lower back in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side view • fixed vertical rail parallel squat',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A fixed-track barbell squat offering built-in balance support and adjustable safety stops so lifters can focus cleanly on upright quad and glute output.',
+      steps: [
+        {
+          title: 'Set bar height & safety stops first',
+          instruction:
+            'Adjust the Smith bar hooks just below shoulder height and lock both mechanical safety stops 1–2 inches beneath the bottom of your target squat depth before adding load or stepping underneath.',
+        },
+        {
+          title: 'Position feet slightly forward of the rail',
+          instruction:
+            'Step under the bar resting it comfortably across your upper traps (never directly on neck bones) and grip overhand with thumbs wrapped. Walk your feet slightly ahead of your hips/the vertical rail — roughly shoulder-width with toes turned mildly out — so your hips and knees stack cleanly against the fixed track.',
+        },
+        {
+          title: 'Rotate wrists to unlock & sit back',
+          instruction:
+            'Stand tall to unweight the bar, twist your wrists smoothly forward/back to disengage the rail hooks, and brace your core 360°. Inhale and sit smoothly downward and slightly back toward parallel while keeping your torso upright and heels glued flat.',
+        },
+        {
+          title: 'Drive straight up & re-rack safely',
+          instruction:
+            'Exhale and push evenly through midfoot and heels to stand straight up the rail until knees and hips finish smoothly extended. After the final rep, rotate your wrists firmly until both rail hooks lock solidly into their pegs before letting go.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Feet placed slightly ahead of the fixed vertical rail so torso stays upright and knees stack comfortably.' },
+        { category: 'Grip', cue: 'Thumbs wrapped securely; wrists stay neutral during reps and rotate decisively to lock/unlock hooks.' },
+        { category: 'Stance', cue: 'Entire tripod foot (heel, big-toe ball, pinky-toe ball) stays firmly grounded without rolling.' },
+        { category: 'Bracing', cue: '360° trunk brace locked before bending knees so lower back remains neutral.' },
+        { category: 'Breathing', cue: 'Inhale deeply before lowering; exhale steadily past the sticking point driving upward.' },
+        { category: 'ROM', cue: 'Lower cleanly toward parallel (stopping above mechanical safety stops) with zero bounce.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Standing directly underneath the fixed rail like a free-weight squat',
+          whyItMatters: 'Can push heels off the floor and place awkward shear torque on the lower back or knees against the rigid vertical path.',
+          fix: 'Test with an empty bar first and slide feet a few inches ahead of the rail until descent feels smooth and flat-footed.',
+        },
+        {
+          mistake: 'Forgetting to set the lower safety stops',
+          whyItMatters: 'Removes the key safety advantage of training solo on a Smith machine.',
+          fix: 'Always drop and latch both safety catches just below your bottom squat height before every set.',
+        },
+        {
+          mistake: 'Assuming the Smith bar weighs 45 lb / 20 kg',
+          whyItMatters: 'Counterbalanced rails often weigh far less (typically 10–25 lb effective weight), causing inaccurate load tracking.',
+          fix: 'Check the machine frame placard so progression stays consistent on the same machine.',
+        },
+      ],
+      safetyNotes: [
+        'Rotate wrists carefully and confirm visually that both hooks engage securely before relaxing under the bar at set completion.',
+        'Because the fixed rail limits natural stabilizing recruitment, pair Smith squats occasionally with free-weight squats or goblet squats for balanced coordination.',
+      ],
+      easierVariant: 'Kettlebell Goblet Squat or Light Empty-Bar Smith Machine Squat',
+      harderVariant: '2-Second Paused Parallel Smith Machine Squat or Slow 4-Second Eccentric Reps',
+    },
+    relatedSlugs: ['barbell-back-squat', 'kettlebell-goblet-squat', 'smith-machine-incline-press'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Smith Machine Squat Instructions',
+        url: 'https://weighttraining.guide/exercises/smith-machine-squat/',
+      },
+      {
+        title: 'Schwanbeck et al. (PubMed, PMID 19855308) — A Comparison of Free Weight Squat to Smith Machine Squat Using Electromyography (2009)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/19855308/',
+      },
+      {
+        title: 'Marcos-Frutos et al. (PubMed, PMID 39740659) — Comparative Effects of the Free Weights and Smith Machine Squat and Bench Press (2025)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/39740659/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
 ];

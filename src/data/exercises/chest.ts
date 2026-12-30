@@ -586,4 +586,128 @@ export const CHEST_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-30',
   },
+  {
+    slug: 'smith-machine-incline-press',
+    name: 'Smith Machine Incline Press',
+    altNames: ['Smith Incline Bench Press', 'Guided Incline Chest Press', 'Smith Machine Incline Bench Press'],
+    category: 'strength',
+    timingMode: 'reps',
+    primaryMuscle: 'upper-chest',
+    bodyViews: ['front'],
+    equipment: 'smith-machine',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'push',
+    grip: 'Overhand, thumbs wrapped fully, wrists straight (~1.25–1.5× shoulder width)',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Inhale lowering along the fixed vertical track to your upper chest; exhale pressing up cleanly.',
+    activations: [
+      { muscleId: 'upper-chest', label: 'Upper Chest (Clavicular)', role: 'primary', percentEstimate: 54 },
+      { muscleId: 'mid-lower-chest', label: 'Mid/Lower Chest', role: 'secondary', percentEstimate: 12 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'triceps-lateral-head', label: 'Triceps (Lateral Head)', role: 'secondary', percentEstimate: 8 },
+      { muscleId: 'triceps-medial-head', label: 'Triceps (Medial Head)', role: 'secondary', percentEstimate: 6 },
+    ],
+    vectorFrames: [
+      {
+        id: 'smithincl-1',
+        phaseLabel: '1. Bench & Bar Setup',
+        cueCaption: '30°–45° bench aligned so upper chest sits directly under the vertical bar path; safety stops set.',
+        svgComponentKey: 'smithincl-setup',
+      },
+      {
+        id: 'smithincl-2',
+        phaseLabel: '2. Lower to Upper Chest',
+        cueCaption: 'Lower steadily along the fixed rail with ~45° elbow tuck to upper chest hover; pause 1s with stops set.',
+        svgComponentKey: 'smithincl-bottom',
+      },
+      {
+        id: 'smithincl-3',
+        phaseLabel: '3. Press & Re-Rack',
+        cueCaption: 'Exhale pressing straight up the track to extended arms; twist wrists forward to lock hooks safely.',
+        svgComponentKey: 'smithincl-press',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/smith-machine-incline-press.webp',
+      alt: 'Medical-textbook style anatomical illustration of the Smith machine incline press highlighting primary upper chest fibers in red, secondary mid chest, front deltoids, and triceps in orange, and fixed vertical bar path alignment cues.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 incline bench view • fixed vertical bar path',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A guided-track incline barbell press angled at 30–45° that emphasizes the upper (clavicular) chest while built-in rails and safety stops support controlled, solo pressing.',
+      steps: [
+        {
+          title: 'Set the incline bench & safety stops',
+          instruction:
+            'Center an adjustable bench inside the Smith machine at a 30–45° incline (lower end favors upper chest over front shoulders). Slide the bench forward or back using an empty-bar test rep so the fixed bar descends straight down to your upper chest just below the clavicles, and lock the safety stops just beneath that lowest point.',
+        },
+        {
+          title: 'Anchor your back & set a wrapped grip',
+          instruction:
+            'Sit solidly back with feet planted flat on the floor, glutes glued to the seat, and shoulder blades pinched gently down and back against the backrest. Grip the bar overhand slightly wider than shoulder-width with thumbs wrapped completely around and wrists stacked straight.',
+        },
+        {
+          title: 'Twist to unlock & lower along ~45° tuck',
+          instruction:
+            'Press slightly upward, rotate your wrists smoothly to clear the rail hooks, and inhale as you lower the bar over 3 seconds toward your upper chest while keeping elbows angled roughly 45° from your torso — never flared out straight sideways.',
+        },
+        {
+          title: 'Press smoothly & twist wrists to re-rack',
+          instruction:
+            'Pause quietly for 1 second hovering lightly at upper chest level without bouncing. Exhale and drive straight up the vertical track to strong arm extension. After the final rep, rotate wrists firmly until both hooks seat solidly onto the rack pegs before releasing your grip.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Bench angle stays 30–45° with the vertical bar tracking directly to upper chest below the collarbones.' },
+        { category: 'Grip', cue: 'Thumbs wrapped fully around the bar with wrists stacked straight beneath knuckles during the press.' },
+        { category: 'Stance', cue: 'Feet planted flat and motionless on the floor; glutes stay down on the pad.' },
+        { category: 'Bracing', cue: 'Shoulder blades stay retracted and depressed into the incline bench throughout every rep.' },
+        { category: 'Breathing', cue: 'Inhale continuously on the 3s descent; exhale smoothly driving past the sticking point.' },
+        { category: 'ROM', cue: 'Controlled lower to upper-chest hover (never slamming stops) and full smooth extension at top.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Setting the bench too high (60°+) or misaligned under the rail',
+          whyItMatters: 'Shifts load off the upper chest onto the front deltoids or forces the bar awkward toward the throat or lower belly.',
+          fix: 'Use a 30–45° backrest and run one empty-bar rehearsal rep to center the upper chest right below the rail.',
+        },
+        {
+          mistake: 'Flaring elbows straight out to 90°',
+          whyItMatters: 'Increases stress on the front shoulder capsule along the rigid fixed path.',
+          fix: 'Keep elbows tucked roughly 45° relative to your ribs so forearms remain cleanly stacked.',
+        },
+        {
+          mistake: 'Skipping safety stops or failing to double-check locked hooks',
+          whyItMatters: 'Creates avoidable trapping risk if fatigue hits unexpectedly mid-set.',
+          fix: 'Always position both safety stops just beneath your chest-level touch point and visually confirm hooks are latched before letting go.',
+        },
+      ],
+      safetyNotes: [
+        'Smith machine bars vary widely in starting weight (many are counterbalanced to feel like 10–25 lb instead of a 45 lb / 20 kg Olympic barbell) — check the machine label before logging load.',
+        'If the machine uses an angled rail rather than a vertical track, orient the bench so the bar travels upward and slightly back over your shoulders.',
+      ],
+      easierVariant: 'Light Empty-Bar or Counterbalanced Smith Incline Press focusing on slow 3s descents',
+      harderVariant: '2-Second Paused Upper-Chest Hover or Higher-Tension Slow Eccentric (4s lower)',
+    },
+    relatedSlugs: ['incline-dumbbell-press', 'barbell-bench-press', 'smith-machine-squat'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Smith Machine Incline Bench Press Instructions',
+        url: 'https://weighttraining.guide/exercises/smith-machine-incline-bench-press/',
+      },
+      {
+        title: 'Lauver et al. (PubMed, PMID 25799093) — Influence of Bench Angle on Upper Extremity Muscular Activation During Bench Press Exercise (2016)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/25799093/',
+      },
+      {
+        title: 'Marcos-Frutos et al. (PubMed, PMID 39740659) — Comparative Effects of the Free Weights and Smith Machine Squat and Bench Press (2025)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/39740659/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
 ];
