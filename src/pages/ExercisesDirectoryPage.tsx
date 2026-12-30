@@ -1,38 +1,135 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { CategoryFilterBar } from '../components/exercise/CategoryFilterBar';
 import { ExerciseCard } from '../components/exercise/ExerciseCard';
-import { EQUIPMENT_OPTIONS, STANDARD_MUSCLES } from '../data/muscles';
-import { EXERCISES, getMuscleExerciseMatches } from '../data/exercises';
-import type { Difficulty, Equipment, MuscleId } from '../types/exercise';
+import {
+  ALL_CATEGORY_OPTIONS,
+  EQUIPMENT_OPTIONS,
+  STANDARD_MUSCLES,
+  getEquipmentLabel,
+} from '../data/muscles';
+import {
+  EXERCISES,
+  countExercisesForCategory,
+  countExercisesForEquipment,
+  getMuscleExerciseMatches,
+} from '../data/exercises';
+import { matchesCategory } from '../lib/muscleTree';
+import type { Difficulty, Equipment, ExerciseCategory, MuscleId } from '../types/exercise';
+
+const DIFFICULTY_OPTIONS = ['all', 'beginner', 'intermediate', 'advanced'] as const;
+
+function formatListWithAmpersand(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? '';
+  return `${items.slice(0, -1).join(', ')} & ${items[items.length - 1]}`;
+}
 
 export function ExercisesDirectoryPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [muscleFilter, setMuscleFilter] = useState<'all' | MuscleId>('all');
-  const [equipmentFilter, setEquipmentFilter] = useState<'all' | Equipment>('all');
-  const [difficultyFilter, setDifficultyFilter] = useState<'all' | Difficulty>('all');
+  const resultsStatusRef = useRef<HTMLSpanElement>(null);
+
+  const rawCat = searchParams.get('cat');
+  const categoryFilter: 'all' | ExerciseCategory = ALL_CATEGORY_OPTIONS.some((o) => o.id === rawCat)
+    ? (rawCat as 'all' | ExerciseCategory)
+    : 'all';
+
+  const rawEq = searchParams.get('eq');
+  const equipmentFilter: 'all' | Equipment = EQUIPMENT_OPTIONS.some((o) => o.id === rawEq)
+    ? (rawEq as 'all' | Equipment)
+    : 'all';
+
+  const rawDiff = searchParams.get('diff');
+  const difficultyFilter: 'all' | Difficulty = (DIFFICULTY_OPTIONS as readonly string[]).includes(
+    rawDiff ?? '',
+  )
+    ? (rawDiff as 'all' | Difficulty)
+    : 'all';
+
+  const updateFilterParam = (key: 'cat' | 'eq' | 'diff', next: string) => {
+    setSearchParams(
+      (prev) => {
+        const nextParams = new URLSearchParams(prev);
+        if (next === 'all') {
+          nextParams.delete(key);
+        } else {
+          nextParams.set(key, next);
+        }
+        return nextParams;
+      },
+      { replace: true },
+    );
+  };
+
+  const setCategoryFilter = (next: 'all' | ExerciseCategory) => updateFilterParam('cat', next);
+  const setEquipmentFilter = (next: 'all' | Equipment) => updateFilterParam('eq', next);
+  const setDifficultyFilter = (next: 'all' | Difficulty) => updateFilterParam('diff', next);
+
+  const equipmentCounts = useMemo(() => {
+    const counts = new Map<'all' | Equipment, number>();
+    for (const opt of EQUIPMENT_OPTIONS) {
+      counts.set(opt.id, countExercisesForEquipment(opt.id, categoryFilter));
+    }
+    return counts;
+  }, [categoryFilter]);
 
   const filtered = useMemo(() => {
     if (muscleFilter !== 'all') {
-      return [...getMuscleExerciseMatches(muscleFilter, equipmentFilter, difficultyFilter).primary];
+      return [
+        ...getMuscleExerciseMatches(
+          muscleFilter,
+          equipmentFilter,
+          difficultyFilter,
+          categoryFilter,
+        ).primary,
+      ];
     }
     return EXERCISES.filter(
       (ex) =>
+        matchesCategory(ex, categoryFilter) &&
         (equipmentFilter === 'all' || ex.equipment === equipmentFilter) &&
         (difficultyFilter === 'all' || ex.difficulty === difficultyFilter),
     );
-  }, [muscleFilter, equipmentFilter, difficultyFilter]);
+  }, [categoryFilter, muscleFilter, equipmentFilter, difficultyFilter]);
 
-  const hasFilters = muscleFilter !== 'all' || equipmentFilter !== 'all' || difficultyFilter !== 'all';
-  const equipmentSummary = useMemo(
-    () =>
-      EQUIPMENT_OPTIONS.filter((opt) => opt.id !== 'all')
-        .map((opt) => `${opt.label} (${EXERCISES.filter((ex) => ex.equipment === opt.id).length})`)
-        .join(' • '),
-    [],
-  );
+  const hasFilters =
+    categoryFilter !== 'all' ||
+    muscleFilter !== 'all' ||
+    equipmentFilter !== 'all' ||
+    difficultyFilter !== 'all';
+
+  const equipmentSummary = useMemo(() => {
+    const activeParts: string[] = [];
+    const zeroLabels: string[] = [];
+    for (const opt of EQUIPMENT_OPTIONS) {
+      if (opt.id === 'all') continue;
+      const count = EXERCISES.filter((ex) => ex.equipment === opt.id).length;
+      const label = getEquipmentLabel(opt.id);
+      if (count > 0) {
+        activeParts.push(`${label} (${count})`);
+      } else {
+        zeroLabels.push(label);
+      }
+    }
+    const base = activeParts.join(' • ');
+    if (zeroLabels.length === 0) return base;
+    const queued = formatListWithAmpersand(zeroLabels);
+    return base ? `${base} • ${queued} queued next` : `${queued} queued next`;
+  }, []);
+
   const clearAll = () => {
     setMuscleFilter('all');
-    setEquipmentFilter('all');
-    setDifficultyFilter('all');
+    setSearchParams(
+      (prev) => {
+        const nextParams = new URLSearchParams(prev);
+        nextParams.delete('cat');
+        nextParams.delete('eq');
+        nextParams.delete('diff');
+        return nextParams;
+      },
+      { replace: true },
+    );
+    resultsStatusRef.current?.focus();
   };
 
   return (
@@ -53,11 +150,20 @@ export function ExercisesDirectoryPage() {
           {equipmentSummary}
         </p>
         <p className="text-sm text-ink-muted mt-2 max-w-[70ch]">
-          Browse every exercise across the full library by muscle group, equipment, or difficulty. All {EXERCISES.length} guides include Clean Vector pose diagrams, activation charts, tempo bars, and researched coaching cues.
+          Browse every exercise across the full library by category, muscle group, equipment, or difficulty. All {EXERCISES.length} guides include Clean Vector pose diagrams, activation charts, tempo bars, and researched coaching cues.
         </p>
       </div>
 
       <div className="bg-surface border border-line-strong rounded-[10px] shadow-xs p-3.5 sm:p-4 flex flex-col gap-2.5 mb-4">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Category</span>
+          <CategoryFilterBar
+            value={categoryFilter}
+            onChange={setCategoryFilter}
+            getCount={(c) => countExercisesForCategory(c, equipmentFilter)}
+          />
+        </div>
+
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Muscle</span>
           <button
@@ -89,25 +195,39 @@ export function ExercisesDirectoryPage() {
 
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Equipment</span>
-          {EQUIPMENT_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => setEquipmentFilter(opt.id)}
-              className={`px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer ${
-                equipmentFilter === opt.id
-                  ? 'bg-ink border-ink text-ink-inverse'
-                  : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+          {EQUIPMENT_OPTIONS.map((opt) => {
+            const count = equipmentCounts.get(opt.id) ?? 0;
+            const active = equipmentFilter === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setEquipmentFilter(opt.id)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium cursor-pointer transition ${
+                  active
+                    ? 'bg-ink border-ink text-ink-inverse'
+                    : count === 0
+                      ? 'bg-surface border-dashed border-line-strong text-ink-muted hover:border-ink hover:text-ink'
+                      : 'bg-surface border-line-strong text-ink-muted hover:border-ink hover:text-ink'
+                }`}
+              >
+                {opt.label}
+                <span
+                  className={`font-mono text-[10px] tabular-nums ${
+                    active ? 'text-ink-inverse/80' : 'text-ink-muted'
+                  }`}
+                >
+                  ({count})
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="font-mono text-[11px] uppercase text-ink-subtle min-w-[80px]">Difficulty</span>
-          {(['all', 'beginner', 'intermediate', 'advanced'] as const).map((diff) => (
+          {DIFFICULTY_OPTIONS.map((diff) => (
             <button
               key={diff}
               type="button"
@@ -125,7 +245,7 @@ export function ExercisesDirectoryPage() {
       </div>
 
       <div className="flex items-center justify-between font-mono text-xs text-ink-muted mb-3">
-        <span>
+        <span ref={resultsStatusRef} tabIndex={-1} className="focus:outline-none">
           Showing {filtered.length} of {EXERCISES.length} live guides
         </span>
         {hasFilters && (
@@ -147,8 +267,12 @@ export function ExercisesDirectoryPage() {
         </div>
       ) : (
         <div className="bg-surface/85 border-[1.5px] border-dashed border-line-strong rounded-[10px] p-8 text-center">
-          <h2 className="text-lg font-bold text-ink mb-1.5">No exercises match that combination</h2>
-          <p className="text-sm text-ink-muted mb-4">Clear filters to browse all {EXERCISES.length} live guides.</p>
+          <h2 className="text-lg font-bold text-ink mb-1.5">
+            0 guides yet for this filter combination — planned next
+          </h2>
+          <p className="text-sm text-ink-muted mb-4">
+            Clear filters to browse all {EXERCISES.length} live guides.
+          </p>
           <button
             type="button"
             onClick={clearAll}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MUSCLE_MAP, MUSCLES } from '../../data/muscles';
+import { MUSCLE_MAP, MUSCLES, getCategoryLabel, getEquipmentLabel } from '../../data/muscles';
 import { EXERCISES, getMuscleExerciseMatches } from '../../data/exercises';
 import { getAncestors } from '../../lib/muscleTree';
 
@@ -78,20 +78,37 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     const exercises: SearchItem[] = EXERCISES.filter((ex) => {
       if (!q) return true;
       const primary = MUSCLE_MAP[ex.primaryMuscle];
+      const equipmentLabel = getEquipmentLabel(ex.equipment).toLowerCase();
+      const categoryLabel = getCategoryLabel(ex.category).toLowerCase();
       return (
         ex.name.toLowerCase().includes(q) ||
         ex.altNames.some((a) => a.toLowerCase().includes(q)) ||
         ex.equipment.includes(q) ||
+        equipmentLabel.includes(q) ||
+        ex.category.toLowerCase().includes(q) ||
+        categoryLabel.includes(q) ||
+        (ex.secondaryCategories?.some(
+          (c) => c.toLowerCase().includes(q) || getCategoryLabel(c).toLowerCase().includes(q),
+        ) ??
+          false) ||
         ex.difficulty.includes(q) ||
         primary.name.toLowerCase().includes(q) ||
         getAncestors(ex.primaryMuscle, MUSCLES).some((a) => a.name.toLowerCase().includes(q))
       );
-    }).map((ex) => ({
-      type: 'exercise',
-      label: ex.name,
-      meta: `${MUSCLE_MAP[ex.primaryMuscle].name} • ${ex.equipment}`,
-      to: `/exercises/${ex.slug}`,
-    }));
+    }).map((ex) => {
+      const primaryName = MUSCLE_MAP[ex.primaryMuscle].name;
+      const equipmentLabel = getEquipmentLabel(ex.equipment);
+      const meta =
+        ex.category !== 'strength'
+          ? `${primaryName} • ${getCategoryLabel(ex.category)} • ${equipmentLabel}`
+          : `${primaryName} • ${equipmentLabel}`;
+      return {
+        type: 'exercise',
+        label: ex.name,
+        meta,
+        to: `/exercises/${ex.slug}`,
+      };
+    });
 
     return { muscleItems: muscles, exerciseItems: exercises, allItems: [...muscles, ...exercises] };
   }, [query]);
@@ -209,7 +226,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         }`}
                       >
                         <span className="font-semibold text-ink">{item.label}</span>
-                        <span className="font-mono text-[11px] text-ink-subtle capitalize">{item.meta}</span>
+                        <span className="font-mono text-[11px] text-ink-subtle">{item.meta}</span>
                       </button>
                     );
                   })}
