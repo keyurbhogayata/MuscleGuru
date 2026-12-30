@@ -658,12 +658,20 @@ These suggestions are captured here so the v1 React + Vite schema stays future-p
 4. **Secondary-only sub-muscles:** Confirmed — **show secondary / stabilizer matches** under `Also Trains` (keep clickable).
 5. **`Joints` placement:** Confirmed — moved to **Section 10.2** (*Stretches, Warm-Up, Cardio & Yoga* section).
 
-### 10.2 Stretches, Warm-Up, Cardio, Yoga & `Joints` Layer
-- **Broader movement library beyond strength lifts:** Add **`Stretches`**, **`Warm-Up / Mobility`**, **`Recovery`**, **`Cardio`**, and **`Yoga / Pilates`** sections in later sprints (similar to MuscleWiki's non-lifting categories).
-- **`Joints` interactive focus map:** Place the clickable **`Joints`** pin overlay (~10 pins: *Neck, Shoulder, Scapula, Elbow, Wrist, Thoracic Spine, Lumbar Spine, Hip, Knee, Ankle*) inside this section so users looking for joint warm-ups, stretches, yoga, or mobility drills get a purpose-built entry point without cluttering the strength muscle map.
-- **Hold-based prescriptions:** Stretches and isometric recovery drills should work smoothly with time-based prescriptions (e.g., `2 × 30 sec hold / side`) alongside rep-based strength entries.
-- **Planned UI placement:** Add a clean **Category / Modality filter** (or `Strength | Stretches & Mobility` tabs on each muscle page) once stretch entries are added, keeping strength browsing uncluttered.
-- **Schema guardrail:** `category: ExerciseCategory` is already included in the TypeScript schema (defaulting to `'strength'` for all 24 v1 staples).
+### 10.2 Multi-Category Library (`Warm-Up`, `Stretches`, `Cardio`, `Yoga`, `…`) & Expanded Equipment Filters
+- **Updated scope (confirmed 2026-12-30):**
+  - **Categories:** Primary visible pills **`All | Strength | Warm-Up | Stretches | Cardio | Yoga | …`** (the `…` overflow popover surfaces future/additional categories: `Recovery`, `Pilates`, `Mobility`).
+  - **Multi-category support:** One movement can appear under more than one category (e.g., `Cat-Cow` as both `Warm-Up` and `Stretches`, plus `Yoga`) via `category` + optional `secondaryCategories[]` — deduplicated by `slug` so counts never double-count.
+  - **Equipment (8 total):** `Bodyweight`, `Dumbbells`, `Barbell`, `Cable`, `Machine`, **`Kettlebells`**, **`Smith Machine`**, and **`Resistance Band`**.
+  - **Zero-count filter chips:** Remain visible and clickable with live `(0)` count, dimmed styling, and an honest *"0 guides yet — planned next"* empty state with `Clear Filters`.
+  - **Layout:** Home (`/`) keeps row 1 compact (`[Front | Back]`, `[Basic | Intermediate | Advanced]`, `[?]`) with compact desktop Category + Equipment controls and a collapsible mobile `Filters` popover so the center diagram stays maximized. `/exercises` and `/muscles/:muscleId` show URL-synced (`?cat=&eq=&diff=&layer=`) filter rows.
+  - **Hold / interval prescriptions:** Optional `timingMode?: 'reps' | 'hold' | 'interval'` with `holdProfile` / `intervalProfile` renders hold/rest or work/rest bars cleanly in `TempoTimeline`.
+  - **Split into two plans:**
+    - **Sprint 10.2-A:** [2026-12-30-sprint-10-2a-categories-equipment-filters.md](./plans/2026-12-30-sprint-10-2a-categories-equipment-filters.md) — schema, multi-category matching, 8-equipment filters, `CategoryFilterBar`, hold/interval UI, URL sync.
+    - **Sprint 10.2-B:** [2026-12-30-sprint-10-2b-wave3-movement-guides.md](./plans/2026-12-30-sprint-10-2b-wave3-movement-guides.md) — 14 researched Clean-Vector-first guides (`40 → 54`), ≥ 2 live guides in every visible Category and Equipment filter, `anatomyImage.status: 'pending'`.
+- **Moved to Backlog (kept completely separate from Section 10.2 filters):**
+  - **`Joints` interactive focus map** (~10 joint pins: *Neck, Shoulder, Scapula, Elbow, Wrist, Thoracic Spine, Lumbar Spine, Hip, Knee, Ankle*) — parked separately until joint anatomy details are finalized.
+  - **Pending WebP Anatomy Plates (6 remaining from Waves 1/2, plus 14 queued for Wave 3):** `prone-y-raise.webp`, `cable-external-rotation.webp`, `dumbbell-rear-delt-fly.webp`, `side-lying-hip-abduction.webp`, `side-lying-adductor-lift.webp`, `wall-tibialis-raise.webp` (34/40 live on `main` at `f49f56d`; quota reset expected ~`11:51 UTC` / `17:21 IST` on `2026-12-30`).
 
 ### 10.3 Other Planned Post-v1 Enhancements
 - **SEO upgrade:** Static prerendering / SSG (`vite-react-ssg` or build-time route snapshots), per-page `<title>` / OpenGraph meta tags, `sitemap.xml`, and `JSON-LD` `HowTo` markup.
