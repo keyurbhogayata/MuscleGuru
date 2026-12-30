@@ -80,30 +80,30 @@ function renderSvgShape(shape: SvgShapeSpec, key: string, extraProps?: ShapeRend
   }
 }
 
-function formatRegionStatus(
+export function formatMuscleStatus(
   primaryCount: number,
   secondaryCount: number,
   equipmentFilter: 'all' | Equipment,
   categoryFilter: 'all' | ExerciseCategory,
 ): string {
-  const filterWords: string[] = [];
-  if (categoryFilter !== 'all') {
-    filterWords.push(getCategoryLabel(categoryFilter).toLowerCase());
-  }
-  if (equipmentFilter !== 'all') {
-    filterWords.push(getEquipmentLabel(equipmentFilter).toLowerCase());
-  }
-  if (filterWords.length === 0) {
+  const activeLabel = [
+    categoryFilter !== 'all' ? getCategoryLabel(categoryFilter) : null,
+    equipmentFilter !== 'all' ? getEquipmentLabel(equipmentFilter) : null,
+  ]
+    .filter(Boolean)
+    .join(' • ');
+
+  if (!activeLabel) {
     if (primaryCount > 0) return `${primaryCount} guide${primaryCount === 1 ? '' : 's'}`;
     if (secondaryCount > 0) return `${secondaryCount} secondary/stabilizer match${secondaryCount === 1 ? '' : 'es'}`;
     return '0 guides yet — planned next';
   }
-  const prefix = `${filterWords.join(' ')} `;
-  if (primaryCount > 0) return `${primaryCount} ${prefix}guide${primaryCount === 1 ? '' : 's'}`;
+
+  if (primaryCount > 0) return `${primaryCount} guide${primaryCount === 1 ? '' : 's'} (${activeLabel})`;
   if (secondaryCount > 0) {
-    return `0 primary, ${secondaryCount} secondary/stabilizer ${prefix}match${secondaryCount === 1 ? '' : 'es'}`;
+    return `0 primary, ${secondaryCount} secondary/stabilizer match${secondaryCount === 1 ? '' : 'es'} (${activeLabel})`;
   }
-  return `0 ${prefix}guides`;
+  return `0 guides (${activeLabel})`;
 }
 
 export function BodyMapSvg({
@@ -169,7 +169,7 @@ export function BodyMapSvg({
     }
 
     const muscle = MUSCLE_MAP[muscleId];
-    const statusLabel = formatRegionStatus(primaryCount, secondaryCount, equipmentFilter, categoryFilter);
+    const statusLabel = formatMuscleStatus(primaryCount, secondaryCount, equipmentFilter, categoryFilter);
     return {
       className: regionClass,
       'data-region': regionId,

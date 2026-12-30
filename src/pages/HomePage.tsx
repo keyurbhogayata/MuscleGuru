@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BodyMapSvg } from '../components/body-map/BodyMapSvg';
+import { BodyMapSvg, formatMuscleStatus } from '../components/body-map/BodyMapSvg';
 import { CategoryFilterBar } from '../components/exercise/CategoryFilterBar';
 import { MAP_ZOOM_OPTIONS } from '../data/body-map/shared';
 import {
+  ALL_CATEGORY_OPTIONS,
   EQUIPMENT_OPTIONS,
   MAP_LAYER_OPTIONS,
   MUSCLE_MAP,
@@ -27,7 +28,7 @@ interface HomePageProps {
   onOpenWelcome: () => void;
 }
 
-const EQUIPMENT_POPOVER_WIDTH = 328;
+const EQUIPMENT_POPOVER_WIDTH = 364;
 const VIEWPORT_PADDING = 12;
 
 export function HomePage({ onOpenWelcome }: HomePageProps) {
@@ -46,6 +47,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
   const equipmentPopoverRef = useRef<HTMLDivElement>(null);
   const equipmentButtonRef = useRef<HTMLButtonElement>(null);
   const equipmentOptionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const mobileFiltersButtonRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
 
   const activeFilterCount = (category !== 'all' ? 1 : 0) + (equipment !== 'all' ? 1 : 0);
@@ -53,10 +55,25 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
   const activeFilterParts: string[] = [];
   if (category !== 'all') activeFilterParts.push(getCategoryLabel(category));
   if (equipment !== 'all') activeFilterParts.push(getEquipmentLabel(equipment));
-  const activeFilterPhrase = activeFilterParts.map((part) => part.toLowerCase()).join(' ');
   const activeFilterSummary = activeFilterParts.length > 0 ? activeFilterParts.join(' • ') : 'All';
 
-  const totalShown = countExercisesForMuscle('all', equipment, category);
+  const { totalShown, categoryCounts, equipmentCounts } = useMemo(() => {
+    const nextCategoryCounts = new Map<'all' | ExerciseCategory, number>();
+    for (const opt of ALL_CATEGORY_OPTIONS) {
+      nextCategoryCounts.set(opt.id, countExercisesForCategory(opt.id, equipment));
+    }
+    const nextEquipmentCounts = new Map<'all' | Equipment, number>();
+    for (const opt of EQUIPMENT_OPTIONS) {
+      nextEquipmentCounts.set(opt.id, countExercisesForEquipment(opt.id, category));
+    }
+    return {
+      totalShown: countExercisesForMuscle('all', equipment, category),
+      categoryCounts: nextCategoryCounts,
+      equipmentCounts: nextEquipmentCounts,
+    };
+  }, [category, equipment]);
+  const getCategoryCount = (c: 'all' | ExerciseCategory) => categoryCounts.get(c) ?? 0;
+
   const visibleMuscles = useMemo(
     () => MUSCLES.filter((m) => muscleAppearsOnLayer(m, mapLayer)),
     [mapLayer],
@@ -69,8 +86,24 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
   const previewSecondary = previewMatches?.secondary.length ?? 0;
   const previewIsSecondaryOnly =
     !hasActiveFilter && previewPrimary === 0 && previewSecondary > 0;
-  const previewIsEmptyAll =
-    !hasActiveFilter && previewPrimary === 0 && previewSecondary === 0;
+  const previewStatusLabel = previewMuscle
+    ? formatMuscleStatus(previewPrimary, previewSecondary, equipment, category)
+    : '';
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 640px)');
+    function handleBreakpointChange(event: MediaQueryListEvent) {
+      if (event.matches) {
+        setFiltersOpen(false);
+      } else {
+        setEquipmentOpen(false);
+      }
+    }
+    mediaQuery.addEventListener('change', handleBreakpointChange);
+    return () => {
+      mediaQuery.removeEventListener('change', handleBreakpointChange);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (!equipmentOpen) return;
@@ -79,10 +112,14 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
       const container = equipmentPopoverRef.current;
       if (!container) return;
       const rect = container.getBoundingClientRect();
-      if (rect.width === 0) return;
-      const popoverWidth = Math.min(EQUIPMENT_POPOVER_WIDTH, window.innerWidth - VIEWPORT_PADDING * 2);
+      const viewportWidth = document.documentElement.clientWidth;
+      if (rect.width === 0 || viewportWidth < 640) {
+        setEquipmentOpen(false);
+        return;
+      }
+      const popoverWidth = Math.min(EQUIPMENT_POPOVER_WIDTH, viewportWidth - VIEWPORT_PADDING * 2);
       const preferredLeft = rect.right - popoverWidth;
-      const maxLeft = Math.max(VIEWPORT_PADDING, window.innerWidth - VIEWPORT_PADDING - popoverWidth);
+      const maxLeft = Math.max(VIEWPORT_PADDING, viewportWidth - VIEWPORT_PADDING - popoverWidth);
       const clampedLeft = Math.max(VIEWPORT_PADDING, Math.min(preferredLeft, maxLeft));
       setEquipmentPopoverLeft(clampedLeft - rect.left);
     }
@@ -221,9 +258,10 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
         </div>
 
         <button
+          ref={mobileFiltersButtonRef}
           type="button"
           aria-expanded={filtersOpen}
-          aria-controls="home-mobile-filters"
+          aria-controls={filtersOpen ? 'home-mobile-filters' : undefined}
           onClick={() => setFiltersOpen((v) => !v)}
           className={`sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold whitespace-nowrap cursor-pointer shrink-0 transition ${
             filtersOpen || activeFilterCount > 0
@@ -233,9 +271,15 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
         >
           <span>Filters</span>
           {activeFilterCount > 0 && (
-            <span className="inline-grid place-items-center min-w-[16px] h-[16px] px-1 rounded-full bg-ink-inverse text-ink font-mono text-[10px] leading-none">
-              {activeFilterCount}
-            </span>
+            <>
+              <span
+                aria-hidden="true"
+                className="inline-grid place-items-center min-w-[16px] h-[16px] px-1 rounded-full bg-ink-inverse text-ink font-mono text-[10px] leading-none"
+              >
+                {activeFilterCount}
+              </span>
+              <span className="sr-only">, {activeFilterCount} active</span>
+            </>
           )}
         </button>
 
@@ -256,7 +300,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           compact
           value={category}
           onChange={setCategory}
-          getCount={(c) => countExercisesForCategory(c, equipment)}
+          getCount={getCategoryCount}
         />
 
         <span className="h-5 w-px bg-line-strong shrink-0" aria-hidden="true" />
@@ -267,7 +311,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             type="button"
             aria-expanded={equipmentOpen}
             aria-haspopup="dialog"
-            aria-controls="home-equipment-popover"
+            aria-controls={equipmentOpen ? 'home-equipment-popover' : undefined}
             onClick={() => setEquipmentOpen((v) => !v)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] sm:text-xs font-medium whitespace-nowrap cursor-pointer transition ${
               equipment !== 'all'
@@ -287,7 +331,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
               role="dialog"
               aria-label="Equipment filter"
               style={{ left: equipmentPopoverLeft }}
-              className="absolute top-full mt-1.5 z-30 w-[328px] max-w-[calc(100vw-1.5rem)] rounded-[10px] border border-line-strong bg-surface p-2.5 shadow-md"
+              className="absolute top-full mt-1.5 z-30 w-[364px] max-w-[calc(100vw-1.5rem)] rounded-[10px] border border-line-strong bg-surface p-2.5 shadow-md"
             >
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
@@ -310,7 +354,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
 
               <div className="grid grid-cols-2 gap-1.5">
                 {EQUIPMENT_OPTIONS.map((opt, idx) => {
-                  const count = countExercisesForEquipment(opt.id, category);
+                  const count = equipmentCounts.get(opt.id) ?? 0;
                   const active = equipment === opt.id;
                   return (
                     <button
@@ -325,7 +369,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                         setEquipmentOpen(false);
                         equipmentButtonRef.current?.focus();
                       }}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap cursor-pointer transition ${
+                      className={`min-w-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap cursor-pointer transition ${
                         opt.id === 'all' ? 'col-span-2 justify-center' : 'justify-between'
                       } ${
                         active
@@ -335,9 +379,9 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                             : 'bg-surface border-line-strong text-ink hover:border-ink hover:bg-surface-muted'
                       }`}
                     >
-                      <span>{opt.label}</span>
+                      <span className="truncate">{opt.label}</span>
                       <span
-                        className={`font-mono text-[10px] tabular-nums ${
+                        className={`shrink-0 font-mono text-[10px] tabular-nums ${
                           active ? 'text-ink-inverse/80' : 'text-ink-muted'
                         }`}
                       >
@@ -358,6 +402,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
               setCategory('all');
               setEquipment('all');
               setEquipmentOpen(false);
+              equipmentButtonRef.current?.focus();
             }}
             className="px-2 py-0.5 rounded-full font-mono text-[11px] text-ink-muted hover:text-ink hover:bg-ink/5 whitespace-nowrap cursor-pointer transition"
           >
@@ -372,6 +417,12 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           id="home-mobile-filters"
           role="region"
           aria-label="Category and equipment filters"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && !event.currentTarget.querySelector('[role="menu"]')) {
+              setFiltersOpen(false);
+              mobileFiltersButtonRef.current?.focus();
+            }
+          }}
           className="sm:hidden w-full mb-1.5 bg-surface border border-line-strong rounded-[10px] p-2.5 shadow-xs flex flex-col gap-2.5"
         >
           <div className="flex flex-col gap-1.5">
@@ -385,6 +436,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                   onClick={() => {
                     setCategory('all');
                     setEquipment('all');
+                    mobileFiltersButtonRef.current?.focus();
                   }}
                   className="font-mono text-[11px] text-ink-muted hover:text-ink underline underline-offset-2 cursor-pointer"
                 >
@@ -396,7 +448,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
               compact
               value={category}
               onChange={setCategory}
-              getCount={(c) => countExercisesForCategory(c, equipment)}
+              getCount={getCategoryCount}
             />
           </div>
 
@@ -406,7 +458,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             </span>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Equipment filter">
               {EQUIPMENT_OPTIONS.map((opt) => {
-                const count = countExercisesForEquipment(opt.id, category);
+                const count = equipmentCounts.get(opt.id) ?? 0;
                 const active = equipment === opt.id;
                 return (
                   <button
@@ -474,7 +526,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
             {totalShown} / {EXERCISES.length} live
           </span>
           <span className="px-2 py-1 border border-dashed border-line-strong rounded bg-surface/70">
-            {hasActiveFilter ? activeFilterSummary : 'Filter: All'}
+            Filter: {activeFilterSummary}
           </span>
         </div>
 
@@ -522,17 +574,11 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                       previewIsSecondaryOnly
                         ? 'border-amber-500/70 bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-500/70'
                         : previewPrimary === 0
-                          ? 'border-dashed border-line-strong bg-surface-muted text-ink-subtle'
+                          ? 'border-dashed border-line-strong bg-surface-muted text-ink-muted'
                           : 'border-line-strong bg-surface-muted text-ink'
                     }`}
                   >
-                    {previewPrimary > 0
-                      ? `${previewPrimary} live${activeFilterPhrase ? ` ${activeFilterPhrase}` : ''} guide${previewPrimary === 1 ? '' : 's'}`
-                      : !hasActiveFilter && previewSecondary > 0
-                        ? `${previewSecondary} secondary/stabilizer match${previewSecondary === 1 ? '' : 'es'}`
-                        : previewIsEmptyAll
-                          ? '0 guides yet — planned next'
-                          : `0 ${activeFilterPhrase} guides`}
+                    {previewStatusLabel}
                   </span>
                 </div>
                 <p className="text-xs text-ink-subtle sm:truncate">
@@ -546,7 +592,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                   {EXERCISES.length >= V1_TARGET_EXERCISE_COUNT
                     ? `${EXERCISES.length} guides live`
                     : `${EXERCISES.length} of ${V1_TARGET_EXERCISE_COUNT} staple guides live`}
-                  {hasActiveFilter ? ` (${totalShown} for ${activeFilterPhrase})` : ''}. Dimmed regions have 0 matches for the active filter.
+                  {hasActiveFilter ? ` — ${totalShown} matching ${activeFilterSummary}` : ''}. Dimmed regions have 0 matches for the active filter.
                 </p>
               </>
             )}
@@ -611,7 +657,11 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                   }`}
                 >
                   {m.name}{' '}
-                  <span className="font-mono text-[10px] opacity-75">
+                  <span
+                    className={`font-mono text-[10px] tabular-nums ${
+                      isSecondaryOnly ? '' : 'text-ink-muted'
+                    }`}
+                  >
                     {p > 0 ? `(${p})` : isSecondaryOnly ? `(${s} sec)` : '(0)'}
                   </span>
                 </button>
@@ -625,23 +675,16 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
       {previewMuscle && tooltipPos && (
         <div
           role="tooltip"
-          className="hidden md:block fixed z-50 pointer-events-none px-2.5 py-1.5 rounded-md bg-ink text-ink-inverse shadow-lg whitespace-nowrap max-w-[calc(100vw-2rem)]"
+          className="hidden md:block fixed z-50 pointer-events-none px-2.5 py-1.5 rounded-md bg-ink text-ink-inverse shadow-lg max-w-[min(320px,calc(100vw-2rem))] leading-snug"
           style={{
-            left: Math.min(window.innerWidth - 280, tooltipPos.x + 14),
+            left: Math.max(16, Math.min(document.documentElement.clientWidth - 336, tooltipPos.x + 14)),
             top: tooltipPos.y,
             transform: 'translateY(-50%)',
           }}
         >
-          <div className="text-[13px] font-bold leading-tight">{previewMuscle.name}</div>
-          <div className="font-mono text-[10px] text-ink-inverse/75">
-            {previewMuscle.latinName} •{' '}
-            {previewPrimary > 0
-              ? `${previewPrimary}${activeFilterPhrase ? ` ${activeFilterPhrase}` : ''} guide${previewPrimary === 1 ? '' : 's'}`
-              : !hasActiveFilter && previewSecondary > 0
-                ? `${previewSecondary} secondary`
-                : !hasActiveFilter
-                  ? '0 guides yet'
-                  : `0 ${activeFilterPhrase} guides`}
+          <div className="text-[13px] font-bold leading-snug">{previewMuscle.name}</div>
+          <div className="font-mono text-[10px] leading-snug text-ink-inverse/80">
+            {previewMuscle.latinName} • {previewStatusLabel}
           </div>
         </div>
       )}
