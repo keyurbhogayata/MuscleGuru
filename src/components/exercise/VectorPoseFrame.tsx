@@ -7,6 +7,7 @@ interface VectorPoseFrameProps {
 }
 
 export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: VectorPoseFrameProps) {
+  const svgClassName = `vector-pose-svg ${className}`.trim();
   const markerId = `arrow-${poseKey}`;
   const arrowDef = (
     <defs>
@@ -30,7 +31,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 1. PUSH-UP =================== */
     case 'pushup-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="56" y1="150" x2="220" y2="82" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 4" />
@@ -47,7 +48,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'pushup-bottom':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="56" y1="160" x2="222" y2="128" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 4" />
@@ -64,7 +65,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'pushup-press':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="60" y1="160" x2="122" y2="132" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
@@ -81,7 +82,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 2. BARBELL BENCH PRESS =================== */
     case 'bench-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="64" y="128" width="136" height="10" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
@@ -100,7 +101,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'bench-bottom':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="64" y="128" width="136" height="10" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
@@ -118,7 +119,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'bench-press':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="64" y="128" width="136" height="10" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
@@ -138,7 +139,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 3. ONE-ARM DUMBBELL ROW =================== */
     case 'row-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="78" y="122" width="134" height="12" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="92" y1="134" x2="92" y2="176" stroke="#475569" strokeWidth="3" />
@@ -158,7 +159,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'row-pull':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="78" y="122" width="134" height="12" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="92" y1="134" x2="92" y2="176" stroke="#475569" strokeWidth="3" />
@@ -177,7 +178,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'row-lower':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="78" y="122" width="134" height="12" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="92" y1="134" x2="92" y2="176" stroke="#475569" strokeWidth="3" />
@@ -198,7 +199,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 4. LAT PULLDOWN =================== */
     case 'pulldown-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="152" y1="12" x2="152" y2="38" stroke="#64748b" strokeWidth="1.5" />
           <line x1="118" y1="38" x2="186" y2="38" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
@@ -216,7 +217,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'pulldown-pull':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="152" y1="12" x2="152" y2="90" stroke="#64748b" strokeWidth="1.5" />
           <line x1="118" y1="90" x2="186" y2="90" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
@@ -234,7 +235,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'pulldown-return':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="152" y1="12" x2="152" y2="38" stroke="#64748b" strokeWidth="1.5" />
           <line x1="118" y1="38" x2="186" y2="38" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
@@ -254,7 +255,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 5. DUMBBELL OVERHEAD PRESS =================== */
     case 'ohp-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="140" y1="24" x2="140" y2="176" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -274,7 +275,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'ohp-mid':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -293,7 +294,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'ohp-lockout':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="140" y1="16" x2="140" y2="176" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -314,7 +315,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 6. DUMBBELL LATERAL RAISE =================== */
     case 'latraise-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -333,7 +334,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'latraise-top':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -352,7 +353,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'latraise-lower':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -374,7 +375,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 7. DEAD BUG =================== */
     case 'deadbug-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="158" x2="260" y2="158" stroke="#94a3b8" strokeWidth="2.5" />
           <line x1="88" y1="150" x2="176" y2="150" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" />
@@ -388,7 +389,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'deadbug-reach':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="158" x2="260" y2="158" stroke="#94a3b8" strokeWidth="2.5" />
           <line x1="88" y1="150" x2="176" y2="150" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" />
@@ -404,7 +405,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'deadbug-return':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="158" x2="260" y2="158" stroke="#94a3b8" strokeWidth="2.5" />
           <line x1="88" y1="150" x2="176" y2="150" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" />
@@ -419,7 +420,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 8. BARBELL BACK SQUAT =================== */
     case 'squat-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="140" y1="36" x2="140" y2="176" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 4" />
@@ -435,7 +436,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'squat-bottom':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="140" y1="54" x2="140" y2="176" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 4" />
@@ -451,7 +452,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'squat-drive':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="140" y1="36" x2="140" y2="176" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 4" />
@@ -469,7 +470,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 9. STANDING CALF RAISE =================== */
     case 'standcalf-stretch':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="110" y="158" width="90" height="18" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
@@ -484,7 +485,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'standcalf-top':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="110" y="158" width="90" height="18" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
@@ -499,7 +500,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'standcalf-lower':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="110" y="158" width="90" height="18" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
@@ -515,7 +516,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 10. SEATED CALF RAISE =================== */
     case 'seatcalf-stretch':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="74" y="122" width="52" height="10" rx="2" fill="#e2e8f0" stroke="#475569" strokeWidth="1.4" />
@@ -532,7 +533,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'seatcalf-top':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="74" y="122" width="52" height="10" rx="2" fill="#e2e8f0" stroke="#475569" strokeWidth="1.4" />
@@ -549,7 +550,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'seatcalf-lower':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="74" y="122" width="52" height="10" rx="2" fill="#e2e8f0" stroke="#475569" strokeWidth="1.4" />
@@ -568,7 +569,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 11. DUMBBELL BICEP CURL =================== */
     case 'bicepcurl-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -587,7 +588,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'bicepcurl-mid':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="140" y1="28" x2="140" y2="176" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -605,7 +606,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'bicepcurl-top':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="138" y1="174" x2="142" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -623,7 +624,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 12. HAMMER CURL =================== */
     case 'hammer-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="128" y1="174" x2="132" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -642,7 +643,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'hammer-mid':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="138" y1="174" x2="142" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -658,7 +659,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'hammer-top':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="138" y1="174" x2="142" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -676,7 +677,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 13. CABLE TRICEP PUSHDOWN =================== */
     case 'pushdown-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="196" y1="14" x2="196" y2="176" stroke="#64748b" strokeWidth="3" />
@@ -693,7 +694,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'pushdown-press':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="196" y1="14" x2="196" y2="176" stroke="#64748b" strokeWidth="3" />
@@ -709,7 +710,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'pushdown-return':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="196" y1="14" x2="196" y2="176" stroke="#64748b" strokeWidth="3" />
@@ -728,7 +729,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 14. OVERHEAD DUMBBELL TRICEP EXTENSION =================== */
     case 'ohtricep-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="140" y1="14" x2="140" y2="176" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -743,7 +744,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'ohtricep-stretch':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="138" y1="174" x2="140" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -758,7 +759,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'ohtricep-press':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="138" y1="174" x2="140" y2="122" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -775,7 +776,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 15. DEAD HANG =================== */
     case 'deadhang-grip':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="56" y1="28" x2="224" y2="28" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
           <rect x="108" y="156" width="64" height="20" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
@@ -791,7 +792,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'deadhang-hang':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="56" y1="28" x2="224" y2="28" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
@@ -808,7 +809,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'deadhang-release':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="56" y1="28" x2="224" y2="28" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
           <rect x="108" y="156" width="64" height="20" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
@@ -826,7 +827,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 16. DUMBBELL WRIST CURL =================== */
     case 'wristcurl-stretch':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="46" y="114" width="132" height="14" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="68" y1="128" x2="68" y2="176" stroke="#475569" strokeWidth="3" />
@@ -842,7 +843,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'wristcurl-curl':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="46" y="114" width="132" height="14" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="68" y1="128" x2="68" y2="176" stroke="#475569" strokeWidth="3" />
@@ -858,7 +859,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'wristcurl-lower':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="46" y="114" width="132" height="14" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="68" y1="128" x2="68" y2="176" stroke="#475569" strokeWidth="3" />
@@ -876,7 +877,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 17. PLANK =================== */
     case 'plank-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="56" y1="152" x2="220" y2="122" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -890,7 +891,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'plank-hold':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="56" y1="152" x2="220" y2="122" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 4" />
@@ -905,7 +906,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'plank-cue':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="60" y1="160" x2="126" y2="144" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
@@ -920,7 +921,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 18. BIRD-DOG =================== */
     case 'birddog-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="88" y1="104" x2="188" y2="104" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -934,7 +935,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'birddog-reach':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="36" y1="112" x2="242" y2="112" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -952,7 +953,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'birddog-return':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="168" x2="260" y2="168" stroke="#94a3b8" strokeWidth="2" />
           <line x1="98" y1="112" x2="178" y2="112" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" />
@@ -967,7 +968,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 19. 45° BACK EXTENSION =================== */
     case 'backext-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           {/* 45 deg Roman chair frame */}
@@ -982,7 +983,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'backext-hinge':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="76" y1="174" x2="146" y2="96" stroke="#475569" strokeWidth="4" strokeLinecap="round" />
@@ -997,7 +998,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'backext-top':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="76" y1="174" x2="146" y2="96" stroke="#475569" strokeWidth="4" strokeLinecap="round" />
@@ -1015,7 +1016,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 20. GLUTE BRIDGE =================== */
     case 'bridge-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="164" x2="260" y2="164" stroke="#94a3b8" strokeWidth="2.5" />
           <line x1="78" y1="156" x2="152" y2="156" stroke="#0f172a" strokeWidth="8" strokeLinecap="round" />
@@ -1028,7 +1029,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'bridge-lift':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="164" x2="260" y2="164" stroke="#94a3b8" strokeWidth="2.5" />
           <line x1="78" y1="156" x2="196" y2="106" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -1042,7 +1043,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'bridge-lower':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="164" x2="260" y2="164" stroke="#94a3b8" strokeWidth="2.5" />
           <circle cx="62" cy="150" r="10.5" fill="#fff" stroke="#0f172a" strokeWidth="2.8" />
@@ -1057,7 +1058,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 21. BARBELL HIP THRUST =================== */
     case 'hipthrust-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="44" y="114" width="46" height="62" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
@@ -1071,7 +1072,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'hipthrust-top':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="44" y="114" width="46" height="62" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
@@ -1087,7 +1088,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'hipthrust-lower':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <rect x="44" y="114" width="46" height="62" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
@@ -1104,7 +1105,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 22. DUMBBELL REVERSE LUNGE =================== */
     case 'revlunge-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="138" y1="174" x2="140" y2="122" stroke="#0f172a" strokeWidth="5.8" strokeLinecap="round" />
@@ -1119,7 +1120,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'revlunge-bottom':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           {/* Front lead leg (red) */}
@@ -1136,7 +1137,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'revlunge-drive':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="138" y1="174" x2="140" y2="122" stroke="#dc2626" strokeWidth="6.2" strokeLinecap="round" />
@@ -1153,7 +1154,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 23. DUMBBELL ROMANIAN DEADLIFT =================== */
     case 'rdl-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="136" y1="174" x2="140" y2="120" stroke="#dc2626" strokeWidth="6" strokeLinecap="round" />
@@ -1168,7 +1169,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'rdl-hinge':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="142" y1="174" x2="132" y2="128" stroke="#0f172a" strokeWidth="5.5" strokeLinecap="round" />
@@ -1186,7 +1187,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'rdl-stand':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
           <line x1="136" y1="174" x2="140" y2="120" stroke="#dc2626" strokeWidth="6" strokeLinecap="round" />
@@ -1203,7 +1204,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
     /* =================== 24. LYING LEG CURL =================== */
     case 'legcurl-setup':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="54" y="122" width="144" height="12" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
@@ -1218,7 +1219,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'legcurl-curl':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="54" y="122" width="144" height="12" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
@@ -1232,7 +1233,7 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
       );
     case 'legcurl-lower':
       return (
-        <svg className={className} viewBox="0 0 280 210" aria-hidden="true">
+        <svg className={svgClassName} viewBox="0 0 280 210" aria-hidden="true">
           {arrowDef}
           <rect x="54" y="122" width="144" height="12" rx="3" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
           <line x1="20" y1="176" x2="260" y2="176" stroke="#94a3b8" strokeWidth="2" />
@@ -1246,6 +1247,6 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
         </svg>
       );
     default:
-      return renderWave2VectorPose(poseKey, className, arrowDef, m);
+      return renderWave2VectorPose(poseKey, svgClassName, arrowDef, m);
   }
 }

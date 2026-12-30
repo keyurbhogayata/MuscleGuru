@@ -187,8 +187,8 @@ export function BodyMapSvg({
       {!roleMap && (
         <defs>
           <pattern id={hatchPatternId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="6" height="6" fill="#eef2f6" />
-            <line x1="0" y1="0" x2="0" y2="6" stroke="#d97706" strokeOpacity="0.45" strokeWidth="1.6" />
+            <rect width="6" height="6" fill="var(--map-hatch-bg)" />
+            <line x1="0" y1="0" x2="0" y2="6" stroke="var(--map-hatch-stripe)" strokeOpacity="0.45" strokeWidth="1.6" />
           </pattern>
         </defs>
       )}
