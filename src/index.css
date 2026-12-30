@@ -279,14 +279,11 @@
   [data-theme="dark"] .vector-pose-svg [fill="#d97706" i] { fill: #fbbf24; }
 
   [data-theme="dark"] .anatomy-plate-frame {
-    background-color: #e2e8f0;
-    padding: 8px;
-    border-radius: 6px;
+    background-color: #121212;
   }
 
   [data-theme="dark"] .anatomy-plate-frame img {
-    border-radius: 4px;
-    filter: brightness(0.92) contrast(1.03);
+    filter: invert(0.93) hue-rotate(180deg);
   }
 }
 
