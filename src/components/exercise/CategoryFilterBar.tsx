@@ -150,7 +150,13 @@ export function CategoryFilterBar({
           >
             {opt.label}
             {count !== undefined && (
-              <span className="font-mono text-[10px] opacity-75">({count})</span>
+              <span
+                className={`font-mono text-[10px] tabular-nums ${
+                  active ? 'text-ink-inverse/80' : 'text-ink-muted'
+                }`}
+              >
+                ({count})
+              </span>
             )}
           </button>
         );
@@ -180,7 +186,13 @@ export function CategoryFilterBar({
             <>
               {activeMore.label}
               {activeMoreCount !== undefined && (
-                <span className="font-mono text-[10px] opacity-75">({activeMoreCount})</span>
+                <span
+                  className={`font-mono text-[10px] tabular-nums ${
+                    activeMore ? 'text-ink-inverse/80' : 'text-ink-muted'
+                  }`}
+                >
+                  ({activeMoreCount})
+                </span>
               )}
             </>
           ) : (

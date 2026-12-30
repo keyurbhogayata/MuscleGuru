@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BodyMapSvg, formatMuscleStatus } from '../components/body-map/BodyMapSvg';
 import { CategoryFilterBar } from '../components/exercise/CategoryFilterBar';
 import { MAP_ZOOM_OPTIONS } from '../data/body-map/shared';
@@ -32,12 +32,51 @@ const EQUIPMENT_POPOVER_WIDTH = 364;
 const VIEWPORT_PADDING = 12;
 
 export function HomePage({ onOpenWelcome }: HomePageProps) {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [mapView, setMapView] = useState<BodyView>('front');
   const [mapLayer, setMapLayer] = useMapLayer();
   const [mapZoom, setMapZoom] = useMapZoom(mapLayer);
   const { spec: layerSpec, isLoading, error: layerError } = useBodyMapLayer(mapLayer);
-  const [category, setCategory] = useState<'all' | ExerciseCategory>('all');
-  const [equipment, setEquipment] = useState<'all' | Equipment>('all');
+
+  const rawCat = searchParams.get('cat');
+  const category: 'all' | ExerciseCategory = ALL_CATEGORY_OPTIONS.some((o) => o.id === rawCat)
+    ? (rawCat as 'all' | ExerciseCategory)
+    : 'all';
+
+  const rawEq = searchParams.get('eq');
+  const equipment: 'all' | Equipment = EQUIPMENT_OPTIONS.some((o) => o.id === rawEq)
+    ? (rawEq as 'all' | Equipment)
+    : 'all';
+
+  const updateFilterParam = (key: 'cat' | 'eq', next: string) => {
+    setSearchParams(
+      (prev) => {
+        const nextParams = new URLSearchParams(prev);
+        if (next === 'all') {
+          nextParams.delete(key);
+        } else {
+          nextParams.set(key, next);
+        }
+        return nextParams;
+      },
+      { replace: true },
+    );
+  };
+
+  const setCategory = (next: 'all' | ExerciseCategory) => updateFilterParam('cat', next);
+  const setEquipment = (next: 'all' | Equipment) => updateFilterParam('eq', next);
+
+  const resetFilters = () => {
+    setSearchParams(
+      (prev) => {
+        const nextParams = new URLSearchParams(prev);
+        nextParams.delete('cat');
+        nextParams.delete('eq');
+        return nextParams;
+      },
+      { replace: true },
+    );
+  };
   const [equipmentOpen, setEquipmentOpen] = useState(false);
   const [equipmentPopoverLeft, setEquipmentPopoverLeft] = useState(0);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -399,8 +438,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
           <button
             type="button"
             onClick={() => {
-              setCategory('all');
-              setEquipment('all');
+              resetFilters();
               setEquipmentOpen(false);
               equipmentButtonRef.current?.focus();
             }}
@@ -434,8 +472,7 @@ export function HomePage({ onOpenWelcome }: HomePageProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    setCategory('all');
-                    setEquipment('all');
+                    resetFilters();
                     mobileFiltersButtonRef.current?.focus();
                   }}
                   className="font-mono text-[11px] text-ink-muted hover:text-ink underline underline-offset-2 cursor-pointer"
