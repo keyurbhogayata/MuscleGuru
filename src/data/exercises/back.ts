@@ -743,7 +743,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the prone Y-raise highlighting primary lower trapezius in red, secondary mid traps and rear deltoid in orange, and stabilizing infraspinatus and erectors in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Elevated rear top-down view • 2s lift hold',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -980,7 +979,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of standing cable external rotation from rear view highlighting primary infraspinatus rotator cuff in red, secondary posterior deltoid in orange, and stabilizing mid and lower traps in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Rear-3/4 standing view • external rotation peak',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -1099,7 +1097,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the cat-cow spinal mobility exercise highlighting spinal erectors in red, abdominals and mid-traps in orange, and glutes in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Side view on mat • Cat spinal flexion arc',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -1222,7 +1219,6 @@ export const BACK_EXERCISES: Exercise[] = [
       alt: "Medical-textbook style anatomical illustration of extended child's pose highlighting primary lats in red, lower back and rear shoulders in orange, and glutes in blue.",
       aspectRatio: '16/10',
       cameraAngle: 'Rear-3/4 side view on mat • resting hold',
-      status: 'pending',
     },
     formGuide: {
       summary:

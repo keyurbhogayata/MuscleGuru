@@ -515,7 +515,6 @@ export const CHEST_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of a doorway chest stretch highlighting the pectoralis major in red, anterior deltoid in orange, and biceps in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 standing doorway view • 30-second static hold',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -634,7 +633,6 @@ export const CHEST_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the Smith machine incline press highlighting primary upper chest fibers in red, secondary mid chest, front deltoids, and triceps in orange, and fixed vertical bar path alignment cues.',
       aspectRatio: '16/10',
       cameraAngle: 'Side-3/4 incline bench view • fixed vertical bar path',
-      status: 'pending',
     },
     formGuide: {
       summary:

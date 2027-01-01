@@ -1217,7 +1217,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the side-lying hip abduction highlighting primary gluteus medius in red, secondary outer-hip abductors in orange, and stabilizing obliques in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Low side-3/4 floor view • ~40° leg lift',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -1337,7 +1336,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the side-lying adductor lift highlighting primary inner-thigh adductors in red, secondary hip flexors in orange, and stabilizing obliques in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Low front side-lying view • lifted bottom leg',
-      status: 'pending',
     },
     formGuide: {
       summary:
@@ -1452,7 +1450,6 @@ export const LEGS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the wall tibialis raise highlighting the primary tibialis anterior shin muscles in red and posture stabilizers in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 wall view • peak toe lift',
-      status: 'pending',
     },
     formGuide: {
       summary:

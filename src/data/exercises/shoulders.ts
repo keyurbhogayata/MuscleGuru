@@ -279,7 +279,6 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of the bent-over dumbbell rear delt fly highlighting primary posterior deltoids in red, secondary mid traps, rhomboids, and infraspinatus in orange, and stabilizing lower back in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Rear-3/4 bent-over view • peak horizontal abduction',
-      status: 'pending',
     },
     formGuide: {
       summary:

@@ -514,7 +514,6 @@ export const CORE_EXERCISES: Exercise[] = [
       alt: 'Medical-textbook style anatomical illustration of mountain climbers in a high plank highlighting primary abs in red, obliques and hip flexors in orange, and shoulders and quads in blue.',
       aspectRatio: '16/10',
       cameraAngle: 'Front-3/4 low side view • mid-knee drive',
-      status: 'pending',
     },
     formGuide: {
       summary:
