@@ -80,6 +80,10 @@ const poseFrameSrc = [
     path.join(root, 'src', 'components', 'exercise', 'Wave2VectorPoseFrames.tsx'),
     'utf8',
   ),
+  fs.readFileSync(
+    path.join(root, 'src', 'components', 'exercise', 'Wave3VectorPoseFrames.tsx'),
+    'utf8',
+  ),
 ].join('\n');
 
 let readyPlates = 0;

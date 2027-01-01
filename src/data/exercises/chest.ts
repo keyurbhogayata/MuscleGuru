@@ -467,4 +467,247 @@ export const CHEST_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-29',
   },
+  {
+    slug: 'doorway-chest-stretch',
+    name: 'Doorway Chest Stretch',
+    altNames: ['Doorframe Pec Stretch', '90/90 Doorway Stretch', 'Pectoral Doorway Stretch'],
+    category: 'stretch',
+    timingMode: 'hold',
+    holdProfile: { holdSeconds: 30, sidesLabel: 'per side', restSeconds: 15, roundsLabel: '2–3 rounds' },
+    primaryMuscle: 'chest',
+    bodyViews: ['front'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'isometric',
+    grip: 'No equipment — forearm and palm resting flat against doorframe',
+    starterPrescription: '2–3 × 30 sec hold / side',
+    tempo: { eccentric: 2, bottomPause: 30, concentric: 2, topPause: 0 },
+    breathing: 'Slow, relaxed nasal breaths — ease slightly deeper only on a calm exhale.',
+    activations: [
+      { muscleId: 'mid-lower-chest', label: 'Mid & Lower Chest', role: 'primary', percentEstimate: 44 },
+      { muscleId: 'upper-chest', label: 'Upper Chest', role: 'primary', percentEstimate: 26 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'biceps', label: 'Biceps (Long Head Tension)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'doorchest-1',
+        phaseLabel: '1. 90° Doorframe Setup',
+        cueCaption: 'Bend working elbow to 90° at shoulder height with forearm flat on jamb and tall spine.',
+        svgComponentKey: 'doorchest-setup',
+      },
+      {
+        id: 'doorchest-2',
+        phaseLabel: '2. Step & Lean Forward',
+        cueCaption: 'Step forward into a gentle split stance and lean smoothly until the chest opens; hold 30s.',
+        svgComponentKey: 'doorchest-lean',
+      },
+      {
+        id: 'doorchest-3',
+        phaseLabel: '3. Rib & Shoulder Check',
+        cueCaption: 'Keep ribs stacked down, shoulder blade relaxed away from ear, and exhale slowly without pinching.',
+        svgComponentKey: 'doorchest-cue',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/doorway-chest-stretch.webp',
+      alt: 'Medical-textbook style anatomical illustration of a doorway chest stretch highlighting the pectoralis major in red, anterior deltoid in orange, and biceps in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front-3/4 standing doorway view • 30-second static hold',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A simple static chest-opening stretch that lengthens tight pectoral and front-shoulder tissues to counter rounded desk posture and improve comfortable overhead range.',
+      steps: [
+        {
+          title: 'Brace your arm in a 90° goalpost',
+          instruction:
+            'Stand beside an open doorframe and raise one arm so your elbow aligns roughly at shoulder height with a 90° bend. Plant your palm and forearm comfortably flat against the vertical frame.',
+        },
+        {
+          title: 'Set a tall split stance',
+          instruction:
+            'Step your same-side foot (or opposite foot) smoothly forward into a balanced split stance. Keep your head tall, shoulders relaxed down away from your ears, and lower ribs lightly knitted toward your pelvis.',
+        },
+        {
+          title: 'Lean forward until mild chest tension',
+          instruction:
+            'Shift your body weight slowly forward through the doorway as a single unit until you feel a broad, pleasant stretch across the front of your chest — never a sharp pinch in the front shoulder capsule.',
+        },
+        {
+          title: 'Hold, breathe & switch sides',
+          instruction:
+            'Hold calmly for 30 seconds while taking slow, steady exhales, then step back smoothly to release tension before matching the same hold on the opposite side.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Ear, shoulder, and pelvis move forward together as one tall column.' },
+        { category: 'Stance', cue: 'Use a staggered split stance so you can dial stretch intensity gradually with your legs.' },
+        { category: 'Bracing', cue: 'Keep lower ribs down — avoid arching the lower back to fake extra forward lean.' },
+        { category: 'Breathing', cue: 'Continuous slow nasal or pursed-lip exhales calm protective muscle tension.' },
+        { category: 'ROM', cue: 'Aim for a mild 5/10 muscular stretch across the pec belly, zero front-joint pinching.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Flaring the ribs and arching the lower back',
+          whyItMatters: 'Moves motion into the lumbar spine instead of actually lengthening the chest.',
+          fix: 'Lightly brace your abs and shift hips forward softly while keeping ribs tucked.',
+        },
+        {
+          mistake: 'Shrugging the shoulder up toward the ear',
+          whyItMatters: 'Compresses upper-shoulder space and increases neck tension.',
+          fix: 'Lower the elbow 1–2 inches below shoulder height and draw the shoulder blade softly down.',
+        },
+        {
+          mistake: 'Leaning too aggressively into sharp joint pain',
+          whyItMatters: 'Can irritate anterior shoulder capsule structures instead of stretching muscle.',
+          fix: 'Back off slightly until the sensation stays broad across the chest muscle belly.',
+        },
+      ],
+      safetyNotes: [
+        'Skip aggressive end-range holds if you have a history of anterior shoulder instability or recent dislocation.',
+        'Adjust elbow height slightly higher or lower to emphasize different pectoral fiber angles comfortably.',
+      ],
+      easierVariant: 'Lower-elbow Doorway Stretch (hand lower than shoulder) or Gentle Corner Chest Stretch',
+      harderVariant: 'Bilateral Two-Arm Doorway Chest Stretch held for 45 seconds (ribs stacked)',
+    },
+    relatedSlugs: ['band-shoulder-pass-through', 'band-pull-apart', 'scapular-push-up'],
+    sources: [
+      {
+        title: 'ACE Fitness — 5 Chest Stretch Variations to Improve Flexibility',
+        url: 'https://www.acefitness.org/resources/everyone/blog/5657/5-chest-stretch-variations/',
+      },
+      {
+        title: 'Higuchi et al. (PubMed, PMID 34766072) — Acute Effects of Doorway Stretch on Glenohumeral Rotational ROM and Scapular Position (2021)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/34766072/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'smith-machine-incline-press',
+    name: 'Smith Machine Incline Press',
+    altNames: ['Smith Incline Bench Press', 'Guided Incline Chest Press', 'Smith Machine Incline Bench Press'],
+    category: 'strength',
+    timingMode: 'reps',
+    primaryMuscle: 'upper-chest',
+    bodyViews: ['front'],
+    equipment: 'smith-machine',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'push',
+    grip: 'Overhand, thumbs wrapped fully, wrists straight (~1.25–1.5× shoulder width)',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Inhale lowering along the fixed vertical track to your upper chest; exhale pressing up cleanly.',
+    activations: [
+      { muscleId: 'upper-chest', label: 'Upper Chest (Clavicular)', role: 'primary', percentEstimate: 54 },
+      { muscleId: 'mid-lower-chest', label: 'Mid/Lower Chest', role: 'secondary', percentEstimate: 12 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'triceps-lateral-head', label: 'Triceps (Lateral Head)', role: 'secondary', percentEstimate: 8 },
+      { muscleId: 'triceps-medial-head', label: 'Triceps (Medial Head)', role: 'secondary', percentEstimate: 6 },
+    ],
+    vectorFrames: [
+      {
+        id: 'smithincl-1',
+        phaseLabel: '1. Bench & Bar Setup',
+        cueCaption: '30°–45° bench aligned so upper chest sits directly under the vertical bar path; safety stops set.',
+        svgComponentKey: 'smithincl-setup',
+      },
+      {
+        id: 'smithincl-2',
+        phaseLabel: '2. Lower to Upper Chest',
+        cueCaption: 'Lower steadily along the fixed rail with ~45° elbow tuck to upper chest hover; pause 1s with stops set.',
+        svgComponentKey: 'smithincl-bottom',
+      },
+      {
+        id: 'smithincl-3',
+        phaseLabel: '3. Press & Re-Rack',
+        cueCaption: 'Exhale pressing straight up the track to extended arms; rotate wrists firmly until both hooks lock securely.',
+        svgComponentKey: 'smithincl-press',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/smith-machine-incline-press.webp',
+      alt: 'Medical-textbook style anatomical illustration of the Smith machine incline press highlighting primary upper chest fibers in red, secondary mid chest, front deltoids, and triceps in orange, and fixed vertical bar path alignment cues.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 incline bench view • fixed vertical bar path',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A guided-track incline barbell press angled at 30–45° that emphasizes the upper (clavicular) chest while built-in rails and safety stops support controlled, solo pressing.',
+      steps: [
+        {
+          title: 'Set the incline bench & safety stops',
+          instruction:
+            'Center an adjustable bench inside the Smith machine at a 30–45° incline (lower end favors upper chest over front shoulders). Slide the bench forward or back using an empty-bar test rep so the fixed bar descends straight down to your upper chest just below the clavicles, and lock the safety stops just beneath that lowest point.',
+        },
+        {
+          title: 'Anchor your back & set a wrapped grip',
+          instruction:
+            'Sit solidly back with feet planted flat on the floor, glutes glued to the seat, and shoulder blades pinched gently down and back against the backrest. Grip the bar overhand slightly wider than shoulder-width with thumbs wrapped completely around and wrists stacked straight.',
+        },
+        {
+          title: 'Twist to unlock & lower along ~45° tuck',
+          instruction:
+            'Press slightly upward, rotate your wrists smoothly to clear the rail hooks, and inhale as you lower the bar over 3 seconds toward your upper chest while keeping elbows angled roughly 45° from your torso — never flared out straight sideways.',
+        },
+        {
+          title: 'Press smoothly & twist wrists to re-rack',
+          instruction:
+            'Pause quietly for 1 second hovering lightly at upper chest level without bouncing. Exhale and drive straight up the vertical track to strong arm extension. After the final rep, rotate wrists firmly until both hooks seat solidly onto the rack pegs before releasing your grip.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Bench angle stays 30–45° with the vertical bar tracking directly to upper chest below the collarbones.' },
+        { category: 'Grip', cue: 'Thumbs wrapped fully around the bar with wrists stacked straight beneath knuckles during the press.' },
+        { category: 'Stance', cue: 'Feet planted flat and motionless on the floor; glutes stay down on the pad.' },
+        { category: 'Bracing', cue: 'Shoulder blades stay retracted and depressed into the incline bench throughout every rep.' },
+        { category: 'Breathing', cue: 'Inhale continuously on the 3s descent; exhale smoothly driving past the sticking point.' },
+        { category: 'ROM', cue: 'Controlled lower to upper-chest hover (never slamming stops) and full smooth extension at top.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Setting the bench too high (60°+) or misaligned under the rail',
+          whyItMatters: 'Shifts load off the upper chest onto the front deltoids or forces the bar awkward toward the throat or lower belly.',
+          fix: 'Use a 30–45° backrest and run one empty-bar rehearsal rep to center the upper chest right below the rail.',
+        },
+        {
+          mistake: 'Flaring elbows straight out to 90°',
+          whyItMatters: 'Increases stress on the front shoulder capsule along the rigid fixed path.',
+          fix: 'Keep elbows tucked roughly 45° relative to your ribs so forearms remain cleanly stacked.',
+        },
+        {
+          mistake: 'Skipping safety stops or failing to double-check locked hooks',
+          whyItMatters: 'Creates avoidable trapping risk if fatigue hits unexpectedly mid-set.',
+          fix: 'Always position both safety stops just beneath your chest-level touch point and visually confirm hooks are latched before letting go.',
+        },
+      ],
+      safetyNotes: [
+        'Smith machine bars vary widely in starting weight (many are counterbalanced to feel like 10–25 lb instead of a 45 lb / 20 kg Olympic barbell) — check the machine label before logging load.',
+        'If the machine uses an angled rail rather than a vertical track, orient the bench so the bar travels upward and slightly back over your shoulders.',
+      ],
+      easierVariant: 'Light Empty-Bar or Counterbalanced Smith Incline Press focusing on slow 3s descents',
+      harderVariant: '2-Second Paused Upper-Chest Hover or Higher-Tension Slow Eccentric (4s lower)',
+    },
+    relatedSlugs: ['incline-dumbbell-press', 'barbell-bench-press', 'smith-machine-squat'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Smith Machine Incline Bench Press Instructions',
+        url: 'https://weighttraining.guide/exercises/smith-machine-incline-bench-press/',
+      },
+      {
+        title: 'Lauver et al. (PubMed, PMID 25799093) — Influence of Bench Angle on Upper Extremity Muscular Activation During Bench Press Exercise (2016)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/25799093/',
+      },
+      {
+        title: 'Marcos-Frutos et al. (PubMed, PMID 39740659) — Comparative Effects of the Free Weights and Smith Machine Squat and Bench Press (2025)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/39740659/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
 ];

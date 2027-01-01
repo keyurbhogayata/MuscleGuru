@@ -224,6 +224,50 @@ export type Wave2VectorPoseKey =
   | 'tibraise-top'
   | 'tibraise-lower';
 
+export type Wave3VectorPoseKey =
+  | 'catcow-neutral'
+  | 'catcow-cat'
+  | 'catcow-cow'
+  | 'wgs-lunge'
+  | 'wgs-elbow'
+  | 'wgs-rotate'
+  | 'bandpull-setup'
+  | 'bandpull-pull'
+  | 'bandpull-return'
+  | 'bandpass-front'
+  | 'bandpass-overhead'
+  | 'bandpass-back'
+  | 'doorchest-setup'
+  | 'doorchest-lean'
+  | 'doorchest-cue'
+  | 'seatham-setup'
+  | 'seatham-hinge'
+  | 'seatham-cue'
+  | 'jjack-start'
+  | 'jjack-open'
+  | 'jjack-land'
+  | 'mclimber-plank'
+  | 'mclimber-drive'
+  | 'mclimber-switch'
+  | 'downdog-table'
+  | 'downdog-press'
+  | 'downdog-align'
+  | 'childpose-kneel'
+  | 'childpose-reach'
+  | 'childpose-breathe'
+  | 'kbgoblet-setup'
+  | 'kbgoblet-bottom'
+  | 'kbgoblet-drive'
+  | 'kbswing-hike'
+  | 'kbswing-snap'
+  | 'kbswing-float'
+  | 'smithsq-setup'
+  | 'smithsq-bottom'
+  | 'smithsq-drive'
+  | 'smithincl-setup'
+  | 'smithincl-bottom'
+  | 'smithincl-press';
+
 export type VectorPoseKey =
   | 'pushup-setup'
   | 'pushup-bottom'
@@ -297,7 +341,8 @@ export type VectorPoseKey =
   | 'legcurl-setup'
   | 'legcurl-curl'
   | 'legcurl-lower'
-  | Wave2VectorPoseKey;
+  | Wave2VectorPoseKey
+  | Wave3VectorPoseKey;
 
 export interface VectorFrameSpec {
   id: string;

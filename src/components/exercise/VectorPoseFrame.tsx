@@ -1,5 +1,6 @@
 import type { VectorPoseKey } from '../../types/exercise';
 import { renderWave2VectorPose } from './Wave2VectorPoseFrames';
+import { isWave3VectorPoseKey, renderWave3VectorPose } from './Wave3VectorPoseFrames';
 
 interface VectorPoseFrameProps {
   poseKey: VectorPoseKey;
@@ -1247,6 +1248,9 @@ export function VectorPoseFrame({ poseKey, className = 'w-full h-auto block' }: 
         </svg>
       );
     default:
+      if (isWave3VectorPoseKey(poseKey)) {
+        return renderWave3VectorPose(poseKey, svgClassName, arrowDef, m);
+      }
       return renderWave2VectorPose(poseKey, svgClassName, arrowDef, m);
   }
 }

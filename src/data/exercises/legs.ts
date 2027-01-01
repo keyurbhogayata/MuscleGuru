@@ -1527,4 +1527,857 @@ export const LEGS_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-29',
   },
+  {
+    slug: 'worlds-greatest-stretch',
+    name: "World's Greatest Stretch",
+    altNames: ['Lunge with Thoracic Rotation', 'Deep Runner Lunge T-Spine Twist', 'Spiderman Lunge Reach'],
+    category: 'warm-up',
+    secondaryCategories: ['stretch'],
+    timingMode: 'hold',
+    holdProfile: { holdSeconds: 30, sidesLabel: 'per side', restSeconds: 10, roundsLabel: '2 rounds' },
+    primaryMuscle: 'hip-flexors',
+    bodyViews: ['front', 'back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'isometric',
+    grip: 'No equipment — planted palms inside front foot',
+    starterPrescription: '2 × 30 sec flow hold / side',
+    tempo: { eccentric: 3, bottomPause: 3, concentric: 3, topPause: 2 },
+    breathing: 'Inhale sinking elbow low; exhale rotating chest open toward the raised hand.',
+    activations: [
+      { muscleId: 'hip-flexors', label: 'Hip Flexors (Back Leg Open)', role: 'primary', percentEstimate: 32 },
+      { muscleId: 'adductors', label: 'Adductors (Groin / Inner Thigh)', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'hamstrings', label: 'Hamstrings (Front Leg Load)', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus (Front Hip & Brace)', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'obliques', label: 'Obliques (Thoracic Rotation)', role: 'stabilizer', percentEstimate: 14 },
+    ],
+    vectorFrames: [
+      {
+        id: 'wgs-1',
+        phaseLabel: '1. Deep Runner Lunge',
+        cueCaption: 'Long back leg, sink hips low, and plant both hands calmly on mat inside the front foot.',
+        svgComponentKey: 'wgs-lunge',
+      },
+      {
+        id: 'wgs-2',
+        phaseLabel: '2. Inside Elbow Drop',
+        cueCaption: 'Inhale and lower the near elbow softly toward the inside ankle while keeping back knee lifted.',
+        svgComponentKey: 'wgs-elbow',
+      },
+      {
+        id: 'wgs-3',
+        phaseLabel: '3. Thoracic Open Reach',
+        cueCaption: 'Exhale and sweep the near hand skyward, rotating upper back only as eyes follow the hand.',
+        svgComponentKey: 'wgs-rotate',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/worlds-greatest-stretch.webp',
+      alt: "Medical-textbook style anatomical illustration of the world's greatest stretch highlighting primary hip flexors in red, adductors, hamstrings, and glutes in orange, and obliques in blue.",
+      aspectRatio: '16/10',
+      cameraAngle: 'Side view • thoracic rotation open reach',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'An all-in-one dynamic warm-up combining a deep runner lunge, hip-opener elbow dip, and thoracic-spine rotation to unlock hips, groin, hamstrings, and upper back before training.',
+      steps: [
+        {
+          title: 'Step into a deep runner lunge',
+          instruction:
+            'From a high plank (or stand tall and hinge down to plant hands), step one foot far forward beside the outside of your matching hand. Plant both palms inside the front foot, extend the back leg long onto the ball of the foot, and sink your hips gently down.',
+        },
+        {
+          title: 'Dip the inside elbow low',
+          instruction:
+            'Inhale smoothly and guide the elbow closest to your front foot down toward the inside of your ankle. Pause briefly as the front hip and inner thigh open — stay gentle and never force the elbow to touch the mat.',
+        },
+        {
+          title: 'Rotate open through the upper back',
+          instruction:
+            'Press your opposite support hand firmly into the floor. Exhale and sweep your inside arm straight up toward the ceiling, turning your chest open through the thoracic spine while following your raised hand calmly with your eyes.',
+        },
+        {
+          title: 'Flow calmly & switch sides',
+          instruction:
+            'Hold the open reach for 2–3 unhurried seconds, return the hand down, and cycle slowly through the lunge-elbow-reach sequence for 30 seconds before matching sides.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Stance', cue: 'Front heel stays glued flat to the mat with knee stacked comfortably over midfoot.' },
+        { category: 'Alignment', cue: 'Back leg remains long and straight with glute lightly squeezed for front-hip stretch.' },
+        { category: 'Bracing', cue: 'Anchor the grounded palm firmly so rotation comes cleanly from the upper back, not hips.' },
+        { category: 'Breathing', cue: 'Inhale dipping the elbow down; long exhale sweeping the chest open skyward.' },
+        { category: 'ROM', cue: 'Stop each elbow drop and rotation right where smooth muscular tension appears.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Letting the back knee droop passively limp',
+          whyItMatters: 'Reduces hip-flexor tension and collapses active pelvic stability.',
+          fix: 'Lightly tighten the back glute and quad to keep the rear leg active (or drop gently to a cushion intentionally).',
+        },
+        {
+          mistake: 'Twisting hips wildly instead of rotating upper back',
+          whyItMatters: 'Cheats thoracic mobility and lets the front knee flare off track.',
+          fix: 'Keep the front knee steady near your forearm as only the chest turns open.',
+        },
+        {
+          mistake: 'Front heel popping off the floor',
+          whyItMatters: 'Tight stance shifts awkward pressure into the front knee.',
+          fix: 'Take a slightly longer front step so the entire foot stays grounded.',
+        },
+      ],
+      safetyNotes: [
+        'Rest the back knee softly on a folded mat or cushion if keeping it lifted fatigues balance too fast.',
+        'Place your grounded hand on a yoga block or sturdy low bench if reaching the floor rounds your back.',
+      ],
+      easierVariant: 'Back-Knee-Down Runner Lunge with Hands on Yoga Blocks',
+      harderVariant: 'Add a controlled Hamstring Rock-Back (straighten front leg briefly) between rotations',
+    },
+    relatedSlugs: ['cat-cow', 'seated-hamstring-stretch', 'downward-facing-dog'],
+    sources: [
+      {
+        title: "NASM — Recharging Your Body and Mind: Recovery Tips (World's Greatest Stretch)",
+        url: 'https://www.nasm.org/resource-center/blog/recovery/recharging-your-body-and-mind',
+      },
+      {
+        title: "Sweat — World's Greatest Stretch: How Many Muscles Does It Really Work?",
+        url: 'https://sweat.com/blogs/fitness/worlds-greatest-stretch',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'seated-hamstring-stretch',
+    name: 'Seated Hamstring Stretch',
+    altNames: ['Floor Seated Hamstring Stretch', 'Seated Forward Hip Hinge'],
+    category: 'stretch',
+    secondaryCategories: ['recovery'],
+    timingMode: 'hold',
+    holdProfile: { holdSeconds: 30, sidesLabel: 'per side', restSeconds: 15, roundsLabel: '2–3 rounds' },
+    primaryMuscle: 'hamstrings',
+    bodyViews: ['back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'isometric',
+    grip: 'No equipment — hands resting lightly on shins, thighs, or floor beside legs',
+    starterPrescription: '2–3 × 30 sec hold / side',
+    tempo: { eccentric: 3, bottomPause: 30, concentric: 3, topPause: 0 },
+    breathing: 'Slow continuous exhales — never bounce or force your chin to your knees.',
+    activations: [
+      { muscleId: 'biceps-femoris', label: 'Outer Hamstring (Biceps Femoris)', role: 'primary', percentEstimate: 36 },
+      { muscleId: 'semitendinosus-semimembranosus', label: 'Inner Hamstrings (Semi-T / Semi-M)', role: 'primary', percentEstimate: 38 },
+      { muscleId: 'gastrocnemius', label: 'Upper Calves (Toes-Up Tension)', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'lower-back', label: 'Lower Back (Neutral Spine)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'seatham-1',
+        phaseLabel: '1. Tall Seated Start',
+        cueCaption: 'Sit tall on mat with neutral spine, soft micro-bent knees, and toes angled gently upward.',
+        svgComponentKey: 'seatham-setup',
+      },
+      {
+        id: 'seatham-2',
+        phaseLabel: '2. Flat-Back Hip Hinge',
+        cueCaption: 'Hinge cleanly from the hips with a flat back until mild back-of-thigh tension appears.',
+        svgComponentKey: 'seatham-hinge',
+      },
+      {
+        id: 'seatham-3',
+        phaseLabel: '3. Hold & Flex Ankle',
+        cueCaption: 'Avoid rounding lower back, keep toes pulled gently toward your shin, and breathe slowly for 30 seconds.',
+        svgComponentKey: 'seatham-cue',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/seated-hamstring-stretch.webp',
+      alt: 'Medical-textbook style anatomical illustration of a seated hamstring stretch highlighting primary hamstrings in red, upper calves in orange, and stabilizing lower back in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side view on mat • flat-back hip hinge hold',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A calm, accessible static stretch targeting the hamstrings and upper calves by hinging cleanly from the hips while protecting the lower back.',
+      steps: [
+        {
+          title: 'Sit tall on your sit bones',
+          instruction:
+            'Sit upright on a mat with your working leg extended straight and the opposite knee softly bent with foot tucked lightly against your inner thigh. Angle your toes lightly up toward the ceiling. Sit on a folded blanket if tilting your pelvis tall feels tough.',
+        },
+        {
+          title: 'Set a long, neutral spine',
+          instruction:
+            'Imagine a string lifting the crown of your head skyward while keeping shoulders relaxed away from your ears. Rest hands lightly on your thighs or floor beside your hips.',
+        },
+        {
+          title: 'Hinge forward from the hips',
+          instruction:
+            'Exhale and tip your pelvis forward with a flat back — leading softly with your belly button and chest rather than reaching your nose down. Stop right where a comfortable stretch builds along the back of the thigh.',
+        },
+        {
+          title: 'Hold still & breathe steadily',
+          instruction:
+            'Hold peacefully for 30 seconds without bouncing or straining. Return upright smoothly, rest briefly, and repeat on the opposite leg.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Chest stays proud and lower back stays long/flat rather than slumping into a C-curve.' },
+        { category: 'Stance', cue: 'Allow a subtle knee micro-bend if locking straight creates sharp behind-the-knee pull.' },
+        { category: 'Breathing', cue: 'Slow, smooth nasal breaths tell the nervous system to let the hamstrings soften.' },
+        { category: 'ROM', cue: 'Stretch to gentle 5/10 muscular tension — never pain, tingling, or pulsing bounces.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Rounding the spine to grab the toes',
+          whyItMatters: 'Loads lumbar discs passively while actually reducing hamstring hip-hinge stretch.',
+          fix: 'Stop earlier with a proud chest and hands resting comfortably on shins or thighs.',
+        },
+        {
+          mistake: 'Bouncing rhythmically into deeper range',
+          whyItMatters: 'Triggers a protective stretch reflex that tightens the muscle instead of relaxing it.',
+          fix: 'Hold one calm, still position for the full 30 seconds.',
+        },
+        {
+          mistake: 'Pushing behind a locked, hyperextended knee',
+          whyItMatters: 'Places uncomfortable nerve and capsule tension directly behind the knee joint.',
+          fix: 'Keep a tiny soft knee bend and focus tension squarely in the middle back-thigh belly.',
+        },
+      ],
+      safetyNotes: [
+        'Stop immediately if numbness, pins-and-needles, or sharp shooting pain travels down the leg.',
+        'For lower-back comfort, practice one leg at a time with the opposite foot tucked lightly inside the thigh or perform seated on a sturdy chair.',
+      ],
+      easierVariant: 'Chair-Seated One-Leg Hamstring Stretch (heel resting on floor in front, flat back hinge)',
+      harderVariant: 'Strap-Assisted Flat-Back Hinge held for 45 seconds per side',
+    },
+    relatedSlugs: ['dumbbell-romanian-deadlift', 'downward-facing-dog', 'worlds-greatest-stretch'],
+    sources: [
+      {
+        title: 'ColumbiaDoctors Health Library — Hamstring Stretch (Seated)',
+        url: 'https://www.columbiadoctors.org/health-library/multimedia/hamstring-stretch-seated/',
+      },
+      {
+        title: 'Hartford HealthCare — Hamstring Stretch (Seated)',
+        url: 'https://hartfordhealthcare.org/health-wellness/health-resources/health-library/detail?id=acl0420&lang=en-us',
+      },
+      {
+        title: 'Cleveland Clinic — Dynamic Stretching vs. Static Stretching',
+        url: 'https://health.clevelandclinic.org/dynamic-stretching-vs-static-stretching',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'jumping-jacks',
+    name: 'Jumping Jacks',
+    altNames: ['Side-Straddle Hops', 'Jumping Jack Cardio'],
+    category: 'cardio',
+    secondaryCategories: ['warm-up'],
+    timingMode: 'interval',
+    intervalProfile: { workSeconds: 40, restSeconds: 20, roundsLabel: '3–4 rounds' },
+    primaryMuscle: 'calves',
+    bodyViews: ['front', 'back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'squat',
+    grip: 'No equipment — arms sweeping freely through full arc',
+    starterPrescription: '3–4 × 40 sec work / 20 sec rest',
+    tempo: { eccentric: 1, bottomPause: 0, concentric: 1, topPause: 0 },
+    breathing: 'Continuous rhythmic breaths — inhale jumping open, exhale returning cleanly together.',
+    activations: [
+      { muscleId: 'gastrocnemius', label: 'Upper Calves (Spring-Off)', role: 'primary', percentEstimate: 30 },
+      { muscleId: 'soleus', label: 'Lower Calves (Landing Absorption)', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'lateral-deltoid', label: 'Side Deltoid (Arm Sweep)', role: 'secondary', percentEstimate: 22 },
+      { muscleId: 'gluteus-medius', label: 'Gluteus Medius (Outward Hop)', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'rectus-abdominis', label: 'Rectus Abdominis (Tall Brace)', role: 'stabilizer', percentEstimate: 14 },
+    ],
+    vectorFrames: [
+      {
+        id: 'jjack-1',
+        phaseLabel: '1. Tall Start',
+        cueCaption: 'Feet together, arms resting at sides, knees softly unlocked, ready to spring out.',
+        svgComponentKey: 'jjack-start',
+      },
+      {
+        id: 'jjack-2',
+        phaseLabel: '2. Wide Star Open',
+        cueCaption: 'Hop feet wider than shoulders while sweeping arms overhead with soft elbows.',
+        svgComponentKey: 'jjack-open',
+      },
+      {
+        id: 'jjack-3',
+        phaseLabel: '3. Quiet Soft Landing',
+        cueCaption: 'Land softly through midfoot with knees tracking smoothly and return to steady rhythm.',
+        svgComponentKey: 'jjack-land',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/jumping-jacks.webp',
+      alt: 'Medical-textbook style anatomical illustration of jumping jacks highlighting primary calves in red, side deltoids and gluteus medius in orange, and abs in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Front view • mid-open star phase',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A classic zero-equipment rhythmic cardio and warm-up drill that raises heart rate, warms the calves and shoulders, and trains coordinated side-to-side landing mechanics.',
+      steps: [
+        {
+          title: 'Start tall with soft knees',
+          instruction:
+            'Stand upright with feet close together, arms resting relaxed beside your thighs, ribs stacked softly over hips, and a tiny athletic bend in your knees.',
+        },
+        {
+          title: 'Spring out into a wide star',
+          instruction:
+            'Press lightly off the balls of your feet to jump slightly wider than shoulder-width while simultaneously sweeping both arms smoothly out to the sides and up overhead with soft elbows.',
+        },
+        {
+          title: 'Absorb quietly on landing',
+          instruction:
+            'Catch every landing softly through the midfoot-to-ball with knees tracking smoothly over your toes — avoid stiff-legged heel stomping.',
+        },
+        {
+          title: 'Snap smoothly back & keep rhythm',
+          instruction:
+            'Reverse immediately back to feet together and arms down at your sides, flowing steadily through the full 40-second interval while breathing rhythmically.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Chest stays upright and knees track cleanly in line with toes on every landing.' },
+        { category: 'Stance', cue: 'Land comfortably outside shoulder width — avoid over-striding uncomfortably wide.' },
+        { category: 'Bracing', cue: 'Lightly brace your core so arms move freely without lower-back arching.' },
+        { category: 'Breathing', cue: 'Steady rhythmic breathing (e.g., inhale open, exhale close) prevents gasping.' },
+        { category: 'ROM', cue: 'Raise hands smoothly overhead within pain-free shoulder comfort (no forced clapping).' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Stiff-legged loud heel landings',
+          whyItMatters: 'Sends avoidable impact straight into ankles, knees, and shins.',
+          fix: 'Think "ninja feet" — absorb softly through calves and slightly bent knees.',
+        },
+        {
+          mistake: 'Letting knees cave inward when landing wide',
+          whyItMatters: 'Adds awkward inward knee stress across high-rep intervals.',
+          fix: 'Narrow the hop slightly and keep feet pointing mildly outward.',
+        },
+        {
+          mistake: 'Holding your breath during fast reps',
+          whyItMatters: 'Spikes perceived exertion rapidly and cuts interval stamina short.',
+          fix: 'Adopt a calm, repeating breathing cadence right from rep 1.',
+        },
+      ],
+      safetyNotes: [
+        'Use low-impact Step-Jacks (step one foot out at a time with zero jump) if managing ankle, knee, hip, or pelvic-floor sensitivity.',
+        'Perform on a supportive mat or forgiving floor surface wearing athletic footwear.',
+      ],
+      easierVariant: 'Low-Impact Step-Jacks (alternating side step out + overhead arm sweep)',
+      harderVariant: 'Brisk-Tempo 60-Second Intervals or Power Star Jumps (with quiet landing reset)',
+    },
+    relatedSlugs: ['mountain-climbers', 'standing-calf-raise', 'wall-tibialis-raise'],
+    sources: [
+      {
+        title: 'Healthline — Jumping Jacks: Benefits, How-To, and Variations',
+        url: 'https://www.healthline.com/health/fitness-exercise/jumping-jacks',
+      },
+      {
+        title: 'WebMD — How to Do Jumping Jacks',
+        url: 'https://www.webmd.com/fitness-exercise/how-to-do-jumping-jacks',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'downward-facing-dog',
+    name: 'Downward-Facing Dog',
+    altNames: ['Adho Mukha Svanasana', 'Down Dog', 'Inverted-V Yoga Stretch'],
+    category: 'yoga',
+    secondaryCategories: ['stretch'],
+    timingMode: 'hold',
+    holdProfile: { holdSeconds: 30, restSeconds: 15, roundsLabel: '2–3 rounds' },
+    primaryMuscle: 'hamstrings',
+    bodyViews: ['front', 'back'],
+    equipment: 'bodyweight',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'isometric',
+    grip: 'No equipment — palms flat on mat with fingers spread wide and pressing knuckles',
+    starterPrescription: '2–3 × 30 sec hold',
+    tempo: { eccentric: 3, bottomPause: 30, concentric: 3, topPause: 0 },
+    breathing: 'Slow, deep nasal breaths keeping neck loose and jaw relaxed.',
+    activations: [
+      { muscleId: 'biceps-femoris', label: 'Outer Hamstring (Biceps Femoris)', role: 'primary', percentEstimate: 22 },
+      { muscleId: 'semitendinosus-semimembranosus', label: 'Inner Hamstrings (Semi-T / Semi-M)', role: 'primary', percentEstimate: 22 },
+      { muscleId: 'gastrocnemius', label: 'Upper Calves (Heel Reach)', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'lats', label: 'Lats (Overhead Lengthen)', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Press Floor)', role: 'stabilizer', percentEstimate: 18 },
+    ],
+    vectorFrames: [
+      {
+        id: 'downdog-1',
+        phaseLabel: '1. Tabletop Tuck',
+        cueCaption: 'Spread fingers wide on mat, tuck toes securely, and prepare to send hips up and back.',
+        svgComponentKey: 'downdog-table',
+      },
+      {
+        id: 'downdog-2',
+        phaseLabel: '2. Press Back (Bent Knees OK)',
+        cueCaption: 'Push mat firmly forward and away to lengthen spine into an inverted V — bend knees freely.',
+        svgComponentKey: 'downdog-press',
+      },
+      {
+        id: 'downdog-3',
+        phaseLabel: '3. Align & Heels Heavy',
+        cueCaption: 'Keep ears aligned by upper arms, spine long, heels reaching heavy toward floor; breathe deep.',
+        svgComponentKey: 'downdog-align',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/downward-facing-dog.webp',
+      alt: 'Medical-textbook style anatomical illustration of downward-facing dog highlighting primary hamstrings in red, calves and lats in orange, and front deltoids in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 view on mat • inverted-V alignment',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A foundational full-body yoga posture that lengthens the hamstrings, calves, and lats while building active shoulder and core support in an inverted V.',
+      steps: [
+        {
+          title: 'Start from tabletop with wide hands',
+          instruction:
+            'Begin on hands and knees with fingers splayed evenly, middle fingers pointing roughly forward, hands placed slightly ahead of your shoulders, and knees beneath hips with toes tucked under.',
+        },
+        {
+          title: 'Press hips up & back',
+          instruction:
+            'Exhale and push the mat firmly down and forward through your index-finger knuckles and palms while lifting your knees off the floor and sending your tailbone high and back into an inverted V.',
+        },
+        {
+          title: 'Prioritize a long spine over straight legs',
+          instruction:
+            'Keep a generous bend in your knees whenever your hamstrings feel tight so your lower back stays long and flat instead of rounding. Draw your shoulder blades softly wide away from your ears and relax your head between your upper arms.',
+        },
+        {
+          title: 'Let heels grow heavy & breathe calmly',
+          instruction:
+            'Allow your heels to drift gently toward the floor (they never need to touch). Take 5–6 slow, deep breaths before lowering knees smoothly down to rest.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Wrists, shoulders, and hips form one long diagonal line — flat spine beats flat heels.' },
+        { category: 'Grip', cue: 'Press through all fingertips and index-finger base to take pressure out of wrists.' },
+        { category: 'Bracing', cue: 'Gently draw lower ribs in and lift tailbone back without sagging into shoulders.' },
+        { category: 'Breathing', cue: 'Slow deep nasal inhales and unhurried exhales throughout the 30-second hold.' },
+        { category: 'ROM', cue: 'Pedal knees gently one at a time during early holds to warm stiff calves.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Rounding the lower back just to lock knees straight',
+          whyItMatters: 'Shifts stretch away from hamstrings into slumped spinal flexion.',
+          fix: 'Bend both knees 15–30° and push hips higher backward until your back straightens.',
+        },
+        {
+          mistake: 'Dumping all body weight straight onto wrists',
+          whyItMatters: 'Quickly causes wrist pinching and turns the pose into a short plank.',
+          fix: 'Press the mat forward away from you to transfer weight back toward your legs.',
+        },
+        {
+          mistake: 'Shrugging shoulders tightly into the ears',
+          whyItMatters: 'Creates neck tension and blocks spacious upper-back alignment.',
+          fix: 'Rotate outer armpits gently downward toward your ribs so the neck hangs free.',
+        },
+      ],
+      safetyNotes: [
+        'Use elevated hands on sturdy yoga blocks, a bench, or a wall if wrist extension or dizziness during inversions causes discomfort.',
+        'Consult a clinician before holding inverted poses if you have uncontrolled high blood pressure, glaucoma, or acute shoulder/wrist injury.',
+      ],
+      easierVariant: "Elevated-Hands Downward Dog (on chair/wall), Bent-Knee Down Dog, or Child's Pose rest",
+      harderVariant: 'Slow alternating Calf Pedals or 60-second steady nasal-breathing holds',
+    },
+    relatedSlugs: ['childs-pose', 'cat-cow', 'seated-hamstring-stretch'],
+    sources: [
+      {
+        title: 'Cleveland Clinic — Yoga Poses 101: How To Do a Downward Dog Pose',
+        url: 'https://health.clevelandclinic.org/downward-dog-adho-mukha-svanasana',
+      },
+      {
+        title: 'ACE Fitness — Post-Run Yoga Routine (Downward-Facing Dog)',
+        url: 'https://www.acefitness.org/resources/pros/expert-articles/5862/post-run-yoga-routine/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'kettlebell-goblet-squat',
+    name: 'Kettlebell Goblet Squat',
+    altNames: ['Goblet Squat', 'KB Goblet Squat', 'Anterior-Loaded Kettlebell Squat'],
+    category: 'strength',
+    timingMode: 'reps',
+    primaryMuscle: 'quads',
+    bodyViews: ['front', 'back'],
+    equipment: 'kettlebells',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'squat',
+    grip: 'Both hands gripping kettlebell horns snugly close to chest, thumbs wrapped securely',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Inhale and brace before descending between your hips; exhale driving smoothly to standing.',
+    activations: [
+      { muscleId: 'vastus-lateralis', label: 'Outer Quad (Vastus Lateralis)', role: 'primary', percentEstimate: 18 },
+      { muscleId: 'vastus-medialis', label: 'Inner Quad / VMO (Vastus Medialis)', role: 'primary', percentEstimate: 18 },
+      { muscleId: 'rectus-femoris', label: 'Rectus Femoris', role: 'primary', percentEstimate: 16 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 26 },
+      { muscleId: 'abs', label: 'Abs (Anterior Counterbalance Brace)', role: 'stabilizer', percentEstimate: 14 },
+      { muscleId: 'lower-back', label: 'Lower Back (Upright Posture)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'kbgoblet-1',
+        phaseLabel: '1. Rack & Setup',
+        cueCaption: 'Hold kettlebell by the horns tight to your chest, brace your core, and sit cleanly between your hips.',
+        svgComponentKey: 'kbgoblet-setup',
+      },
+      {
+        id: 'kbgoblet-2',
+        phaseLabel: '2. Bottom Depth',
+        cueCaption: 'Tall chest, knees tracking toes, elbows tucking lightly inside knees, and heels flat at depth.',
+        svgComponentKey: 'kbgoblet-bottom',
+      },
+      {
+        id: 'kbgoblet-3',
+        phaseLabel: '3. Drive Up',
+        cueCaption: 'Exhale driving the floor away through whole feet to stand tall with glutes gently squeezed.',
+        svgComponentKey: 'kbgoblet-drive',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/kettlebell-goblet-squat.webp',
+      alt: 'Medical-textbook style anatomical illustration of a kettlebell goblet squat highlighting primary quadriceps in red, secondary glutes in orange, and stabilizing abs and lower back in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 view • upright deep goblet squat',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'An approachable front-loaded kettlebell squat that acts as a natural counterbalance, encouraging an upright torso, deep hip mobility, and crisp quad and glute strength.',
+      steps: [
+        {
+          title: 'Hold the kettlebell snug by the horns',
+          instruction:
+            'Stand tall holding a kettlebell vertically against your sternum by gripping both sides of the handle ("the horns") with palms facing inward and elbows pointed comfortably down close to your ribs. Keep the bell tight to your chest — never floating out in front of you.',
+        },
+        {
+          title: 'Set stance & brace core',
+          instruction:
+            'Position feet slightly wider than shoulder-width with toes turned outward roughly 15–30° to fit your hip anatomy. Ground all three points of each foot (heel, big-toe pad, pinky-toe pad), lift your chest gently, and take a steady breath bracing your midsection.',
+        },
+        {
+          title: 'Sit between hips with elbows inside knees',
+          instruction:
+            'Inhale and bend hips and knees together to sit smoothly straight down between your legs while keeping your torso upright. Allow knees to track directly over your toes and tuck your elbows lightly inside your knees at the bottom without forcing them wide.',
+        },
+        {
+          title: 'Drive the floor away to tall lockout',
+          instruction:
+            'Pause quietly for 1 second with heels glued flat and spine neutral. Exhale and push evenly through both feet to stand tall smoothly, gently squeezing your glutes at the top without leaning backward.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Grip', cue: 'Kettlebell stays pinned tight to your chest throughout the entire rep — arms do not drift forward.' },
+        { category: 'Stance', cue: 'Heels, big toes, and little toes stay firmly grounded flat from start to finish.' },
+        { category: 'Alignment', cue: 'Torso stays tall and upright; knees track cleanly over toes with zero inward cave.' },
+        { category: 'Bracing', cue: 'Core stays braced firmly against the front-loaded weight so your lower back stays neutral.' },
+        { category: 'Breathing', cue: 'Inhale on the controlled descent; exhale driving cleanly up to standing.' },
+        { category: 'ROM', cue: 'Lower to comfortable hip-crease-near-knee depth with elbows tucking lightly inside knees.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Holding the kettlebell far out away from the chest',
+          whyItMatters: 'Rapidly fatigues the shoulders and pulls the torso into a rounded forward slump.',
+          fix: 'Pin the bell close against your sternum and keep elbows pulled softly toward your ribs.',
+        },
+        {
+          mistake: 'Letting heels pop up off the floor at depth',
+          whyItMatters: 'Shifts load onto the toes and pushes knees awkwardly forward.',
+          fix: 'Slightly widen stance, elevate heels mildly on small plates while working ankle mobility, or stop just above heel lift.',
+        },
+        {
+          mistake: 'Allowing knees to collapse inward on the ascent',
+          whyItMatters: 'Reduces glute engagement and adds avoidable medial stress to the knees.',
+          fix: 'Cue gently driving knees outward in line with toes as you push the floor apart.',
+        },
+      ],
+      safetyNotes: [
+        'Use a clean hip hinge to pick up and set down heavier kettlebells between sets rather than rounding your back.',
+        'If wrists or forearms fatigue from holding the horns, invert the kettlebell (handle down) and cup the underside of the sphere securely with both palms.',
+      ],
+      easierVariant: 'Bodyweight Squat or Goblet Squat to a sturdy Box/Bench',
+      harderVariant: '3-Second Bottom Pause Goblet Squat or 1½-Rep Tempo Goblet Squat',
+    },
+    relatedSlugs: ['barbell-back-squat', 'smith-machine-squat', 'kettlebell-swing'],
+    sources: [
+      {
+        title: 'BarBend — How to Do the Goblet Squat: Proper Form and Variations',
+        url: 'https://barbend.com/goblet-squat/',
+      },
+      {
+        title: 'Collins et al. (PubMed, PMID 34341315) — Differences in Muscle Activity and Kinetics Between the Goblet Squat and Landmine Squat in Men and Women (2021)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/34341315/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'kettlebell-swing',
+    name: 'Two-Hand Kettlebell Swing',
+    altNames: ['Russian Kettlebell Swing', 'Two-Arm Kettlebell Swing', 'KB Swing'],
+    category: 'strength',
+    secondaryCategories: ['cardio'],
+    timingMode: 'reps',
+    primaryMuscle: 'gluteus-maximus',
+    bodyViews: ['front', 'back'],
+    equipment: 'kettlebells',
+    difficulty: 'intermediate',
+    mechanic: 'compound',
+    force: 'hinge',
+    grip: 'Both hands overhand on kettlebell handle, thumbs wrapped, wrists neutral',
+    starterPrescription: '3–4 × 12–15 crisp reps',
+    tempo: { eccentric: 1, bottomPause: 0, concentric: 1, topPause: 0 },
+    breathing: 'Sharp inhale during the deep back-hike; crisp exhale as hips snap into a tall plank.',
+    activations: [
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'primary', percentEstimate: 44 },
+      { muscleId: 'biceps-femoris', label: 'Outer Hamstring (Biceps Femoris)', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'semitendinosus-semimembranosus', label: 'Inner Hamstrings (Semi-T / Semi-M)', role: 'secondary', percentEstimate: 14 },
+      { muscleId: 'lower-back', label: 'Lower Back (Neutral Spine Brace)', role: 'stabilizer', percentEstimate: 12 },
+      { muscleId: 'abs', label: 'Abs (Anti-Extension Plank Lock)', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'wrist-flexors', label: 'Forearms / Grip (Loose Hooks)', role: 'stabilizer', percentEstimate: 6 },
+    ],
+    vectorFrames: [
+      {
+        id: 'kbswing-1',
+        phaseLabel: '1. Hike Back (Hip Hinge)',
+        cueCaption: 'Crisp hip hinge (not a squat) — hike the bell high between legs keeping a flat neutral spine.',
+        svgComponentKey: 'kbswing-hike',
+      },
+      {
+        id: 'kbswing-2',
+        phaseLabel: '2. Explosive Hip Snap',
+        cueCaption: 'Snap hips powerfully forward; keep arms straight and loose as hooks guiding the bell outward.',
+        svgComponentKey: 'kbswing-snap',
+      },
+      {
+        id: 'kbswing-3',
+        phaseLabel: '3. Chest-Height Float',
+        cueCaption: 'Lock into a tall standing plank (glutes & abs tight, no lean-back) as the bell floats to chest height.',
+        svgComponentKey: 'kbswing-float',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/kettlebell-swing.webp',
+      alt: 'Medical-textbook style anatomical illustration of the two-hand kettlebell swing highlighting primary gluteus maximus in red, secondary hamstrings in orange, and stabilizing abs, lower back, and forearms in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side view • chest-height plank float & hip-hinge arc',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A ballistic hip-hinge conditioning lift driven by explosive glute and hamstring snap — building posterior-chain power, crisp core bracing, and high-output cardio stamina.',
+      steps: [
+        {
+          title: 'Set the floor triangle & neutral spine',
+          instruction:
+            'Stand feet slightly wider than shoulder-width with a kettlebell resting on the floor roughly 12 inches ahead of your toes. Hinge cleanly back from the hips (minimal knee bend, shins nearly vertical, flat lumbar spine), pack shoulder blades down, and grip the handle overhand with both hands.',
+        },
+        {
+          title: 'Hike the bell high between your legs',
+          instruction:
+            'Inhale and hike the kettlebell straight backward and high between your upper thighs like a football snap, keeping forearms tucked closely near your inner thighs and maintaining a completely flat lower back.',
+        },
+        {
+          title: 'Snap hips to a tall standing plank',
+          instruction:
+            'Drive feet firmly into the floor and explosively snap your hips forward until standing completely straight — squeeze glutes, quads, and abs hard simultaneously with ribs down (never lean backward past vertical). Exhale sharply at lockout.',
+        },
+        {
+          title: 'Let arms stay loose & hinge late to absorb',
+          instruction:
+            'Keep your arms completely straight and relaxed like flexible hooks holding the bell so hip momentum floats it effortlessly to roughly chest height. Wait until your wrists nearly touch your upper thighs before hinging hips backward into the next rep, and park the bell forward on the floor cleanly when done.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Pure hip hinge (shins mostly vertical, hips travel back — NOT a deep knee-bending squat).' },
+        { category: 'Grip', cue: 'Firm safe thumb-wrapped grip with straight neutral wrists and relaxed loose arms acting purely as hooks.' },
+        { category: 'Bracing', cue: 'Flat neutral lumbar spine during the hike; rigid vertical plank (abs & glutes locked) at the top.' },
+        { category: 'Breathing', cue: 'Inhale into the back-hike; crisp forceful exhale as hips snap tall at chest-height float.' },
+        { category: 'ROM', cue: 'Bell floats horizontally to about chest height — zero shoulder-muscling overhead.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Squatting the swing instead of hinging the hips',
+          whyItMatters: 'Drops knee load high and kills posterior-chain hip-snap power.',
+          fix: 'Practice Romanian deadlift hip hinges first; keep shins vertical and push glutes straight back.',
+        },
+        {
+          mistake: 'Leaning backward at the top of the swing',
+          whyItMatters: 'Compresses the lower back sharply at peak horizontal momentum.',
+          fix: 'Finish tall like a vertical standing plank with glutes and abs locked down together.',
+        },
+        {
+          mistake: 'Lifting the bell with the shoulders (front raise)',
+          whyItMatters: 'Wastes energy and strains anterior shoulders instead of training explosive hips.',
+          fix: 'Use "towel swings" temporarily or focus on letting arms stay relaxed ropes powered purely by the hips.',
+        },
+      ],
+      safetyNotes: [
+        'Inspect the kettlebell handle and clear ~6 feet of open space ahead before swinging.',
+        'Master a calm bodyweight hip hinge and dumbbell RDL before adding ballistic kettlebell swing momentum; stop the set immediately if your lower back rounds.',
+      ],
+      easierVariant: 'Dead-Stop Kettlebell Hike or Kettlebell/Dumbbell Romanian Deadlift',
+      harderVariant: 'Single-Arm Kettlebell Swing or Timed EMOM Swing Intervals',
+    },
+    relatedSlugs: ['dumbbell-romanian-deadlift', 'glute-bridge', 'kettlebell-goblet-squat'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Kettlebell Swing Exercise Instructions',
+        url: 'https://weighttraining.guide/exercises/kettlebell-swing/',
+      },
+      {
+        title: 'McGill & Marshall (PubMed, PMID 21997449) — Kettlebell Swing, Snatch, and Bottoms-Up Carry: Back and Hip Muscle Activation, Motion, and Low Back Loads (2012)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/21997449/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'smith-machine-squat',
+    name: 'Smith Machine Squat',
+    altNames: ['Smith Machine Back Squat', 'Guided-Rail Squat'],
+    category: 'strength',
+    timingMode: 'reps',
+    primaryMuscle: 'quads',
+    bodyViews: ['front', 'back'],
+    equipment: 'smith-machine',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'squat',
+    grip: 'Overhand, thumbs wrapped around the fixed-track bar, wrists straight',
+    starterPrescription: '3 × 8–12 reps',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 1, topPause: 0 },
+    breathing: 'Deep belly breath and brace before descending; exhale smoothly driving up the fixed track.',
+    activations: [
+      { muscleId: 'vastus-lateralis', label: 'Outer Quad (Vastus Lateralis)', role: 'primary', percentEstimate: 20 },
+      { muscleId: 'vastus-medialis', label: 'Inner Quad / VMO (Vastus Medialis)', role: 'primary', percentEstimate: 20 },
+      { muscleId: 'rectus-femoris', label: 'Rectus Femoris', role: 'primary', percentEstimate: 16 },
+      { muscleId: 'gluteus-maximus', label: 'Gluteus Maximus', role: 'secondary', percentEstimate: 28 },
+      { muscleId: 'lower-back', label: 'Lower Back (Brace)', role: 'stabilizer', percentEstimate: 8 },
+      { muscleId: 'abs', label: 'Abs (Trunk Brace)', role: 'stabilizer', percentEstimate: 8 },
+    ],
+    vectorFrames: [
+      {
+        id: 'smithsq-1',
+        phaseLabel: '1. Setup & Foot Position',
+        cueCaption: 'Set safety stops first, bar snug on upper traps, feet slightly forward of the fixed rail; unlock bar.',
+        svgComponentKey: 'smithsq-setup',
+      },
+      {
+        id: 'smithsq-2',
+        phaseLabel: '2. Sit Back to Parallel',
+        cueCaption: 'Sit smoothly back toward parallel keeping heels flat and torso upright, safety stops positioned below.',
+        svgComponentKey: 'smithsq-bottom',
+      },
+      {
+        id: 'smithsq-3',
+        phaseLabel: '3. Drive Up & Re-Rack',
+        cueCaption: 'Exhale driving straight up the vertical track through whole feet; rotate wrists firmly to lock hooks.',
+        svgComponentKey: 'smithsq-drive',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/smith-machine-squat.webp',
+      alt: 'Medical-textbook style anatomical illustration of a Smith machine squat highlighting primary quadriceps in red, secondary glutes in orange, and stabilizing core and lower back in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side view • fixed vertical rail parallel squat',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A fixed-track barbell squat offering built-in balance support and adjustable safety stops so lifters can focus cleanly on upright quad and glute output.',
+      steps: [
+        {
+          title: 'Set bar height & safety stops first',
+          instruction:
+            'Adjust the Smith bar hooks just below shoulder height and lock both mechanical safety stops 1–2 inches beneath the bottom of your target squat depth before adding load or stepping underneath.',
+        },
+        {
+          title: 'Position feet slightly forward of the rail',
+          instruction:
+            'Step under the bar resting it comfortably across your upper traps (never directly on neck bones) and grip overhand with thumbs wrapped. Walk your feet slightly ahead of your hips/the vertical rail — roughly shoulder-width with toes turned mildly out — so your hips and knees stack cleanly against the fixed track.',
+        },
+        {
+          title: 'Rotate wrists to unlock & sit back',
+          instruction:
+            'Stand tall to unweight the bar, twist your wrists smoothly forward/back to disengage the rail hooks, and brace your core 360°. Inhale and sit smoothly downward and slightly back toward parallel while keeping your torso upright and heels glued flat.',
+        },
+        {
+          title: 'Drive straight up & re-rack safely',
+          instruction:
+            'Exhale and push evenly through midfoot and heels to stand straight up the rail until knees and hips finish smoothly extended. After the final rep, rotate your wrists firmly until both rail hooks lock solidly into their pegs before letting go.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Feet placed slightly ahead of the fixed vertical rail so torso stays upright and knees stack comfortably.' },
+        { category: 'Grip', cue: 'Thumbs wrapped securely; wrists stay neutral during reps and rotate decisively to lock/unlock hooks.' },
+        { category: 'Stance', cue: 'Entire tripod foot (heel, big-toe ball, pinky-toe ball) stays firmly grounded without rolling.' },
+        { category: 'Bracing', cue: '360° trunk brace locked before bending knees so lower back remains neutral.' },
+        { category: 'Breathing', cue: 'Inhale deeply before lowering; exhale steadily past the sticking point driving upward.' },
+        { category: 'ROM', cue: 'Lower cleanly toward parallel (stopping above mechanical safety stops) with zero bounce.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Standing directly underneath the fixed rail like a free-weight squat',
+          whyItMatters: 'Can push heels off the floor and place awkward shear torque on the lower back or knees against the rigid vertical path.',
+          fix: 'Test with an empty bar first and slide feet a few inches ahead of the rail until descent feels smooth and flat-footed.',
+        },
+        {
+          mistake: 'Forgetting to set the lower safety stops',
+          whyItMatters: 'Removes the key safety advantage of training solo on a Smith machine.',
+          fix: 'Always drop and latch both safety catches just below your bottom squat height before every set.',
+        },
+        {
+          mistake: 'Assuming the Smith bar weighs 45 lb / 20 kg',
+          whyItMatters: 'Counterbalanced rails often weigh far less (typically 10–25 lb effective weight), causing inaccurate load tracking.',
+          fix: 'Check the machine frame placard so progression stays consistent on the same machine.',
+        },
+      ],
+      safetyNotes: [
+        'Rotate wrists carefully and confirm visually that both hooks engage securely before relaxing under the bar at set completion.',
+        'Because the fixed rail limits natural stabilizing recruitment, pair Smith squats occasionally with free-weight squats or goblet squats for balanced coordination.',
+      ],
+      easierVariant: 'Kettlebell Goblet Squat or Light Empty-Bar Smith Machine Squat',
+      harderVariant: '2-Second Paused Parallel Smith Machine Squat or Slow 4-Second Eccentric Reps',
+    },
+    relatedSlugs: ['barbell-back-squat', 'kettlebell-goblet-squat', 'smith-machine-incline-press'],
+    sources: [
+      {
+        title: 'WeightTraining.Guide — Smith Machine Squat Instructions',
+        url: 'https://weighttraining.guide/exercises/smith-machine-squat/',
+      },
+      {
+        title: 'Schwanbeck et al. (PubMed, PMID 19855308) — A Comparison of Free Weight Squat to Smith Machine Squat Using Electromyography (2009)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/19855308/',
+      },
+      {
+        title: 'Marcos-Frutos et al. (PubMed, PMID 39740659) — Comparative Effects of the Free Weights and Smith Machine Squat and Bench Press (2025)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/39740659/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
 ];

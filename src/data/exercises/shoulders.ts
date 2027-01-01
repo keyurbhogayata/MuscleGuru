@@ -350,4 +350,248 @@ export const SHOULDERS_EXERCISES: Exercise[] = [
     ],
     reviewedAt: '2026-12-29',
   },
+  {
+    slug: 'band-pull-apart',
+    name: 'Band Pull-Apart',
+    altNames: ['Resistance Band Pull-Apart', 'Elastic Band Horizontal Abduction'],
+    category: 'warm-up',
+    secondaryCategories: ['strength'],
+    timingMode: 'reps',
+    primaryMuscle: 'posterior-deltoid',
+    bodyViews: ['back'],
+    equipment: 'resistance-band',
+    difficulty: 'beginner',
+    mechanic: 'isolation',
+    force: 'pull',
+    grip: 'Overhand (palms down) or neutral grip on light flat band, shoulder-width start',
+    starterPrescription: '2–3 × 15–20 reps',
+    tempo: { eccentric: 2, bottomPause: 0, concentric: 1, topPause: 1 },
+    breathing: 'Exhale drawing the band apart across your chest; inhale on the controlled 2-second return.',
+    activations: [
+      { muscleId: 'posterior-deltoid', label: 'Rear Deltoid', role: 'primary', percentEstimate: 38 },
+      { muscleId: 'rhomboids-mid-back', label: 'Rhomboids & Mid Back', role: 'secondary', percentEstimate: 24 },
+      { muscleId: 'mid-traps', label: 'Mid Traps', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'lower-traps', label: 'Lower Traps', role: 'stabilizer', percentEstimate: 10 },
+      { muscleId: 'infraspinatus', label: 'Infraspinatus (Rotator Cuff)', role: 'stabilizer', percentEstimate: 10 },
+    ],
+    vectorFrames: [
+      {
+        id: 'bandpull-1',
+        phaseLabel: '1. Chest-Height Start',
+        cueCaption: 'Arms straight in front at chest height with light band tension, shoulders down, ribs stacked.',
+        svgComponentKey: 'bandpull-setup',
+      },
+      {
+        id: 'bandpull-2',
+        phaseLabel: '2. Pull Wide & Squeeze',
+        cueCaption: 'Sweep hands wide until band kisses chest; hold a crisp 1-second shoulder-blade squeeze.',
+        svgComponentKey: 'bandpull-pull',
+      },
+      {
+        id: 'bandpull-3',
+        phaseLabel: '3. Controlled Return',
+        cueCaption: 'Return smoothly over 2 seconds keeping slight tension and zero shoulder shrugging.',
+        svgComponentKey: 'bandpull-return',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/band-pull-apart.webp',
+      alt: 'Medical-textbook style anatomical illustration of a standing band pull-apart highlighting primary rear deltoids in red, mid-traps and rhomboids in orange, and lower traps and rotator cuff in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Rear-3/4 standing view • peak pull-apart squeeze',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A joint-friendly resistance-band primer that fires up the rear delts, mid-traps, rhomboids, and rotator cuff stabilizers before pressing or pulling workouts.',
+      steps: [
+        {
+          title: 'Set a tall posture with slight pre-tension',
+          instruction:
+            'Stand hip-width apart with glutes lightly active and lower ribs stacked over your hips. Hold a light resistance band with palms down (or thumbs slightly outward) directly in front of your chest, keeping soft locked elbows and gentle starting tension.',
+        },
+        {
+          title: 'Pull horizontally out to the sides',
+          instruction:
+            'Exhale and draw your hands straight apart in a wide arc until the band lightly touches your mid-chest. Think of driving the backs of your hands wide while letting your shoulder blades glide smoothly together.',
+        },
+        {
+          title: 'Pause & squeeze without shrugging',
+          instruction:
+            'Hold the open "T" position for 1 crisp second while keeping your shoulders relaxed away from your ears and your ribs quiet — never arch your lower back to finish the rep.',
+        },
+        {
+          title: 'Return under 2-second tension',
+          instruction:
+            'Inhale and guide your hands slowly back in front of your chest, stopping just before the band goes slack so muscular tension stays smooth through every rep.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Alignment', cue: 'Crown tall, ribs stacked over belt buckle, and wrists neutral throughout.' },
+        { category: 'Grip', cue: 'Hands start roughly shoulder-width apart with light pre-tension (slide closer for more load).' },
+        { category: 'Bracing', cue: 'Freeze lower back and torso — only arms and shoulder blades move.' },
+        { category: 'Breathing', cue: 'Exhale pulling wide; inhale controlling the band back forward.' },
+        { category: 'ROM', cue: 'Stop when the band meets your sternum without jerking behind your midline.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Shrugging shoulders up toward the ears',
+          whyItMatters: 'Lets upper traps dominate and leaves mid-traps and rear delts under-stimulated.',
+          fix: 'Draw shoulder blades softly down and wide before starting the pull.',
+        },
+        {
+          mistake: 'Bending elbows aggressively into a tricep press',
+          whyItMatters: 'Shortens lever arm and turns the rear-delt exercise into arm extension.',
+          fix: 'Freeze one consistent soft-elbow angle throughout the entire set.',
+        },
+        {
+          mistake: 'Snapping the band back forward slack',
+          whyItMatters: 'Drops constant elastic tension and skips the valuable eccentric phase.',
+          fix: 'Count a steady 2-second return and keep slight tautness at the start.',
+        },
+      ],
+      safetyNotes: [
+        'Start with the lightest band available — crisp 15–20 rep burn beats heavy jerky pulling.',
+        'Inspect bands periodically for small nicks or cracks before stretching near chest/face level.',
+      ],
+      easierVariant: 'Grip the band wider (less stretch) or use an extra-light therapy band',
+      harderVariant: 'Underhand/Supinated Band Pull-Apart (greater external-rotation cuff demand) or 2-second holds',
+    },
+    relatedSlugs: ['cable-face-pull', 'dumbbell-rear-delt-fly', 'band-shoulder-pass-through'],
+    sources: [
+      {
+        title: 'ACE Fitness — 10-Minute Shoulder Workout (Band Pull-Apart)',
+        url: 'https://www.acefitness.org/resources/everyone/blog/5606/10-minute-shoulder-workout/',
+      },
+      {
+        title: 'Fukunaga et al. (PubMed, PMID 35391860) — Band Pull-Apart Exercise: Effects of Movement Direction and Hand Position on Shoulder Muscle Activity (2022)',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/35391860/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
+  {
+    slug: 'band-shoulder-pass-through',
+    name: 'Band Shoulder Pass-Through',
+    altNames: ['Banded Shoulder Dislocates', 'Resistance Band Pass-Through', 'Overhead Band Mobility Arc'],
+    category: 'stretch',
+    secondaryCategories: ['warm-up'],
+    timingMode: 'reps',
+    primaryMuscle: 'shoulders',
+    bodyViews: ['front', 'back'],
+    equipment: 'resistance-band',
+    difficulty: 'beginner',
+    mechanic: 'compound',
+    force: 'isometric',
+    grip: 'Wide overhand grip (hands far wider than shoulders), elbows straight',
+    starterPrescription: '2 × 10–12 slow passes',
+    tempo: { eccentric: 3, bottomPause: 1, concentric: 3, topPause: 0 },
+    breathing: 'Slow inhale lifting overhead; steady exhale passing behind hips and reversing calmly.',
+    activations: [
+      { muscleId: 'anterior-deltoid', label: 'Front Deltoid (Flexion Arc)', role: 'primary', percentEstimate: 32 },
+      { muscleId: 'lateral-deltoid', label: 'Side Deltoid', role: 'secondary', percentEstimate: 18 },
+      { muscleId: 'posterior-deltoid', label: 'Rear Deltoid', role: 'secondary', percentEstimate: 16 },
+      { muscleId: 'mid-lower-chest', label: 'Mid & Lower Chest (Stretch)', role: 'secondary', percentEstimate: 20 },
+      { muscleId: 'lower-traps', label: 'Lower Traps (Scapular Control)', role: 'stabilizer', percentEstimate: 14 },
+    ],
+    vectorFrames: [
+      {
+        id: 'bandpass-1',
+        phaseLabel: '1. Wide Front Start',
+        cueCaption: 'Hold band very wide against thighs with taut tension and straight elbows; prepare to lift.',
+        svgComponentKey: 'bandpass-front',
+      },
+      {
+        id: 'bandpass-2',
+        phaseLabel: '2. Overhead Arc',
+        cueCaption: 'Sweep straight arms smoothly overhead while keeping lower ribs down and spine quiet.',
+        svgComponentKey: 'bandpass-overhead',
+      },
+      {
+        id: 'bandpass-3',
+        phaseLabel: '3. Behind Hips & Return',
+        cueCaption: 'Lower gently behind hips only within pain-free range, then reverse slowly back to front.',
+        svgComponentKey: 'bandpass-back',
+      },
+    ],
+    anatomyImage: {
+      src: '/illustrations/band-shoulder-pass-through.webp',
+      alt: 'Medical-textbook style anatomical illustration of a band shoulder pass-through showing deltoids in red, chest and rear shoulders in orange, and lower traps in blue.',
+      aspectRatio: '16/10',
+      cameraAngle: 'Side-3/4 standing view • overhead arc transition',
+      status: 'pending',
+    },
+    formGuide: {
+      summary:
+        'A slow active mobility drill that sweeps straight arms through a full overhead arc with a light resistance band, opening the chest and warming the shoulder girdle for upper-body training.',
+      steps: [
+        {
+          title: 'Take an extra-wide, straight-arm grip',
+          instruction:
+            'Stand tall with feet hip-width apart holding a light resistance band (palms down) far wider than shoulder-width against the front of your thighs. Lock a light, comfortable straight elbow position with modest band tension.',
+        },
+        {
+          title: 'Lift smoothly overhead',
+          instruction:
+            'Inhale gently and sweep both arms upward together in a wide semicircle until the band passes straight overhead. Brace your abs lightly so your ribs remain knitted down instead of flaring forward.',
+        },
+        {
+          title: 'Ease behind hips within comfort',
+          instruction:
+            'Exhale and continue the straight-arm arc behind you toward your lower back or hips — stopping immediately at any spot where elbows want to bend or shoulders feel tight. Light band elasticity lets tight spots widen naturally.',
+        },
+        {
+          title: 'Reverse slowly to start',
+          instruction:
+            'Pause 1 calm beat at the back, then sweep both straight arms smoothly back overhead to the front of your thighs to complete 1 full pass.',
+        },
+      ],
+      properFormChecklist: [
+        { category: 'Grip', cue: 'Start wider than you think you need — you should feel stretch, never joint pinching.' },
+        { category: 'Alignment', cue: 'Both arms move symmetrically together along the same wide arc.' },
+        { category: 'Bracing', cue: 'Keep glutes active and ribs stacked down so zero lower-back arch cheats range.' },
+        { category: 'Breathing', cue: 'Inhale gently lifting overhead; exhale passing back slowly.' },
+        { category: 'ROM', cue: 'Only narrow your grip gradually over weeks after straight-arm passes feel effortless.' },
+      ],
+      commonMistakes: [
+        {
+          mistake: 'Gripping too narrow and bending the elbows',
+          whyItMatters: 'Bypasses shoulder mobility and jams the joint at the tightest overhead spot.',
+          fix: 'Slide hands 4–6 inches wider until both arms stay smoothly straight the whole way.',
+        },
+        {
+          mistake: 'Arching the lower back aggressively overhead',
+          whyItMatters: 'Substitutes lumbar extension for genuine shoulder flexion.',
+          fix: 'Lightly tuck ribs down and squeeze glutes before lifting the band upward.',
+        },
+        {
+          mistake: 'Passing one arm back ahead of the other ("snaking")',
+          whyItMatters: 'Hides side-to-side tightness and twists unevenly through the neck.',
+          fix: 'Move both wrists through overhead at the exact same tempo.',
+        },
+      ],
+      safetyNotes: [
+        'Skip this exercise if you have a history of shoulder dislocation, joint instability, acute impingement, or rotator cuff tear unless cleared by a clinician.',
+        'Stop immediately if sharp or catching pain appears inside the joint — only a broad muscular stretch is acceptable.',
+      ],
+      easierVariant: 'Extra-Wide Band Pass-Through or Partial Overhead Y-Arc (stop directly overhead)',
+      harderVariant: 'Slightly narrower grip over time or PVC-pipe pass-through (zero band stretch)',
+    },
+    relatedSlugs: ['doorway-chest-stretch', 'band-pull-apart', 'dumbbell-overhead-press'],
+    sources: [
+      {
+        title: 'Healthline — Shoulder Mobility Exercises and Stretches',
+        url: 'https://www.healthline.com/health/shoulder-mobility-exercises',
+      },
+      {
+        title: '[P]rehab — Shoulder Pass Through with Band',
+        url: 'https://theprehabguys.com/vimeo-video/shoulder-pass-through-band/',
+      },
+      {
+        title: 'BarBend — Upper-Body Warm-Up (Shoulder Pass-Through)',
+        url: 'https://barbend.com/upper-body-warm-up/',
+      },
+    ],
+    reviewedAt: '2026-12-30',
+  },
 ];
